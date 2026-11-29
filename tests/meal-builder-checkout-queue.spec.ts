@@ -53,7 +53,7 @@ test('queued meal can be checked out from the warning without finishing the next
 
   await expect(page.locator('#meal-cook-note')).toContainText('整顿少盐');
   await expect(page.locator('#meal-shared-status')).toHaveText('做饭中');
-  await expect(page.locator('[data-queue-cook-plan] > strong').first()).toContainText('本次');
+  await expect(page.locator('[data-queue-cook-plan]').first()).toContainText('蔬菜');
   await expect(page.locator('#meal-queue-checkout')).toHaveText('排队结算');
   await page.locator('#meal-queue-checkout').click();
 

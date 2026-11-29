@@ -597,6 +597,7 @@ const contributionText = (recipe: (typeof recipes)[number]) => [
     .meal-note-display h3 { margin: 0; color: #633c0e; font-size: 20px; font-weight: 800; line-height: 1.35; }
     .meal-note-display__hint { display: block; margin-top: 2px; color: #6c4a22; font-size: 15px; font-weight: 700; }
     .meal-note-display p { margin: 0; color: #2f291e; font-size: 20px; font-weight: 700; line-height: 1.55; white-space: pre-wrap; overflow-wrap: anywhere; }
+    @media (max-width: 559px) { .meal-note-display { gap: 6px; padding: 8px 12px; margin-bottom: 10px; } .meal-note-display p { font-size: 17px; line-height: 1.45; } }
     .meal-inventory-controls button, .meal-stock-row button { min-height: 48px; }
     .meal-stock-states.meal-inventory-controls { display: grid; flex: 1 1 auto; align-items: stretch; gap: 6px; white-space: normal; }
     .meal-builder-app button, .meal-builder-app input, .meal-builder-app select, .meal-builder-app summary { min-height: 48px !important; }
