@@ -118,6 +118,22 @@ test('quota dashboard shows advice, two window cards, chart and fresh footer', a
   await expect(page.locator('#quota-message')).toBeHidden();
 });
 
+test('quota dashboard shows windows past resets_at as not started / reset', async ({ page }) => {
+  await mountQuota(page);
+  const data = sample();
+  data.accounts[0]!.five_hour!.resets_at = '2026-11-29T20:10:00';
+  data.accounts[1]!.week!.resets_at = '2026-11-29T20:30:00';
+  await page.evaluate((value) => (window as any).quota.emit(value), data);
+
+  const mainFive = page.locator('.quota-card[data-card="five-hour"] [data-account="claude-main"]');
+  await expect(mainFive.locator('.quota-meta')).toHaveText('窗口未开');
+  await expect(mainFive).not.toContainText('10%');
+  const samiWeek = page.locator('.quota-card[data-card="week"] [data-account="claude-sami"]');
+  await expect(samiWeek.locator('.quota-used')).toHaveText('已重置');
+  await expect(samiWeek.locator('.quota-bar')).toHaveCount(0);
+  await expect(samiWeek.locator('.quota-meta')).toHaveText('等下次数据更新');
+});
+
 test('quota dashboard flags stale data and handles empty or signed-out states', async ({ page }) => {
   await mountQuota(page);
   await page.evaluate((data) => (window as any).quota.emit(data), sample('2026-11-29T18:30:00'));

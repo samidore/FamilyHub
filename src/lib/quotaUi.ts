@@ -39,6 +39,10 @@ function row(entry: QuotaAccount, win: WindowKind, color: string, now: number) {
   if (entry.error) return `<div ${attrs}>${head('')}<p class="quota-error">${escapeHtml(entry.error)}</p></div>`;
   const slot = win.pick(entry);
   if (!slot) return '';
+  // Past its reset time the published usage is stale: the 5-hour window reads as not started, the weekly one as reset.
+  const reset = !slot.fresh && slot.resetsAt !== null && slot.resetsAt < now;
+  if (reset && win.span !== null) return `<div ${attrs}>${head('<strong class="quota-used">已重置</strong>')}<p class="quota-meta">等下次数据更新</p></div>`;
+  if (reset) return `<div ${attrs}>${head('')}<p class="quota-meta">窗口未开</p></div>`;
   const used = usage(slot);
   const top = head(`<strong class="quota-used"><small>已用</small> ${used.text}</strong>`);
   if (slot.fresh) return `<div ${attrs}>${top}<p class="quota-meta">窗口未开</p></div>`;
