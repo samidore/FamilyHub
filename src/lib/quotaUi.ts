@@ -23,7 +23,7 @@ const windowKinds: WindowKind[] = [
 function usage(slot: QuotaWindow) {
   const budget = 100 - slot.reserve;
   return slot.reserve > 0
-    ? { text: `${num(slot.used)}/${num(budget)}`, fraction: clamp(slot.used / budget) }
+    ? { text: `${num(slot.used)}% / ${num(budget)}%`, fraction: clamp(slot.used / budget) }
     : { text: `${num(slot.used)}%`, fraction: clamp(slot.used / 100) };
 }
 

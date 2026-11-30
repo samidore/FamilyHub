@@ -17,13 +17,13 @@ const sample = (generatedAt = '2026-11-29T20:56:51') => ({
   accounts: [
     { account: 'claude-main', as_of: iso(0, 20),
       five_hour: { used: 10, resets_at: '2026-11-29T23:30:00', fresh: false, reserve: 0, usable: 90 },
-      week: { used: 30, resets_at: '2026-12-02T09:00:00', pace: 40, ahead: -10, reserve: 5, usable: 25 } },
+      week: { used: 30, resets_at: '2026-12-02T09:00:00', pace: 40, ahead: -10, reserve: 0, usable: 70 } },
     { account: 'claude-sami', as_of: iso(0, 20),
       five_hour: { used: 44, resets_at: '2026-11-29T22:23:00', fresh: false, reserve: 40, usable: 16 },
       week: { used: 82, resets_at: '2026-11-30T12:00:00', pace: 14.3, ahead: 67.7, reserve: 5, usable: 13 } },
     { account: 'codex-main', as_of: iso(0, 20),
       five_hour: { used: 0, fresh: true, reserve: 0, usable: 100 },
-      week: { used: 50, resets_at: '2026-12-03T00:00:00', pace: 50, ahead: 0, reserve: 5, usable: 45 } },
+      week: { used: 50, resets_at: '2026-12-03T00:00:00', pace: 50, ahead: 0, reserve: 0, usable: 50 } },
     { account: 'codex-sami', as_of: iso(0, 20), error: 'token expired: run codex login' },
   ],
   advice: ['claude-sami 周额度还可用 13%，11-30 12:00 重置，优先用', 'codex-sami 出错，需要重新登录'],
@@ -81,15 +81,15 @@ test('quota dashboard shows advice, two window cards, chart and fresh footer', a
     expect(await card.locator('.quota-group').nth(1).evaluate((el) => getComputedStyle(el).borderTopWidth)).toBe('1px');
     expect(await card.locator('.quota-group').nth(2).evaluate((el) => getComputedStyle(el).borderTopWidth)).toBe('1px');
   }
-  // Reserve accounts read as used/(100 − reserve); others as a plain percentage.
+  // Reserve accounts read as used% / (100 − reserve)%; others as a plain percentage.
   const samiFive = fiveHour.locator('[data-account="claude-sami"]');
-  await expect(samiFive.locator('.quota-used')).toHaveText('已用 44/60');
+  await expect(samiFive.locator('.quota-used')).toHaveText('已用 44% / 60%');
   await expect(samiFive.locator('.quota-meta')).toHaveText('22:23 重置 · 还有 1 小时 23 分');
   const mainFive = fiveHour.locator('[data-account="claude-main"]');
   await expect(mainFive.locator('.quota-used')).toHaveText('已用 10%');
   await expect(mainFive.locator('.quota-meta')).toHaveText('23:30 重置 · 还有 2 小时 30 分');
   const samiWeek = week.locator('[data-account="claude-sami"]');
-  await expect(samiWeek.locator('.quota-used')).toHaveText('已用 82/95');
+  await expect(samiWeek.locator('.quota-used')).toHaveText('已用 82% / 95%');
   await expect(samiWeek.locator('.quota-meta')).toHaveText('11-30 12:00 重置 · 还有 15 小时 0 分');
   await expect(week.locator('[data-account="claude-main"] .quota-meta')).toHaveText('12-02 09:00 重置 · 还有 2 天 12 小时');
   await expect(page.locator('#quota-cards')).not.toContainText(/留量|超前|落后|持平/);
