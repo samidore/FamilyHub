@@ -114,6 +114,22 @@ test('discarded stock transaction accepts inventory removal and its undo record'
   }));
 });
 
+test('opsQuota is readable by current household members only and blocks all client writes', async () => {
+  await env.withSecurityRulesDisabled(async (context) => {
+    await context.database().ref().set(null);
+    await context.database().ref(`${household}/members/alice`).set({ email: 'alice@gmail.com' });
+    await context.database().ref(`${household}/opsQuota`).set({ generated_at: '2026-11-29T20:56:51', accounts: [], advice: ['x'] });
+  });
+  const path = `${household}/opsQuota`;
+  const alice = google('alice', 'alice@gmail.com');
+  await assertSucceeds(alice.ref(path).get());
+  await assertFails(alice.ref(path).set({ generated_at: 'changed' }));
+  await assertFails(alice.ref(`${path}/advice`).set(['injected']));
+  await assertFails(google('bob', 'bob@gmail.com').ref(path).get());
+  await assertFails(password('alice', 'alice@gmail.com').ref(path).get());
+  await assertFails(env.unauthenticatedContext().database().ref(path).get());
+});
+
 test('private novel KB requires current household membership and blocks all client writes', async () => {
   await env.withSecurityRulesDisabled(async (context) => {
     await context.database().ref().set(null);
