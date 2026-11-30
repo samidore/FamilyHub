@@ -56,7 +56,7 @@ const visibleCategories = categoryDefinitions.filter((category) => moduleRegistr
       <p id="module-empty" class="empty-state" hidden>没有找到对应工具。试试“出行”、“library”、“牙医”、“todo”或“皮肤科”。</p>
     </div>
 
-    <!-- 小离总周报 lives on its own site (same household login); not a module, so search and counts skip it. -->
+    <!-- Owner-only links (小离总周报 on its own site, AI 额度 dashboard); not modules, so search and counts skip them. -->
     <section class="shell external-sites theme-lake" aria-label="其他网站">
       <a class="module-card" href="https://sami-wild-hub.github.io/sami-writing-desk/" target="_blank" rel="noopener noreferrer" data-external-site="sami-writing-desk">
         <span class="module-card__tab" aria-hidden="true"><ModuleIcon icon="notebook" /></span>
@@ -64,6 +64,14 @@ const visibleCategories = categoryDefinitions.filter((category) => moduleRegistr
           <span class="module-card__heading"><strong>小离总周报</strong><span aria-hidden="true">↗</span></span>
           <span class="module-card__summary">私人小说阅读器与时间线，在 Sami Writing Desk 网站打开。</span>
           <span class="module-card__meta"><b>私人资料</b><span>同一家庭登录</span></span>
+        </span>
+      </a>
+      <a class="module-card" href={withBase('/ops/quota/')} data-external-site="ai-quota">
+        <span class="module-card__tab" aria-hidden="true"><ModuleIcon icon="calendar" /></span>
+        <span class="module-card__body">
+          <span class="module-card__heading"><strong>AI 额度</strong><span aria-hidden="true">→</span></span>
+          <span class="module-card__summary">各 AI 账号的剩余额度与重置时间。</span>
+          <span class="module-card__meta"><b>开发者自用</b><span>需登录</span></span>
         </span>
       </a>
     </section>
@@ -96,6 +104,6 @@ const visibleCategories = categoryDefinitions.filter((category) => moduleRegistr
     .home-today-entry strong { font-size: 22px; line-height: 1.3; }
     .home-today-entry small { color: #dbede1; font-size: 14px; }
     .home-today-entry > span:last-child { font-size: 25px; }
-    .external-sites { display: grid; padding-bottom: 32px; }
+    .external-sites { display: grid; gap: 12px; padding-bottom: 32px; }
   </style>
 </BaseLayout>
