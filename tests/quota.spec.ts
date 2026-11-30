@@ -1,6 +1,8 @@
 import { test, expect, type Page } from '@playwright/test';
 import { compileUiModules, loadUiModule } from './helpers/uiModules.mjs';
 
+test.use({ deviceScaleFactor: 2 });
+
 const now = new Date(2026, 10, 29, 21, 0, 0);
 const iso = (daysAgo: number, hour = 12) => {
   const date = new Date(now.getFullYear(), now.getMonth(), now.getDate() - daysAgo, hour);
@@ -56,7 +58,7 @@ async function mountQuota(page: Page) {
   }, bundle);
 }
 
-test('quota dashboard shows advice, two window cards, chart and fresh footer', async ({ page }) => {
+test('quota dashboard shows advice, two window cards, chart and fresh footer', async ({ page }, testInfo) => {
   await mountQuota(page);
   await expect(page.locator('#quota-message')).toHaveText('正在读取额度数据…');
   await page.evaluate((data) => (window as any).quota.emit(data), sample());
@@ -69,7 +71,7 @@ test('quota dashboard shows advice, two window cards, chart and fresh footer', a
   const week = page.locator('.quota-card[data-card="week"]');
   for (const card of [fiveHour, week]) {
     await expect(card.locator('.quota-row')).toHaveCount(4);
-    await expect(card.locator('.quota-row-head > span')).toHaveText(order);
+    await expect(card.locator('.quota-name')).toHaveText(order);
     // Three groups: claude-main | codex pair | claude-sami, each after the first divided by a rule.
     await expect(card.locator('.quota-group')).toHaveCount(3);
     await expect(card.locator('.quota-group:nth-of-type(1) .quota-row')).toHaveCount(1);
@@ -79,24 +81,35 @@ test('quota dashboard shows advice, two window cards, chart and fresh footer', a
     expect(await card.locator('.quota-group').nth(1).evaluate((el) => getComputedStyle(el).borderTopWidth)).toBe('1px');
     expect(await card.locator('.quota-group').nth(2).evaluate((el) => getComputedStyle(el).borderTopWidth)).toBe('1px');
   }
-  await expect(page.locator('.quota-bar, .quota-fill, .quota-reserve, .quota-pace')).toHaveCount(0);
-
+  // Reserve accounts read as used/(100 − reserve); others as a plain percentage.
   const samiFive = fiveHour.locator('[data-account="claude-sami"]');
-  await expect(samiFive).toContainText('已用 44%');
-  await expect(samiFive.locator('.quota-meta')).toHaveText('重置 11-29 22:23 · 还剩 1小时23分 · 留量线 60%');
-  await expect(fiveHour.locator('[data-account="claude-main"] .quota-meta')).toHaveText('重置 11-29 23:30 · 还剩 2小时30分');
+  await expect(samiFive.locator('.quota-used')).toHaveText('已用 44/60');
+  await expect(samiFive.locator('.quota-meta')).toHaveText('22:23 重置 · 还有 1 小时 23 分');
+  const mainFive = fiveHour.locator('[data-account="claude-main"]');
+  await expect(mainFive.locator('.quota-used')).toHaveText('已用 10%');
+  await expect(mainFive.locator('.quota-meta')).toHaveText('23:30 重置 · 还有 2 小时 30 分');
   const samiWeek = week.locator('[data-account="claude-sami"]');
-  await expect(samiWeek.locator('.quota-meta')).toHaveText('重置 11-30 12:00 · 还剩 15小时0分 · 超前 67.7%');
-  await expect(week.locator('[data-account="claude-main"] .quota-meta')).toContainText('落后 10%');
-  await expect(week.locator('[data-account="codex-main"] .quota-meta')).toContainText('与进度持平');
+  await expect(samiWeek.locator('.quota-used')).toHaveText('已用 82/95');
+  await expect(samiWeek.locator('.quota-meta')).toHaveText('11-30 12:00 重置 · 还有 15 小时 0 分');
+  await expect(week.locator('[data-account="claude-main"] .quota-meta')).toHaveText('12-02 09:00 重置 · 还有 2 天 12 小时');
+  await expect(page.locator('#quota-cards')).not.toContainText(/留量|超前|落后|持平/);
 
-  await expect(fiveHour.locator('[data-account="codex-main"] .quota-meta')).toHaveText('窗口未开');
+  // Two bars per live row: usage against its budget, and time elapsed since resets_at − window length.
+  const fills = (row: typeof samiFive) => row.locator('.quota-bar').evaluateAll((bars) =>
+    bars.map((bar) => `${(bar as HTMLElement).dataset.bar}:${(bar.querySelector('i') as HTMLElement).style.width}`));
+  expect(await fills(samiFive)).toEqual(['used:73.3%', 'time:72.3%']);
+  expect(await fills(mainFive)).toEqual(['used:10%', 'time:50%']);
+  expect(await fills(samiWeek)).toEqual(['used:86.3%', 'time:91.1%']);
+
+  const freshFive = fiveHour.locator('[data-account="codex-main"]');
+  await expect(freshFive.locator('.quota-meta')).toHaveText('窗口未开');
+  await expect(freshFive.locator('.quota-bar')).toHaveCount(0);
 
   for (const card of [fiveHour, week]) {
     const broken = card.locator('[data-account="codex-sami"]');
     await expect(broken).toContainText('token expired: run codex login');
     await expect(broken).not.toContainText('已用');
-    await expect(broken.locator('.quota-meta')).toHaveCount(0);
+    await expect(broken.locator('.quota-meta, .quota-bar')).toHaveCount(0);
   }
 
   await expect(page.locator('.quota-line')).toHaveCount(4);
@@ -104,6 +117,8 @@ test('quota dashboard shows advice, two window cards, chart and fresh footer', a
   await expect(page.locator('#quota-footer')).toContainText('数据生成于 11-29 20:56');
   await expect(page.locator('.quota-stale')).toHaveCount(0);
   await expect(page.locator('#quota-message')).toBeHidden();
+  // Mobile review screenshot, kept in the test output folder.
+  await page.screenshot({ path: testInfo.outputPath('quota-mobile.png'), fullPage: true });
 });
 
 test('quota dashboard flags stale data and handles empty or signed-out states', async ({ page }) => {

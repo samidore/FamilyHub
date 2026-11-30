@@ -1,7 +1,7 @@
 /** Parses the published quota dashboard and formats its times for display.
  * Reads: households/<id>/opsQuota (RTDB JSON from scripts/publish-quota.mjs; null and empty fields are absent)
  */
-export interface QuotaWindow { used: number; resetsAt: number | null; fresh: boolean; reserve: number; pace: number; ahead: number }
+export interface QuotaWindow { used: number; resetsAt: number | null; fresh: boolean; reserve: number }
 export interface QuotaAccount { account: string; error: string; fiveHour: QuotaWindow | null; week: QuotaWindow | null }
 export interface QuotaPoint { at: number; week: number }
 export interface QuotaDashboard {
@@ -35,10 +35,7 @@ const time = (value: unknown) => {
 function parseWindow(value: unknown): QuotaWindow | null {
   const raw = record(value);
   if (!raw) return null;
-  return {
-    used: num(raw.used), resetsAt: time(raw.resets_at), fresh: raw.fresh === true,
-    reserve: num(raw.reserve), pace: num(raw.pace), ahead: num(raw.ahead),
-  };
+  return { used: num(raw.used), resetsAt: time(raw.resets_at), fresh: raw.fresh === true, reserve: num(raw.reserve) };
 }
 
 export function parseQuota(value: unknown): QuotaDashboard | null {
@@ -68,15 +65,16 @@ export function parseQuota(value: unknown): QuotaDashboard | null {
 
 const pad = (value: number) => String(value).padStart(2, '0');
 export const formatDay = (ms: number) => { const date = new Date(ms); return `${pad(date.getMonth() + 1)}-${pad(date.getDate())}`; };
-export const formatStamp = (ms: number) => { const date = new Date(ms); return `${formatDay(ms)} ${pad(date.getHours())}:${pad(date.getMinutes())}`; };
+export const formatClock = (ms: number) => { const date = new Date(ms); return `${pad(date.getHours())}:${pad(date.getMinutes())}`; };
+export const formatStamp = (ms: number) => `${formatDay(ms)} ${formatClock(ms)}`;
 
+/** Time left until a future moment, e.g. "2 天 12 小时" or "1 小时 23 分". */
 export function formatCountdown(ms: number) {
-  if (ms <= 0) return '已到重置时间';
   const minutes = Math.floor(ms / 60_000);
   const days = Math.floor(minutes / 1440);
   const hours = Math.floor((minutes % 1440) / 60);
-  if (days) return `${days}天${hours}小时`;
-  return hours ? `${hours}小时${minutes % 60}分` : `${minutes}分`;
+  if (days) return `${days} 天 ${hours} 小时`;
+  return hours ? `${hours} 小时 ${minutes % 60} 分` : `${minutes} 分`;
 }
 
 export const escapeHtml = (value: string) => value.replace(/[&<>"']/g, (char) => `&#${char.charCodeAt(0)};`);

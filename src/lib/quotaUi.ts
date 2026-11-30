@@ -1,43 +1,64 @@
 /** Read-only quota dashboard page: household sign-in, live opsQuota subscription, and rendering. */
 import { onValue, ref } from 'firebase/database';
 import { FirebaseHouseholdSession, hasCompleteFirebaseConfig, type FirebaseConfig, type HouseholdSessionStatus } from './householdSession.ts';
-import { buildQuotaChart } from './quotaChart.ts';
+import { accountColor, buildQuotaChart } from './quotaChart.ts';
 import {
-  escapeHtml, formatCountdown, formatStamp, groupAccounts, parseQuota, staleAfterMs,
+  escapeHtml, formatClock, formatCountdown, formatStamp, groupAccounts, parseQuota, staleAfterMs,
   type QuotaAccount, type QuotaDashboard, type QuotaWindow,
 } from './quotaView.ts';
 
 const get = <T extends HTMLElement>(id: string) => document.getElementById(id) as T;
-const pct = (value: number) => `${Math.round(value * 10) / 10}%`;
+const num = (value: number) => String(Math.round(value * 10) / 10);
+const clamp = (value: number) => Math.min(1, Math.max(0, value));
+const hourMs = 3_600_000;
 
-function resetText(slot: QuotaWindow, now: number) {
-  if (slot.fresh) return '窗口未开';
-  if (slot.resetsAt === null) return '重置时间未知';
-  return `重置 ${formatStamp(slot.resetsAt)} · ${slot.resetsAt > now ? '还剩 ' : ''}${formatCountdown(slot.resetsAt - now)}`;
+// Each card is one rolling window that ends at resets_at; only the weekly one needs the date.
+interface WindowKind { kind: string; title: string; span: number; stamp: (ms: number) => string; pick: (entry: QuotaAccount) => QuotaWindow | null }
+const windowKinds: WindowKind[] = [
+  { kind: 'five-hour', title: '5 小时', span: 5 * hourMs, stamp: formatClock, pick: (entry) => entry.fiveHour },
+  { kind: 'week', title: '本周', span: 7 * 24 * hourMs, stamp: formatStamp, pick: (entry) => entry.week },
+];
+
+// An account with a reserve may only use up to 100 − reserve, so usage reads as x/y of that budget.
+function usage(slot: QuotaWindow) {
+  const budget = 100 - slot.reserve;
+  return slot.reserve > 0
+    ? { text: `${num(slot.used)}/${num(budget)}`, fraction: clamp(slot.used / budget) }
+    : { text: `${num(slot.used)}%`, fraction: clamp(slot.used / 100) };
 }
 
-function aheadText(ahead: number) {
-  return ahead > 0 ? `超前 ${pct(ahead)}` : ahead < 0 ? `落后 ${pct(-ahead)}` : '与进度持平';
+function bar(kind: 'used' | 'time', label: string, fraction: number, color = '') {
+  const style = `width:${(fraction * 100).toFixed(1)}%${color ? `;background:${color}` : ''}`;
+  return `<div class="quota-bar" data-bar="${kind}"><span>${label}</span><div class="quota-track"><i style="${style}"></i></div></div>`;
 }
 
-function row(entry: QuotaAccount, slot: QuotaWindow | null, meta: (slot: QuotaWindow) => string) {
+function row(entry: QuotaAccount, win: WindowKind, color: string, now: number) {
   const name = escapeHtml(entry.account);
   const attrs = `class="quota-row" data-account="${name}" data-error="${Boolean(entry.error)}"`;
-  if (entry.error) return `<div ${attrs}><div class="quota-row-head"><span>${name}</span></div><p class="quota-error">${escapeHtml(entry.error)}</p></div>`;
+  const head = (value: string) => `<div class="quota-row-head"><span class="quota-name">${name}</span>${value}</div>`;
+  if (entry.error) return `<div ${attrs}>${head('')}<p class="quota-error">${escapeHtml(entry.error)}</p></div>`;
+  const slot = win.pick(entry);
   if (!slot) return '';
-  return `<div ${attrs}><div class="quota-row-head"><span>${name}</span><strong>已用 ${pct(slot.used)}</strong></div><p class="quota-meta">${meta(slot)}</p></div>`;
-}
-
-function card(kind: string, title: string, groups: QuotaAccount[][], pick: (entry: QuotaAccount) => QuotaWindow | null, meta: (slot: QuotaWindow) => string) {
-  const body = groups.map((group) => `<div class="quota-group">${group.map((entry) => row(entry, pick(entry), meta)).join('')}</div>`).join('');
-  return `<article class="quota-card" data-card="${kind}"><h2>${title}</h2>${body}</article>`;
+  const used = usage(slot);
+  const top = head(`<strong class="quota-used"><small>已用</small> ${used.text}</strong>`);
+  if (slot.fresh) return `<div ${attrs}>${top}<p class="quota-meta">窗口未开</p></div>`;
+  const bars = [bar('used', '额度', used.fraction, color)];
+  let meta = '重置时间未知';
+  if (slot.resetsAt !== null) {
+    const left = slot.resetsAt - now;
+    bars.push(bar('time', '时间', clamp(1 - left / win.span)));
+    meta = `${win.stamp(slot.resetsAt)} 重置 · ${left > 0 ? `还有 ${formatCountdown(left)}` : '已到重置时间'}`;
+  }
+  return `<div ${attrs}>${top}${bars.join('')}<p class="quota-meta">${meta}</p></div>`;
 }
 
 function cards(accounts: QuotaAccount[], now: number) {
   const groups = groupAccounts(accounts);
-  return card('five-hour', '5 小时', groups, (entry) => entry.fiveHour,
-    (slot) => resetText(slot, now) + (slot.reserve > 0 ? ` · 留量线 ${pct(100 - slot.reserve)}` : ''))
-    + card('week', '本周', groups, (entry) => entry.week, (slot) => `${resetText(slot, now)} · ${aheadText(slot.ahead)}`);
+  const order = groups.flat();
+  return windowKinds.map((win) => {
+    const body = groups.map((group) => `<div class="quota-group">${group.map((entry) => row(entry, win, accountColor(entry.account, order.indexOf(entry)), now)).join('')}</div>`).join('');
+    return `<article class="quota-card" data-card="${win.kind}"><h2>${win.title}</h2>${body}</article>`;
+  }).join('');
 }
 
 export function renderQuota(data: QuotaDashboard, now: number) {
