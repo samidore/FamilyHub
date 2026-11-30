@@ -58,7 +58,7 @@ async function mountQuota(page: Page) {
   }, bundle);
 }
 
-test('quota dashboard shows advice, two window cards, chart and fresh footer', async ({ page }, testInfo) => {
+test('quota dashboard shows advice, two window cards, chart and fresh footer', async ({ page }) => {
   await mountQuota(page);
   await expect(page.locator('#quota-message')).toHaveText('正在读取额度数据…');
   await page.evaluate((data) => (window as any).quota.emit(data), sample());
@@ -94,12 +94,14 @@ test('quota dashboard shows advice, two window cards, chart and fresh footer', a
   await expect(week.locator('[data-account="claude-main"] .quota-meta')).toHaveText('12-02 09:00 重置 · 还有 2 天 12 小时');
   await expect(page.locator('#quota-cards')).not.toContainText(/留量|超前|落后|持平/);
 
-  // Two bars per live row: usage against its budget, and time elapsed since resets_at − window length.
+  // The weekly row has two bars (usage against its budget, time elapsed since resets_at − 7 days); the 5-hour row only usage.
   const fills = (row: typeof samiFive) => row.locator('.quota-bar').evaluateAll((bars) =>
     bars.map((bar) => `${(bar as HTMLElement).dataset.bar}:${(bar.querySelector('i') as HTMLElement).style.width}`));
-  expect(await fills(samiFive)).toEqual(['used:73.3%', 'time:72.3%']);
-  expect(await fills(mainFive)).toEqual(['used:10%', 'time:50%']);
+  expect(await fills(samiFive)).toEqual(['used:73.3%']);
+  expect(await fills(mainFive)).toEqual(['used:10%']);
   expect(await fills(samiWeek)).toEqual(['used:86.3%', 'time:91.1%']);
+  await expect(fiveHour.locator('[data-bar="time"]')).toHaveCount(0);
+  await expect(week.locator('[data-bar="time"]')).toHaveCount(3);
 
   const freshFive = fiveHour.locator('[data-account="codex-main"]');
   await expect(freshFive.locator('.quota-meta')).toHaveText('窗口未开');
@@ -117,8 +119,6 @@ test('quota dashboard shows advice, two window cards, chart and fresh footer', a
   await expect(page.locator('#quota-footer')).toContainText('数据生成于 11-29 20:56');
   await expect(page.locator('.quota-stale')).toHaveCount(0);
   await expect(page.locator('#quota-message')).toBeHidden();
-  // Mobile review screenshot, kept in the test output folder.
-  await page.screenshot({ path: testInfo.outputPath('quota-mobile.png'), fullPage: true });
 });
 
 test('quota dashboard flags stale data and handles empty or signed-out states', async ({ page }) => {
