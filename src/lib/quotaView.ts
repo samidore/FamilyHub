@@ -13,6 +13,15 @@ export interface QuotaDashboard {
 
 export const staleAfterMs = 2 * 3600_000;
 
+// Fixed display order, grouped; accounts not listed form a trailing group.
+const accountGroups = [['claude-main'], ['codex-main', 'codex-sami'], ['claude-sami']];
+export function groupAccounts(accounts: QuotaAccount[]): QuotaAccount[][] {
+  const known = new Set(accountGroups.flat());
+  const groups = accountGroups.map((names) => names.flatMap((name) => accounts.filter((entry) => entry.account === name)));
+  groups.push(accounts.filter((entry) => !known.has(entry.account)));
+  return groups.filter((group) => group.length);
+}
+
 type Raw = Record<string, unknown>;
 const record = (value: unknown): Raw | null => (value && typeof value === 'object' && !Array.isArray(value) ? value as Raw : null);
 const list = (value: unknown): unknown[] => (Array.isArray(value) ? value : record(value) ? Object.values(value as Raw) : []);
@@ -71,4 +80,3 @@ export function formatCountdown(ms: number) {
 }
 
 export const escapeHtml = (value: string) => value.replace(/[&<>"']/g, (char) => `&#${char.charCodeAt(0)};`);
-export const clampPercent =(value: number) => Math.min(100, Math.max(0, value));

@@ -56,32 +56,51 @@ async function mountQuota(page: Page) {
   }, bundle);
 }
 
-test('quota dashboard shows advice, four cards, bars, chart and fresh footer', async ({ page }) => {
+test('quota dashboard shows advice, two window cards, chart and fresh footer', async ({ page }) => {
   await mountQuota(page);
   await expect(page.locator('#quota-message')).toHaveText('正在读取额度数据…');
   await page.evaluate((data) => (window as any).quota.emit(data), sample());
 
   await expect(page.locator('#quota-advice li')).toHaveText(['claude-sami 周额度还可用 13%，11-30 12:00 重置，优先用', 'codex-sami 出错，需要重新登录']);
-  await expect(page.locator('.quota-card')).toHaveCount(4);
+  await expect(page.locator('.quota-card h2')).toHaveText(['5 小时', '本周']);
 
-  const sami = page.locator('.quota-card[data-account="claude-sami"]');
-  await expect(sami.locator('[data-row="five-hour"] .quota-reserve')).toHaveAttribute('style', 'left:60%');
-  await expect(sami.locator('[data-row="five-hour"] .quota-fill')).toHaveAttribute('style', 'width:44%');
-  await expect(sami.locator('[data-row="five-hour"] .quota-meta')).toHaveText('重置 11-29 22:23 · 还剩 1小时23分');
-  await expect(sami.locator('[data-row="week"] .quota-pace')).toHaveAttribute('style', 'left:14.3%');
-  await expect(sami.locator('[data-row="week"] .quota-meta')).toHaveText('重置 11-30 12:00 · 还剩 15小时0分 · 超前 67.7%');
-  await expect(page.locator('.quota-card[data-account="claude-main"] [data-row="week"] .quota-meta')).toContainText('落后 10%');
+  const order = ['claude-main', 'codex-main', 'codex-sami', 'claude-sami'];
+  const fiveHour = page.locator('.quota-card[data-card="five-hour"]');
+  const week = page.locator('.quota-card[data-card="week"]');
+  for (const card of [fiveHour, week]) {
+    await expect(card.locator('.quota-row')).toHaveCount(4);
+    await expect(card.locator('.quota-row-head > span')).toHaveText(order);
+    // Three groups: claude-main | codex pair | claude-sami, each after the first divided by a rule.
+    await expect(card.locator('.quota-group')).toHaveCount(3);
+    await expect(card.locator('.quota-group:nth-of-type(1) .quota-row')).toHaveCount(1);
+    await expect(card.locator('.quota-group:nth-of-type(2) .quota-row')).toHaveCount(2);
+    await expect(card.locator('.quota-group:nth-of-type(3) .quota-row')).toHaveCount(1);
+    expect(await card.locator('.quota-group').nth(0).evaluate((el) => getComputedStyle(el).borderTopWidth)).toBe('0px');
+    expect(await card.locator('.quota-group').nth(1).evaluate((el) => getComputedStyle(el).borderTopWidth)).toBe('1px');
+    expect(await card.locator('.quota-group').nth(2).evaluate((el) => getComputedStyle(el).borderTopWidth)).toBe('1px');
+  }
+  await expect(page.locator('.quota-bar, .quota-fill, .quota-reserve, .quota-pace')).toHaveCount(0);
 
-  const codex = page.locator('.quota-card[data-account="codex-main"]');
-  await expect(codex.locator('[data-row="five-hour"] .quota-meta')).toHaveText('窗口未开');
-  await expect(codex.locator('.quota-reserve')).toHaveCount(0);
+  const samiFive = fiveHour.locator('[data-account="claude-sami"]');
+  await expect(samiFive).toContainText('已用 44%');
+  await expect(samiFive.locator('.quota-meta')).toHaveText('重置 11-29 22:23 · 还剩 1小时23分 · 留量线 60%');
+  await expect(fiveHour.locator('[data-account="claude-main"] .quota-meta')).toHaveText('重置 11-29 23:30 · 还剩 2小时30分');
+  const samiWeek = week.locator('[data-account="claude-sami"]');
+  await expect(samiWeek.locator('.quota-meta')).toHaveText('重置 11-30 12:00 · 还剩 15小时0分 · 超前 67.7%');
+  await expect(week.locator('[data-account="claude-main"] .quota-meta')).toContainText('落后 10%');
+  await expect(week.locator('[data-account="codex-main"] .quota-meta')).toContainText('与进度持平');
 
-  const broken = page.locator('.quota-card[data-account="codex-sami"]');
-  await expect(broken).toContainText('token expired: run codex login');
-  await expect(broken.locator('.quota-bar')).toHaveCount(0);
+  await expect(fiveHour.locator('[data-account="codex-main"] .quota-meta')).toHaveText('窗口未开');
+
+  for (const card of [fiveHour, week]) {
+    const broken = card.locator('[data-account="codex-sami"]');
+    await expect(broken).toContainText('token expired: run codex login');
+    await expect(broken).not.toContainText('已用');
+    await expect(broken.locator('.quota-meta')).toHaveCount(0);
+  }
 
   await expect(page.locator('.quota-line')).toHaveCount(4);
-  await expect(page.locator('.quota-legend li')).toHaveCount(4);
+  await expect(page.locator('.quota-legend li')).toHaveText(['claude-main 30%', 'codex-main 50%', 'codex-sami 20%', 'claude-sami 82%']);
   await expect(page.locator('#quota-footer')).toContainText('数据生成于 11-29 20:56');
   await expect(page.locator('.quota-stale')).toHaveCount(0);
   await expect(page.locator('#quota-message')).toBeHidden();

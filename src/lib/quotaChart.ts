@@ -1,5 +1,5 @@
 /** Builds the 7-day weekly-usage line chart (SVG + legend) for all quota accounts. */
-import { escapeHtml, formatDay, type QuotaDashboard } from './quotaView.ts';
+import { escapeHtml, formatDay, groupAccounts, type QuotaDashboard } from './quotaView.ts';
 
 // Validated categorical order (dataviz palette, light surface); colour follows the account, not its position.
 const seriesColors: Record<string, string> = { 'claude-main': '#257de0', 'claude-sami': '#f47230', 'codex-main': '#6a4ce2', 'codex-sami': '#00b894' };
@@ -24,7 +24,7 @@ export function buildQuotaChart(data: QuotaDashboard, now: number) {
     parts.push(`<text class="quota-axis" x="${x(tick)}" y="${H - 6}" text-anchor="middle">${formatDay(tick)}</text>`);
   }
   const legend: string[] = [];
-  data.accounts.forEach((entry, index) => {
+  groupAccounts(data.accounts).flat().forEach((entry, index) => {
     const color = accountColor(entry.account, index);
     const points = (data.history[entry.account] ?? []).filter((point) => point.at >= start && point.at <= now);
     if (points.length > 1) {

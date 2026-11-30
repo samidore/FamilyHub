@@ -3,17 +3,12 @@ import { onValue, ref } from 'firebase/database';
 import { FirebaseHouseholdSession, hasCompleteFirebaseConfig, type FirebaseConfig, type HouseholdSessionStatus } from './householdSession.ts';
 import { buildQuotaChart } from './quotaChart.ts';
 import {
-  clampPercent, escapeHtml, formatCountdown, formatStamp, parseQuota, staleAfterMs,
+  escapeHtml, formatCountdown, formatStamp, groupAccounts, parseQuota, staleAfterMs,
   type QuotaAccount, type QuotaDashboard, type QuotaWindow,
 } from './quotaView.ts';
 
 const get = <T extends HTMLElement>(id: string) => document.getElementById(id) as T;
 const pct = (value: number) => `${Math.round(value * 10) / 10}%`;
-
-function bar(used: number, marker: { kind: 'reserve' | 'pace'; at: number } | null) {
-  const line = marker ? `<i class="quota-${marker.kind}" style="left:${clampPercent(marker.at)}%"></i>` : '';
-  return `<div class="quota-bar"><i class="quota-fill" style="width:${clampPercent(used)}%"></i>${line}</div>`;
-}
 
 function resetText(slot: QuotaWindow, now: number) {
   if (slot.fresh) return '窗口未开';
@@ -25,27 +20,31 @@ function aheadText(ahead: number) {
   return ahead > 0 ? `超前 ${pct(ahead)}` : ahead < 0 ? `落后 ${pct(-ahead)}` : '与进度持平';
 }
 
-function row(kind: string, label: string, slot: QuotaWindow, marker: Parameters<typeof bar>[1], meta: string) {
-  return `<div class="quota-row" data-row="${kind}"><div class="quota-row-head"><span>${label}</span><strong>已用 ${pct(slot.used)}</strong></div>${bar(slot.used, marker)}<p class="quota-meta">${meta}</p></div>`;
+function row(entry: QuotaAccount, slot: QuotaWindow | null, meta: (slot: QuotaWindow) => string) {
+  const name = escapeHtml(entry.account);
+  const attrs = `class="quota-row" data-account="${name}" data-error="${Boolean(entry.error)}"`;
+  if (entry.error) return `<div ${attrs}><div class="quota-row-head"><span>${name}</span></div><p class="quota-error">${escapeHtml(entry.error)}</p></div>`;
+  if (!slot) return '';
+  return `<div ${attrs}><div class="quota-row-head"><span>${name}</span><strong>已用 ${pct(slot.used)}</strong></div><p class="quota-meta">${meta(slot)}</p></div>`;
 }
 
-function card(entry: QuotaAccount, now: number) {
-  const body = entry.error
-    ? `<p class="quota-error">${escapeHtml(entry.error)}</p>`
-    : [
-      entry.fiveHour && row('five-hour', '5 小时', entry.fiveHour,
-        entry.fiveHour.reserve > 0 ? { kind: 'reserve', at: 100 - entry.fiveHour.reserve } : null, resetText(entry.fiveHour, now)),
-      entry.week && row('week', '本周', entry.week, { kind: 'pace', at: entry.week.pace },
-        `${resetText(entry.week, now)} · ${aheadText(entry.week.ahead)}`),
-    ].filter(Boolean).join('');
-  return `<article class="quota-card" data-account="${escapeHtml(entry.account)}" data-error="${Boolean(entry.error)}"><h2>${escapeHtml(entry.account)}</h2>${body}</article>`;
+function card(kind: string, title: string, groups: QuotaAccount[][], pick: (entry: QuotaAccount) => QuotaWindow | null, meta: (slot: QuotaWindow) => string) {
+  const body = groups.map((group) => `<div class="quota-group">${group.map((entry) => row(entry, pick(entry), meta)).join('')}</div>`).join('');
+  return `<article class="quota-card" data-card="${kind}"><h2>${title}</h2>${body}</article>`;
+}
+
+function cards(accounts: QuotaAccount[], now: number) {
+  const groups = groupAccounts(accounts);
+  return card('five-hour', '5 小时', groups, (entry) => entry.fiveHour,
+    (slot) => resetText(slot, now) + (slot.reserve > 0 ? ` · 留量线 ${pct(100 - slot.reserve)}` : ''))
+    + card('week', '本周', groups, (entry) => entry.week, (slot) => `${resetText(slot, now)} · ${aheadText(slot.ahead)}`);
 }
 
 export function renderQuota(data: QuotaDashboard, now: number) {
   const advice = get('quota-advice');
   advice.innerHTML = data.advice.map((line) => `<li>${escapeHtml(line)}</li>`).join('');
   advice.hidden = !data.advice.length;
-  get('quota-cards').innerHTML = data.accounts.map((entry) => card(entry, now)).join('');
+  get('quota-cards').innerHTML = cards(data.accounts, now);
   get('quota-chart').innerHTML = buildQuotaChart(data, now);
   const stale = now - data.generatedAt > staleAfterMs;
   get('quota-footer').innerHTML = `数据生成于 ${formatStamp(data.generatedAt)}${stale ? ' <strong class="quota-stale">数据过期</strong>' : ''}`;
