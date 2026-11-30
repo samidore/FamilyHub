@@ -94,18 +94,15 @@ test('quota dashboard shows advice, two window cards, chart and fresh footer', a
   await expect(week.locator('[data-account="claude-main"] .quota-meta')).toHaveText('12-02 09:00 重置 · 还有 2 天 12 小时');
   await expect(page.locator('#quota-cards')).not.toContainText(/留量|超前|落后|持平/);
 
-  // The weekly row has two bars (usage against its budget, time elapsed since resets_at − 7 days); the 5-hour row only usage.
-  const fills = (row: typeof samiFive) => row.locator('.quota-bar').evaluateAll((bars) =>
+  // The 5-hour card has no progress bars; the weekly row has two (usage against its budget, time elapsed since resets_at − 7 days).
+  await expect(fiveHour.locator('.quota-bar, .quota-track')).toHaveCount(0);
+  const fills = (row: typeof samiWeek) => row.locator('.quota-bar').evaluateAll((bars) =>
     bars.map((bar) => `${(bar as HTMLElement).dataset.bar}:${(bar.querySelector('i') as HTMLElement).style.width}`));
-  expect(await fills(samiFive)).toEqual(['used:73.3%']);
-  expect(await fills(mainFive)).toEqual(['used:10%']);
   expect(await fills(samiWeek)).toEqual(['used:86.3%', 'time:91.1%']);
-  await expect(fiveHour.locator('[data-bar="time"]')).toHaveCount(0);
   await expect(week.locator('[data-bar="time"]')).toHaveCount(3);
 
   const freshFive = fiveHour.locator('[data-account="codex-main"]');
   await expect(freshFive.locator('.quota-meta')).toHaveText('窗口未开');
-  await expect(freshFive.locator('.quota-bar')).toHaveCount(0);
 
   for (const card of [fiveHour, week]) {
     const broken = card.locator('[data-account="codex-sami"]');

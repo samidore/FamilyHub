@@ -12,7 +12,7 @@ const num = (value: number) => String(Math.round(value * 10) / 10);
 const clamp = (value: number) => Math.min(1, Math.max(0, value));
 const hourMs = 3_600_000;
 
-// Each card is one rolling window that ends at resets_at; only the weekly one needs the date and a time bar.
+// Each card is one rolling window that ends at resets_at; only the weekly one needs the date and bars.
 interface WindowKind { kind: string; title: string; span: number | null; stamp: (ms: number) => string; pick: (entry: QuotaAccount) => QuotaWindow | null }
 const windowKinds: WindowKind[] = [
   { kind: 'five-hour', title: '5 小时', span: null, stamp: formatClock, pick: (entry) => entry.fiveHour },
@@ -42,8 +42,8 @@ function row(entry: QuotaAccount, win: WindowKind, color: string, now: number) {
   const used = usage(slot);
   const top = head(`<strong class="quota-used"><small>已用</small> ${used.text}</strong>`);
   if (slot.fresh) return `<div ${attrs}>${top}<p class="quota-meta">窗口未开</p></div>`;
-  // The 5-hour card has one bar, so its label is blank but keeps the column that lines it up with the weekly bars.
-  const bars = [bar('used', win.span === null ? '' : '额度', used.fraction, color)];
+  // Only the weekly card draws bars; the 5-hour usage is read from the numbers.
+  const bars = win.span === null ? [] : [bar('used', '额度', used.fraction, color)];
   let meta = '重置时间未知';
   if (slot.resetsAt !== null) {
     const left = slot.resetsAt - now;
