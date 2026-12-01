@@ -2,8 +2,9 @@
 import { onValue, ref } from 'firebase/database';
 import { FirebaseHouseholdSession, hasCompleteFirebaseConfig, type FirebaseConfig, type HouseholdSessionStatus } from './householdSession.ts';
 import { accountColor, buildQuotaChart } from './quotaChart.ts';
+import { buildTaskList, tickTasks } from './quotaTasks.ts';
 import {
-  escapeHtml, formatClock, formatCountdown, formatStamp, groupAccounts, parseQuota, staleAfterMs,
+  escapeHtml, formatAge, formatClock, formatCountdown, formatStamp, groupAccounts, parseQuota, staleAfterMs,
   type QuotaAccount, type QuotaDashboard, type QuotaWindow,
 } from './quotaView.ts';
 
@@ -39,13 +40,16 @@ function row(entry: QuotaAccount, win: WindowKind, color: string, now: number) {
   if (entry.error) return `<div ${attrs}>${head('')}<p class="quota-error">${escapeHtml(entry.error)}</p></div>`;
   const slot = win.pick(entry);
   if (!slot) return '';
+  // The reading age is per account, so it sits once on the short 5-hour meta line.
+  const age = win.span === null && entry.asOf !== null ? `<span class="quota-age">读数 ${formatAge(now - entry.asOf)}</span>` : '';
+  const foot = (meta: string) => (age ? `<div class="quota-foot"><p class="quota-meta">${meta}</p>${age}</div>` : `<p class="quota-meta">${meta}</p>`);
   // Past its reset time the published usage is stale: the 5-hour window reads as not started, the weekly one as reset.
   const reset = !slot.fresh && slot.resetsAt !== null && slot.resetsAt < now;
-  if (reset && win.span !== null) return `<div ${attrs}>${head('<strong class="quota-used">已重置</strong>')}<p class="quota-meta">等下次数据更新</p></div>`;
-  if (reset) return `<div ${attrs}>${head('')}<p class="quota-meta">窗口未开</p></div>`;
+  if (reset && win.span !== null) return `<div ${attrs}>${head('<strong class="quota-used">已重置</strong>')}${foot('等下次数据更新')}</div>`;
+  if (reset) return `<div ${attrs}>${head('')}${foot('窗口未开')}</div>`;
   const used = usage(slot);
   const top = head(`<strong class="quota-used"><small>已用</small> ${used.text}</strong>`);
-  if (slot.fresh) return `<div ${attrs}>${top}<p class="quota-meta">窗口未开</p></div>`;
+  if (slot.fresh) return `<div ${attrs}>${top}${foot('窗口未开')}</div>`;
   // Only the weekly card draws bars; the 5-hour usage is read from the numbers.
   const bars = win.span === null ? [] : [bar('used', '额度', used.fraction, color)];
   let meta = '重置时间未知';
@@ -54,7 +58,7 @@ function row(entry: QuotaAccount, win: WindowKind, color: string, now: number) {
     if (win.span !== null) bars.push(bar('time', '时间', clamp(1 - left / win.span)));
     meta = `${win.stamp(slot.resetsAt)} 重置 · ${left > 0 ? `还有 ${formatCountdown(left)}` : '已到重置时间'}`;
   }
-  return `<div ${attrs}>${top}${bars.join('')}<p class="quota-meta">${meta}</p></div>`;
+  return `<div ${attrs}>${top}${bars.join('')}${foot(meta)}</div>`;
 }
 
 function cards(accounts: QuotaAccount[], now: number) {
@@ -72,6 +76,8 @@ export function renderQuota(data: QuotaDashboard, now: number) {
   advice.hidden = !data.advice.length;
   get('quota-cards').innerHTML = cards(data.accounts, now);
   get('quota-chart').innerHTML = buildQuotaChart(data, now);
+  get('quota-tasks').innerHTML = buildTaskList(data.tasks, now);
+  get('quota-tasks-panel').hidden = !data.tasks.length;
   const stale = now - data.generatedAt > staleAfterMs;
   get('quota-footer').innerHTML = `数据生成于 ${formatStamp(data.generatedAt)}${stale ? ' <strong class="quota-stale">数据过期</strong>' : ''}`;
 }
@@ -139,5 +145,6 @@ export function mountQuotaUi(config: Partial<FirebaseConfig>) {
   void session.ready.catch((error: Error) => setNote(error.message));
   // Countdowns and the stale flag follow the clock, not the last publish.
   window.setInterval(draw, 30_000);
+  window.setInterval(() => tickTasks(get('quota-tasks'), Date.now()), 1000);
   document.addEventListener('visibilitychange', () => { if (!document.hidden) draw(); });
 }

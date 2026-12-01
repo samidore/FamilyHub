@@ -116,6 +116,7 @@ test('quota dashboard shows advice, two window cards, chart and fresh footer', a
   await expect(page.locator('#quota-footer')).toContainText('数据生成于 11-29 20:56');
   await expect(page.locator('.quota-stale')).toHaveCount(0);
   await expect(page.locator('#quota-message')).toBeHidden();
+  await expect(page.locator('#quota-tasks-panel')).toBeHidden();
 });
 
 test('quota dashboard shows windows past resets_at as not started / reset', async ({ page }) => {
@@ -132,6 +133,39 @@ test('quota dashboard shows windows past resets_at as not started / reset', asyn
   await expect(samiWeek.locator('.quota-used')).toHaveText('已重置');
   await expect(samiWeek.locator('.quota-bar')).toHaveCount(0);
   await expect(samiWeek.locator('.quota-meta')).toHaveText('等下次数据更新');
+});
+
+test('quota dashboard shows reading ages and agent tasks with a live clock', async ({ page }) => {
+  await mountQuota(page);
+  const data: Record<string, any> = sample();
+  data.accounts[2].as_of = '2026-11-29T20:57:00';
+  data.tasks = [
+    { agent: 'sol-medium', account: 'main', name: 'agent-dashboard.md', status: 'running', started_at: '2026-11-29T20:47:30.000628' },
+    { agent: 'claude-opus-high', account: 'sami', name: 'photo-naming.md', status: 'completed', started_at: '2026-11-29T20:00:00', ended_at: '2026-11-29T20:15:20.5' },
+    { agent: 'sol-high', account: 'main', name: 'write-dispatch.md', status: 'failed', started_at: '2026-11-28T10:00:00', ended_at: '2026-11-28T10:00:12' },
+  ];
+  await page.evaluate((value) => (window as any).quota.emit(value), data);
+
+  // Each account's reading age sits once, on its 5-hour row.
+  const fiveHour = page.locator('.quota-card[data-card="five-hour"]');
+  await expect(fiveHour.locator('[data-account="claude-main"] .quota-age')).toHaveText('读数 1 小时前');
+  await expect(fiveHour.locator('[data-account="codex-main"] .quota-age')).toHaveText('读数 3 分钟前');
+  await expect(page.locator('.quota-card[data-card="week"] .quota-age')).toHaveCount(0);
+
+  const running = page.locator('.task-list[data-group="running"] .task');
+  const finished = page.locator('.task-list[data-group="finished"] .task');
+  await expect(page.locator('.task-group-title')).toHaveText(['进行中1', '已结束2']);
+  await expect(running.locator('.task-name')).toHaveText(['agent-dashboard.md']);
+  await expect(running.locator('.task-who')).toHaveText('sol-medium · main');
+  await expect(running.locator('.task-state')).toHaveText('20:47 开始');
+  await expect(running.locator('.task-time')).toHaveText('12:30');
+  await expect(finished.locator('.task-name')).toHaveText(['photo-naming.md', 'write-dispatch.md']);
+  await expect(finished.locator('.task-time')).toHaveText(['15 分', '12 秒']);
+  await expect(finished.locator('.task-state')).toHaveText(['完成 20:15', '失败 11-28 10:00']);
+
+  // The running clock advances between the 30-second redraws.
+  await page.clock.setFixedTime(new Date(now.getTime() + 5_000));
+  await expect(running.locator('.task-time')).toHaveText('12:35');
 });
 
 test('quota dashboard flags stale data and handles empty or signed-out states', async ({ page }) => {

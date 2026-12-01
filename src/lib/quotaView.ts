@@ -2,13 +2,16 @@
  * Reads: households/<id>/opsQuota (RTDB JSON from scripts/publish-quota.mjs; null and empty fields are absent)
  */
 export interface QuotaWindow { used: number; resetsAt: number | null; fresh: boolean; reserve: number }
-export interface QuotaAccount { account: string; error: string; fiveHour: QuotaWindow | null; week: QuotaWindow | null }
+export interface QuotaAccount { account: string; asOf: number | null; error: string; fiveHour: QuotaWindow | null; week: QuotaWindow | null }
 export interface QuotaPoint { at: number; week: number }
+// Published newest-first with running tasks ahead of finished ones; endedAt is null while running.
+export interface QuotaTask { agent: string; account: string; name: string; status: string; startedAt: number; endedAt: number | null }
 export interface QuotaDashboard {
   generatedAt: number;
   accounts: QuotaAccount[];
   advice: string[];
   history: Record<string, QuotaPoint[]>;
+  tasks: QuotaTask[];
 }
 
 export const staleAfterMs = 2 * 3600_000;
@@ -26,9 +29,11 @@ type Raw = Record<string, unknown>;
 const record = (value: unknown): Raw | null => (value && typeof value === 'object' && !Array.isArray(value) ? value as Raw : null);
 const list = (value: unknown): unknown[] => (Array.isArray(value) ? value : record(value) ? Object.values(value as Raw) : []);
 const num = (value: unknown) => (typeof value === 'number' && Number.isFinite(value) ? value : 0);
-// Times are local and carry no zone suffix, which Date.parse reads as local time.
+const text = (value: unknown) => (typeof value === 'string' ? value : '');
+// Quota times are local without a zone suffix, which Date.parse reads as local time; task and reading
+// times carry an offset and microseconds, trimmed to milliseconds for strict (Safari) parsers.
 const time = (value: unknown) => {
-  const parsed = typeof value === 'string' ? Date.parse(value) : NaN;
+  const parsed = typeof value === 'string' ? Date.parse(value.replace(/(\.\d{3})\d+/, '$1')) : NaN;
   return Number.isNaN(parsed) ? null : parsed;
 };
 
@@ -47,7 +52,8 @@ export function parseQuota(value: unknown): QuotaDashboard | null {
     if (!item || typeof item.account !== 'string') return [];
     return [{
       account: item.account,
-      error: typeof item.error === 'string' ? item.error : '',
+      asOf: time(item.as_of),
+      error: text(item.error),
       fiveHour: parseWindow(item.five_hour),
       week: parseWindow(item.week),
     }];
@@ -60,7 +66,13 @@ export function parseQuota(value: unknown): QuotaDashboard | null {
       return parsed === null ? [] : [{ at: parsed, week: num(week) }];
     }).sort((a, b) => a.at - b.at);
   }
-  return { generatedAt, accounts, advice: list(raw.advice).filter((line): line is string => typeof line === 'string'), history };
+  const tasks = list(raw.tasks).flatMap((entry) => {
+    const item = record(entry);
+    const startedAt = time(item?.started_at);
+    if (!item || startedAt === null) return [];
+    return [{ agent: text(item.agent), account: text(item.account), name: text(item.name), status: text(item.status), startedAt, endedAt: time(item.ended_at) }];
+  });
+  return { generatedAt, accounts, advice: list(raw.advice).filter((line): line is string => typeof line === 'string'), history, tasks };
 }
 
 const pad = (value: number) => String(value).padStart(2, '0');
@@ -76,5 +88,24 @@ export function formatCountdown(ms: number) {
   if (days) return `${days} 天 ${hours} 小时`;
   return hours ? `${hours} 小时 ${minutes % 60} 分` : `${minutes} 分`;
 }
+
+/** How long ago a reading was taken, e.g. "刚刚", "3 分钟前", "2 小时前". */
+export function formatAge(ms: number) {
+  const minutes = Math.floor(ms / 60_000);
+  if (minutes < 1) return '刚刚';
+  if (minutes < 60) return `${minutes} 分钟前`;
+  return minutes < 1440 ? `${Math.floor(minutes / 60)} 小时前` : `${Math.floor(minutes / 1440)} 天前`;
+}
+
+/** Live running time as a ticking clock, e.g. "4:07" or "1:02:03". */
+export function formatElapsed(ms: number) {
+  const seconds = Math.max(0, Math.floor(ms / 1000));
+  const hours = Math.floor(seconds / 3600);
+  const tail = `${pad(Math.floor((seconds % 3600) / 60))}:${pad(seconds % 60)}`;
+  return hours ? `${hours}:${tail}` : tail.replace(/^0/, '');
+}
+
+/** Total time of a finished task, e.g. "12 秒" or "15 分". */
+export const formatDuration = (ms: number) => (ms < 60_000 ? `${Math.max(0, Math.round(ms / 1000))} 秒` : formatCountdown(ms));
 
 export const escapeHtml = (value: string) => value.replace(/[&<>"']/g, (char) => `&#${char.charCodeAt(0)};`);
