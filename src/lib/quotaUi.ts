@@ -28,9 +28,10 @@ function usage(slot: QuotaWindow) {
     : { text: `${num(slot.used)}%`, fraction: clamp(slot.used / 100) };
 }
 
-function bar(kind: 'used' | 'time', label: string, fraction: number, color = '') {
+function bar(kind: 'used' | 'time', label: string, fraction: number, color = '', mark: number | null = null) {
   const style = `width:${(fraction * 100).toFixed(1)}%${color ? `;background:${color}` : ''}`;
-  return `<div class="quota-bar" data-bar="${kind}"><span>${label}</span><div class="quota-track"><i style="${style}"></i></div></div>`;
+  const line = mark === null ? '' : `<b class="quota-mark" style="left:${(mark * 100).toFixed(1)}%"></b>`;
+  return `<div class="quota-bar" data-bar="${kind}"><span>${label}</span><div class="quota-track"><i style="${style}"></i>${line}</div></div>`;
 }
 
 function row(entry: QuotaAccount, win: WindowKind, color: string, now: number) {
@@ -55,8 +56,11 @@ function row(entry: QuotaAccount, win: WindowKind, color: string, now: number) {
   let meta = '重置时间未知';
   if (slot.resetsAt !== null) {
     const left = slot.resetsAt - now;
-    if (win.span !== null) bars.push(bar('time', '时间', clamp(1 - left / win.span)));
+    // The black mark on the time bar is fullFrom: once time passes it, even full use of every window leaves quota unspent.
+    const full = win.span !== null && slot.fullFrom !== null ? slot.fullFrom : null;
+    if (win.span !== null) bars.push(bar('time', '时间', clamp(1 - left / win.span), '', full === null ? null : clamp(1 - (slot.resetsAt - full) / win.span)));
     meta = `${win.stamp(slot.resetsAt)} 重置 · ${left > 0 ? `还有 ${formatCountdown(left)}` : '已到重置时间'}`;
+    if (full !== null && left > 0) meta += full > now ? ` · 最晚 ${formatStamp(full)} 起满跑` : ' · 满跑也用不完';
   }
   return `<div ${attrs}>${top}${bars.join('')}${foot(meta)}</div>`;
 }

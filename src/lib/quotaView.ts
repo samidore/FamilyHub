@@ -1,7 +1,8 @@
 /** Parses the published quota dashboard and formats its times for display.
  * Reads: households/<id>/opsQuota (RTDB JSON from scripts/publish-quota.mjs; null and empty fields are absent)
  */
-export interface QuotaWindow { used: number; resetsAt: number | null; fresh: boolean; reserve: number }
+// fullFrom (weekly only): latest moment from which using every 5-hour window to its limit still spends the rest of the week.
+export interface QuotaWindow { used: number; resetsAt: number | null; fresh: boolean; reserve: number; fullFrom: number | null }
 export interface QuotaAccount { account: string; asOf: number | null; error: string; fiveHour: QuotaWindow | null; week: QuotaWindow | null }
 export interface QuotaPoint { at: number; week: number }
 // Published newest-first with running tasks ahead of finished ones; endedAt is null while running.
@@ -44,7 +45,7 @@ const time = (value: unknown) => {
 function parseWindow(value: unknown): QuotaWindow | null {
   const raw = record(value);
   if (!raw) return null;
-  return { used: num(raw.used), resetsAt: time(raw.resets_at), fresh: raw.fresh === true, reserve: num(raw.reserve) };
+  return { used: num(raw.used), resetsAt: time(raw.resets_at), fresh: raw.fresh === true, reserve: num(raw.reserve), fullFrom: time(raw.full_from) };
 }
 
 export function parseQuota(value: unknown): QuotaDashboard | null {
