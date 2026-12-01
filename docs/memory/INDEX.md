@@ -4,3 +4,4 @@
 记忆不保存家庭实时数据、账号或推送密钥；产品非目标按 canonical 文档。
 
 - [notifications](notifications.md) — 免费推送的约束与待选方案边界
+- [appearance](appearance.md) — 深色只限看板页
