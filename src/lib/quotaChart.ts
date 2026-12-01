@@ -1,12 +1,12 @@
 /** Builds the 7-day weekly-usage line chart (SVG + legend) for all quota accounts. */
 import { escapeHtml, formatDay, groupAccounts, type QuotaDashboard } from './quotaView.ts';
 
-// Validated categorical order (dataviz palette, light surface); colour follows the account, not its position.
-const seriesColors: Record<string, string> = { 'claude-main': '#257de0', 'claude-sami': '#f47230', 'codex-main': '#6a4ce2', 'codex-sami': '#00b894' };
-const spareColors = ['#f2a600', '#ee7fac', '#008a17', '#ec4647'];
+// Categorical colours lifted for the dark surface; colour follows the account, not its position.
+const seriesColors: Record<string, string> = { 'claude-main': '#4d9bf5', 'claude-sami': '#f7894f', 'codex-main': '#9d87ff', 'codex-sami': '#2fd3a6' };
+const spareColors = ['#f5bd3d', '#f28fba', '#5ccf63', '#f26b6b'];
 export const accountColor = (account: string, index: number) => seriesColors[account] ?? spareColors[index % spareColors.length];
 
-const W = 340, H = 190, left = 34, right = 10, top = 10, bottom = 24;
+const W = 340, H = 190, left = 40, right = 10, top = 10, bottom = 24;
 const days = 7, dayMs = 86_400_000;
 const escape = escapeHtml;
 
@@ -31,7 +31,7 @@ export function buildQuotaChart(data: QuotaDashboard, now: number) {
       parts.push(`<polyline class="quota-line" data-account="${escape(entry.account)}" fill="none" stroke="${color}" stroke-width="2" stroke-linejoin="round" points="${points.map((point) => `${x(point.at).toFixed(1)},${y(point.week).toFixed(1)}`).join(' ')}"/>`);
     }
     const last = points.at(-1);
-    if (last) parts.push(`<circle cx="${x(last.at).toFixed(1)}" cy="${y(last.week).toFixed(1)}" r="4" fill="${color}" stroke="#fff" stroke-width="2"/>`);
+    if (last) parts.push(`<circle cx="${x(last.at).toFixed(1)}" cy="${y(last.week).toFixed(1)}" r="4" fill="${color}" class="quota-dot"/>`);
     legend.push(`<li><i style="background:${color}"></i>${escape(entry.account)}${last ? ` <small>${Math.round(last.week)}%</small>` : ''}</li>`);
   });
   return `<svg class="quota-chart" viewBox="0 0 ${W} ${H}" role="img" aria-label="近 7 天各账号周用量">${parts.join('')}</svg><ul class="quota-legend">${legend.join('')}</ul>`;

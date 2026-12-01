@@ -2,27 +2,34 @@
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import '../../styles/quota.css';
 ---
-<BaseLayout title="AI 额度 | FamilyHub" description="开发者自用：AI 账号额度与重置时间。" pageClass="quota-page" themeColor="#e7efe8">
+<BaseLayout title="AI 看板 | FamilyHub" description="开发者自用：AI 账号额度与 Agent 任务。" pageClass="quota-page" themeColor="#0e1014">
   <main id="main-content" class="shell quota-shell">
-    <h1>AI 额度</h1>
+    <header class="quota-head">
+      <h1>AI 看板</h1>
+      <button id="quota-sign-out" class="quota-link" type="button" hidden>退出登录</button>
+    </header>
     <section class="quota-auth" aria-live="polite">
       <p id="quota-message">正在确认家庭登录状态…</p>
       <div class="quota-auth-actions">
         <button id="quota-sign-in" type="button" hidden>使用 Google 登录</button>
         <button id="quota-refresh-access" type="button" hidden>重新检查权限</button>
         <button id="quota-retry" type="button" hidden>重新读取</button>
-        <button id="quota-sign-out" type="button" hidden>退出登录</button>
       </div>
     </section>
     <div id="quota-app" hidden>
-      <ul id="quota-advice" class="quota-advice" aria-label="建议" hidden></ul>
-      <div id="quota-cards" class="quota-cards"></div>
-      <section class="quota-panel" aria-labelledby="quota-chart-title">
-        <h2 id="quota-chart-title">近 7 天周用量</h2>
-        <div id="quota-chart"></div>
+      <div class="quota-tabs" role="tablist" aria-label="视图">
+        <button id="quota-tab-quota" type="button" role="tab" aria-selected="true" aria-controls="quota-view-quota">额度</button>
+        <button id="quota-tab-tasks" type="button" role="tab" aria-selected="false" aria-controls="quota-view-tasks">任务<span id="quota-tab-count" class="quota-tab-count" hidden></span></button>
+      </div>
+      <section id="quota-view-quota" role="tabpanel" aria-labelledby="quota-tab-quota">
+        <ul id="quota-advice" class="quota-advice" aria-label="建议" hidden></ul>
+        <div id="quota-cards" class="quota-cards"></div>
+        <section class="quota-panel" aria-labelledby="quota-chart-title">
+          <h2 id="quota-chart-title">近 7 天周用量</h2>
+          <div id="quota-chart"></div>
+        </section>
       </section>
-      <section id="quota-tasks-panel" class="quota-panel" aria-labelledby="quota-tasks-title" hidden>
-        <h2 id="quota-tasks-title">Agent 任务</h2>
+      <section id="quota-view-tasks" role="tabpanel" aria-labelledby="quota-tab-tasks" hidden>
         <div id="quota-tasks"></div>
       </section>
       <p id="quota-footer" class="quota-footer"></p>

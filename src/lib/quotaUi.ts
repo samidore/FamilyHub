@@ -77,9 +77,25 @@ export function renderQuota(data: QuotaDashboard, now: number) {
   get('quota-cards').innerHTML = cards(data.accounts, now);
   get('quota-chart').innerHTML = buildQuotaChart(data, now);
   get('quota-tasks').innerHTML = buildTaskList(data.tasks, now);
-  get('quota-tasks-panel').hidden = !data.tasks.length;
+  const running = data.tasks.filter((task) => task.endedAt === null).length;
+  const count = get('quota-tab-count');
+  count.textContent = String(running);
+  count.hidden = !running;
   const stale = now - data.generatedAt > staleAfterMs;
   get('quota-footer').innerHTML = `数据生成于 ${formatStamp(data.generatedAt)}${stale ? ' <strong class="quota-stale">数据过期</strong>' : ''}`;
+}
+
+// Two top tabs switch between the quota and task views; the choice is not persisted.
+function mountTabs() {
+  const tabs = ['quota', 'tasks'].map((view) => ({ tab: get<HTMLButtonElement>(`quota-tab-${view}`), panel: get(`quota-view-${view}`) }));
+  for (const { tab } of tabs) {
+    tab.addEventListener('click', () => {
+      for (const other of tabs) {
+        other.tab.setAttribute('aria-selected', String(other.tab === tab));
+        other.panel.hidden = other.tab !== tab;
+      }
+    });
+  }
 }
 
 export function mountQuotaUi(config: Partial<FirebaseConfig>) {
@@ -132,6 +148,7 @@ export function mountQuotaUi(config: Partial<FirebaseConfig>) {
     setNote('FamilyHub 的 Firebase 配置不完整，无法读取额度数据。');
     return;
   }
+  mountTabs();
   const session = new FirebaseHouseholdSession(config);
   const act = (button: HTMLButtonElement, action: () => Promise<void>) => {
     button.disabled = true;

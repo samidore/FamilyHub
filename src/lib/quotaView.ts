@@ -5,7 +5,11 @@ export interface QuotaWindow { used: number; resetsAt: number | null; fresh: boo
 export interface QuotaAccount { account: string; asOf: number | null; error: string; fiveHour: QuotaWindow | null; week: QuotaWindow | null }
 export interface QuotaPoint { at: number; week: number }
 // Published newest-first with running tasks ahead of finished ones; endedAt is null while running.
-export interface QuotaTask { agent: string; account: string; name: string; status: string; startedAt: number; endedAt: number | null }
+// Text fields missing from the data are empty strings; fiveHourUsed is percentage points of the 5-hour window.
+export interface QuotaTask {
+  name: string; executor: string; model: string; effort: string; account: string; status: string;
+  startedAt: number; endedAt: number | null; fiveHourUsed: number | null;
+}
 export interface QuotaDashboard {
   generatedAt: number;
   accounts: QuotaAccount[];
@@ -70,7 +74,11 @@ export function parseQuota(value: unknown): QuotaDashboard | null {
     const item = record(entry);
     const startedAt = time(item?.started_at);
     if (!item || startedAt === null) return [];
-    return [{ agent: text(item.agent), account: text(item.account), name: text(item.name), status: text(item.status), startedAt, endedAt: time(item.ended_at) }];
+    return [{
+      name: text(item.name) || text(item.file), executor: text(item.executor), model: text(item.model), effort: text(item.effort),
+      account: text(item.account), status: text(item.status), startedAt, endedAt: time(item.ended_at),
+      fiveHourUsed: typeof item.five_hour_used === 'number' && Number.isFinite(item.five_hour_used) ? item.five_hour_used : null,
+    }];
   });
   return { generatedAt, accounts, advice: list(raw.advice).filter((line): line is string => typeof line === 'string'), history, tasks };
 }
@@ -80,13 +88,13 @@ export const formatDay = (ms: number) => { const date = new Date(ms); return `${
 export const formatClock = (ms: number) => { const date = new Date(ms); return `${pad(date.getHours())}:${pad(date.getMinutes())}`; };
 export const formatStamp = (ms: number) => `${formatDay(ms)} ${formatClock(ms)}`;
 
-/** Time left until a future moment, e.g. "2 天 12 小时" or "1 小时 23 分". */
+/** Time left until a future moment, e.g. "2 天 12 小时" or "1 小时 23 分钟". */
 export function formatCountdown(ms: number) {
   const minutes = Math.floor(ms / 60_000);
   const days = Math.floor(minutes / 1440);
   const hours = Math.floor((minutes % 1440) / 60);
   if (days) return `${days} 天 ${hours} 小时`;
-  return hours ? `${hours} 小时 ${minutes % 60} 分` : `${minutes} 分`;
+  return hours ? `${hours} 小时 ${minutes % 60} 分钟` : `${minutes} 分钟`;
 }
 
 /** How long ago a reading was taken, e.g. "刚刚", "3 分钟前", "2 小时前". */
@@ -97,15 +105,7 @@ export function formatAge(ms: number) {
   return minutes < 1440 ? `${Math.floor(minutes / 60)} 小时前` : `${Math.floor(minutes / 1440)} 天前`;
 }
 
-/** Live running time as a ticking clock, e.g. "4:07" or "1:02:03". */
-export function formatElapsed(ms: number) {
-  const seconds = Math.max(0, Math.floor(ms / 1000));
-  const hours = Math.floor(seconds / 3600);
-  const tail = `${pad(Math.floor((seconds % 3600) / 60))}:${pad(seconds % 60)}`;
-  return hours ? `${hours}:${tail}` : tail.replace(/^0/, '');
-}
-
-/** Total time of a finished task, e.g. "12 秒" or "15 分". */
-export const formatDuration = (ms: number) => (ms < 60_000 ? `${Math.max(0, Math.round(ms / 1000))} 秒` : formatCountdown(ms));
+/** Running or total task time, e.g. "12 秒", "15 分钟" or "1 小时 3 分钟". */
+export const formatDuration = (ms: number) => (ms < 60_000 ? `${Math.max(0, Math.floor(ms / 1000))} 秒` : formatCountdown(ms));
 
 export const escapeHtml = (value: string) => value.replace(/[&<>"']/g, (char) => `&#${char.charCodeAt(0)};`);

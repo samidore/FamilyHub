@@ -1,62 +1,101 @@
-/* Quota dashboard: mobile-first window cards and the 7-day chart. */
+/* AI dashboard: always-dark, phone-sized (440px) quota and task views behind two top tabs. */
+:root:has(.quota-page) {
+  --paper: #0e1014; --surface: #171a20; --surface-sunk: #1e2229;
+  --ink: #eef0f4; --ink-2: #c3c9d2; --muted: #8e96a3;
+  --line: #272c34; --line-strong: #3a414c;
+  --evergreen: #5fcf9a; --evergreen-soft: #18261f; --risk: #ff7a6b;
+  --shadow: none;
+  --fs-xs: 15px; --fs-sm: 17px; --fs-md: 19px; --fs-lg: 21px; --fs-h3: 24px; --fs-h2: 30px;
+  --claude: #e8845e; --codex: #7fa6ff; --gpt: #3fd3a0; --main: #e9ecf1; --sami: #f5c04f;
+  color-scheme: dark;
+}
 .quota-page { background: var(--paper); }
-.quota-shell { max-width: 720px; padding-block: 16px 48px; }
-.quota-shell h1 { margin: 8px 0 12px; font-size: var(--fs-h2); }
+.quota-page .skip-link { color: var(--paper); }
+.quota-shell { max-width: 720px; padding-block: 8px 48px; }
+.quota-head { display: flex; justify-content: space-between; align-items: center; gap: 12px; }
+.quota-head h1 { margin: 8px 0 10px; font-size: var(--fs-h2); line-height: 1.2; }
+.quota-link { min-height: 44px; padding: 0 4px; border: 0; background: none; color: var(--muted); font-size: var(--fs-sm); }
 .quota-auth p { margin: 0 0 8px; color: var(--ink-2); font-size: var(--fs-md); }
 .quota-auth p[hidden] { display: none; }
 .quota-auth-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 12px; }
-.quota-auth-actions button { min-height: 48px; padding: 6px 12px; border: 1px solid var(--line-strong); border-radius: var(--r-control); background: #fff; color: var(--evergreen); font-size: var(--fs-md); }
-.quota-advice { list-style: none; margin: 0 0 14px; padding: 12px 14px; background: var(--evergreen-soft); border: 1px solid var(--line); border-radius: var(--r-inner); }
+.quota-auth-actions:not(:has(button:not([hidden]))) { display: none; }
+.quota-auth-actions button { min-height: 48px; padding: 6px 14px; border: 1px solid var(--line-strong); border-radius: var(--r-control); background: var(--surface); color: var(--ink); font-size: var(--fs-md); }
+
+/* Segmented tabs stay reachable while scrolling a long list. */
+.quota-tabs { position: sticky; top: max(8px, env(safe-area-inset-top)); z-index: 5; display: grid; grid-template-columns: 1fr 1fr; gap: 4px; margin-bottom: 16px; padding: 4px; background: #1a1e25; border: 1px solid var(--line); border-radius: 16px; box-shadow: 0 -8px 0 var(--paper), 0 8px 20px rgb(0 0 0 / 45%); }
+.quota-tabs button { display: flex; justify-content: center; align-items: center; gap: 8px; min-height: 50px; border: 0; border-radius: 12px; background: none; color: var(--muted); font-size: var(--fs-lg); font-weight: 700; }
+.quota-tabs button[aria-selected="true"] { background: #2d333d; color: var(--ink); }
+.quota-tab-count { min-width: 26px; padding: 0 8px; background: var(--evergreen); color: #0e1014; border-radius: var(--r-pill); font-size: var(--fs-xs); line-height: 26px; font-variant-numeric: tabular-nums; }
+
+.quota-advice { list-style: none; margin: 0 0 14px; padding: 12px 16px; background: var(--evergreen-soft); border: 1px solid #24402f; border-radius: 16px; }
 .quota-advice li { padding: 3px 0; font-size: var(--fs-md); font-weight: 700; overflow-wrap: anywhere; }
-.quota-cards { display: grid; gap: 12px; }
-.quota-card, .quota-panel { padding: 14px 16px; background: #fff; border: 1px solid var(--line); border-radius: var(--r-inner); box-shadow: var(--shadow); }
-.quota-panel h2 { margin: 0 0 8px; font-size: var(--fs-lg); }
+.quota-cards { display: grid; gap: 14px; }
+.quota-card, .quota-panel { padding: 16px 18px; background: var(--surface); border: 1px solid var(--line); border-radius: 18px; }
+.quota-panel h2 { margin: 0 0 10px; font-size: var(--fs-lg); }
 /* Window title is a quiet label so the account names carry the card. */
 .quota-card h2 { margin: 0 0 12px; color: var(--evergreen); font-size: var(--fs-sm); font-weight: 700; letter-spacing: .04em; }
 .quota-group + .quota-group { margin-top: 16px; padding-top: 16px; border-top: 1px solid var(--line); }
 .quota-row + .quota-row { margin-top: 24px; }
-.quota-card[data-card="five-hour"] .quota-row + .quota-row { margin-top: 12px; }
+.quota-card[data-card="five-hour"] .quota-row + .quota-row { margin-top: 14px; }
 .quota-card[data-card="five-hour"] .quota-row-head { margin-bottom: 2px; }
 .quota-row-head { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; margin-bottom: 8px; }
 .quota-name { font-size: var(--fs-h3); font-weight: 700; line-height: 1.2; overflow-wrap: anywhere; }
 .quota-used { font-size: var(--fs-h3); font-variant-numeric: tabular-nums; white-space: nowrap; }
 .quota-used small { color: var(--muted); font-size: var(--fs-sm); font-weight: 400; }
-.quota-bar { display: grid; grid-template-columns: 2.6em 1fr; align-items: center; margin-top: 6px; }
+.quota-bar { display: grid; grid-template-columns: 2.6em 1fr; align-items: center; margin-top: 8px; }
 .quota-bar span { color: var(--muted); font-size: var(--fs-xs); }
-.quota-track { height: 10px; background: #e3e9e4; border-radius: var(--r-pill); overflow: hidden; }
-.quota-track i { display: block; height: 100%; min-width: 0; background: #8d9991; border-radius: var(--r-pill); }
+.quota-track { height: 10px; background: #2a2f38; border-radius: var(--r-pill); overflow: hidden; }
+.quota-track i { display: block; height: 100%; min-width: 0; background: #69727f; border-radius: var(--r-pill); }
 .quota-meta { margin: 8px 0 0; color: var(--ink-2); font-size: var(--fs-sm); font-variant-numeric: tabular-nums; }
 .quota-row-head + .quota-meta { margin-top: 0; }
 .quota-foot { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 0 12px; }
 .quota-foot .quota-meta { margin: 0; }
 .quota-age { color: var(--muted); font-size: var(--fs-xs); white-space: nowrap; }
 .quota-error { margin: 0; color: var(--risk); font-size: var(--fs-sm); overflow-wrap: anywhere; }
-.quota-panel { margin-top: 12px; }
+.quota-panel { margin-top: 14px; }
 .quota-chart { display: block; width: 100%; height: auto; }
 .quota-grid { stroke: var(--line); stroke-width: 1; }
-.quota-axis { fill: var(--muted); font-size: 11px; }
-.quota-legend { display: flex; flex-wrap: wrap; gap: 6px 16px; list-style: none; margin: 8px 0 0; padding: 0; font-size: var(--fs-sm); }
+.quota-axis { fill: var(--muted); font-size: 12px; }
+.quota-dot { stroke: var(--surface); stroke-width: 2; }
+.quota-legend { display: flex; flex-wrap: wrap; gap: 6px 16px; list-style: none; margin: 10px 0 0; padding: 0; color: var(--ink-2); font-size: var(--fs-sm); }
 .quota-legend i { display: inline-block; width: 12px; height: 12px; margin-right: 6px; border-radius: 3px; vertical-align: -1px; }
-/* Agent tasks: running rows are tinted with a live clock; finished rows sit below on white. */
-.task-group-title { display: flex; gap: 8px; align-items: baseline; margin: 4px 0 8px; color: var(--evergreen); font-size: var(--fs-sm); font-weight: 700; letter-spacing: .04em; }
-.task-group-title span { color: var(--muted); font-weight: 400; font-variant-numeric: tabular-nums; }
-.task-list + .task-group-title { margin-top: 18px; }
-.task-list { list-style: none; margin: 0; padding: 0; }
-.task { padding: 10px 0; border-top: 1px solid var(--line); }
-.task:first-child { border-top: 0; }
-.task-list[data-group="running"] { display: grid; gap: 8px; }
-.task[data-status="running"] { padding: 10px 12px; background: var(--evergreen-soft); border: 0; border-left: 4px solid var(--evergreen); border-radius: var(--r-control); }
-.task-line { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; }
-.task-name { min-width: 0; font-size: var(--fs-md); font-weight: 700; overflow-wrap: anywhere; }
-.task-time { color: var(--ink-2); font-size: var(--fs-md); font-variant-numeric: tabular-nums; white-space: nowrap; }
-.task[data-status="running"] .task-time { color: var(--evergreen); font-size: var(--fs-lg); font-weight: 700; }
-.task-sub { margin-top: 2px; color: var(--muted); font-size: var(--fs-xs); font-variant-numeric: tabular-nums; }
-.task-who { min-width: 0; overflow-wrap: anywhere; }
-.task-state { white-space: nowrap; }
-.task-state i { display: inline-block; width: 8px; height: 8px; margin-right: 6px; background: var(--evergreen); border-radius: 50%; animation: task-pulse 1.6s ease-in-out infinite; }
+
+/* Task cards: a stripe and filled tag in the executor colour (Claude coral, Codex blue, GPT green);
+   main is a solid light tag, sami an amber outline. Running cards glow; finished ones recede. */
+.task-group-title { display: flex; gap: 8px; align-items: baseline; margin: 4px 0 10px; color: var(--muted); font-size: var(--fs-sm); font-weight: 700; letter-spacing: .04em; }
+.task-group-title span { font-weight: 400; font-variant-numeric: tabular-nums; }
+.task-list + .task-group-title { margin-top: 24px; }
+.task-list { display: grid; gap: 10px; list-style: none; margin: 0; padding: 0; }
+.task { --exec: var(--muted); position: relative; padding: 14px 16px 14px 22px; background: var(--surface); border: 1px solid var(--line); border-radius: 18px; overflow: hidden; }
+.task::before { content: ""; position: absolute; inset: 0 auto 0 0; width: 6px; background: var(--exec); }
+.task[data-executor="claude"] { --exec: var(--claude); }
+.task[data-executor="codex"] { --exec: var(--codex); }
+.task[data-executor="gpt"] { --exec: var(--gpt); }
+.task[data-status="running"] { background: linear-gradient(135deg, color-mix(in srgb, var(--exec) 16%, var(--surface)), var(--surface) 70%); border-color: color-mix(in srgb, var(--exec) 45%, var(--line)); }
+.task-tags { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin-bottom: 8px; }
+.tag { padding: 1px 10px; border: 1.5px solid transparent; border-radius: var(--r-pill); font-size: var(--fs-xs); font-weight: 700; line-height: 1.55; white-space: nowrap; }
+.tag-exec { background: var(--exec); color: #111418; }
+.tag-model { background: color-mix(in srgb, var(--exec) 20%, transparent); color: var(--exec); }
+.tag-effort { border-color: var(--line-strong); color: var(--ink-2); font-weight: 400; }
+.tag-effort[data-effort="high"], .tag-effort[data-effort="xhigh"], .tag-effort[data-effort="max"] { border-color: var(--ink-2); color: var(--ink); font-weight: 700; }
+.tag-account { margin-left: auto; border-color: var(--line-strong); color: var(--ink-2); }
+.tag-account[data-account="main"] { background: var(--main); border-color: var(--main); color: #111418; }
+.tag-account[data-account="sami"] { border-color: var(--sami); color: var(--sami); }
+.task-name { margin: 0; font-size: var(--fs-lg); font-weight: 700; line-height: 1.35; overflow-wrap: anywhere; }
+.task-foot { display: flex; justify-content: space-between; align-items: flex-end; gap: 12px; margin-top: 10px; }
+.task-when { display: flex; flex-direction: column; min-width: 0; }
+.task-time { font-size: var(--fs-lg); font-weight: 700; font-variant-numeric: tabular-nums; line-height: 1.3; }
+.task[data-status="running"] .task-time { color: var(--exec); font-size: var(--fs-h3); }
+.task-state { color: var(--muted); font-size: var(--fs-xs); font-variant-numeric: tabular-nums; }
+.task-state i { display: inline-block; width: 9px; height: 9px; margin-right: 7px; background: var(--exec); border-radius: 50%; animation: task-pulse 1.6s ease-in-out infinite; }
+.task-burn { display: flex; flex-direction: column; align-items: flex-end; font-size: var(--fs-lg); font-weight: 700; font-variant-numeric: tabular-nums; line-height: 1.3; white-space: nowrap; }
+.task-burn small { color: var(--muted); font-size: var(--fs-xs); font-weight: 400; }
+.task:not([data-status="running"]) .task-name { color: var(--ink-2); }
+.task:not([data-status="running"]) .task-time { color: var(--ink-2); }
+.task[data-status="failed"] { border-color: #5a2a26; }
 .task[data-status="failed"] .task-state { color: var(--risk); font-weight: 700; }
-.task:not([data-status="running"]) .task-name { color: var(--ink-2); font-weight: 400; }
+.task-empty { margin: 32px 0; color: var(--muted); font-size: var(--fs-md); text-align: center; }
 @keyframes task-pulse { 50% { opacity: .25; } }
 @media (prefers-reduced-motion: reduce) { .task-state i { animation: none; } }
-.quota-footer { margin: 12px 0 0; color: var(--muted); font-size: var(--fs-sm); }
-.quota-stale { margin-left: 6px; padding: 2px 8px; background: var(--risk); color: #fff; border-radius: var(--r-pill); }
+.quota-footer { margin: 16px 0 0; color: var(--muted); font-size: var(--fs-sm); }
+.quota-stale { margin-left: 6px; padding: 2px 8px; background: var(--risk); color: #111418; border-radius: var(--r-pill); }
