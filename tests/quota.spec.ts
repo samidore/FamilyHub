@@ -20,7 +20,7 @@ const sample = (generatedAt = '2026-11-29T20:56:51') => ({
       week: { used: 30, resets_at: '2026-12-02T09:00:00', pace: 40, ahead: -10, reserve: 0, usable: 70, full_from: '2026-12-01T21:00:00' } },
     { account: 'claude-sami', as_of: iso(0, 20),
       five_hour: { used: 44, resets_at: '2026-11-29T22:23:00', fresh: false, reserve: 40, usable: 16 },
-      week: { used: 82, resets_at: '2026-11-30T12:00:00', pace: 14.3, ahead: 67.7, reserve: 5, usable: 13, full_from: '2026-11-29T12:00:00' } },
+      week: { used: 82, resets_at: '2026-11-30T12:00:00', pace: 14.3, ahead: 67.7, reserve: 5, usable: 13, full_from: '2026-11-29T12:00:00', lifted_from: '2026-11-30T00:00:00' } },
     { account: 'codex-main', as_of: iso(0, 20),
       five_hour: { used: 0, fresh: true, reserve: 0, usable: 100 },
       week: { used: 50, resets_at: '2026-12-03T00:00:00', pace: 50, ahead: 0, reserve: 0, usable: 50 } },
@@ -90,10 +90,12 @@ test('quota dashboard shows advice, two window cards, chart and fresh footer', a
   await expect(mainFive.locator('.quota-meta')).toHaveText('23:30 重置 · 还有 2 小时 30 分钟');
   const samiWeek = week.locator('[data-account="claude-sami"]');
   await expect(samiWeek.locator('.quota-used')).toHaveText('已用 82% / 95%');
-  await expect(samiWeek.locator('.quota-meta')).toHaveText('11-30 12:00 重置 · 还有 15 小时 0 分钟 · 满跑也用不完');
+  await expect(samiWeek.locator('.quota-meta')).toHaveText('11-30 12:00 重置 · 还有 15 小时 0 分钟 · 满跑也用不完 · 放开最晚 11-30 00:00');
+  // Sami's amber mark: with the reserves lifted, full use from 12 hours before the reset still spends the week.
+  await expect(samiWeek.locator('.quota-mark[data-mark="lifted"]')).toHaveAttribute('style', 'left:92.9%');
   await expect(week.locator('[data-account="claude-main"] .quota-meta')).toHaveText('12-02 09:00 重置 · 还有 2 天 12 小时 · 最晚 12-01 21:00 起满跑');
-  // The black mark sits at full_from on the time bar: 12 hours before the reset of a 168-hour week.
-  await expect(week.locator('[data-account="claude-main"] [data-bar="time"] .quota-mark')).toHaveAttribute('style', 'left:92.9%');
+  // The white mark sits at full_from on the time bar: 12 hours before the reset of a 168-hour week.
+  await expect(week.locator('[data-account="claude-main"] [data-bar="time"] .quota-mark[data-mark="full"]')).toHaveAttribute('style', 'left:92.9%');
   await expect(week.locator('[data-account="codex-main"] .quota-mark')).toHaveCount(0);
   await expect(page.locator('#quota-cards')).not.toContainText(/留量|超前|落后|持平/);
 

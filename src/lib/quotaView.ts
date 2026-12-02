@@ -2,14 +2,16 @@
  * Reads: households/<id>/opsQuota (RTDB JSON from scripts/publish-quota.mjs; null and empty fields are absent)
  */
 // fullFrom (weekly only): latest moment from which using every 5-hour window to its limit still spends the rest of the week.
-export interface QuotaWindow { used: number; resetsAt: number | null; fresh: boolean; reserve: number; fullFrom: number | null }
+// liftedFrom (weekly, Sami only): the same moment if the reserves are lifted and the whole week is used up.
+export interface QuotaWindow { used: number; resetsAt: number | null; fresh: boolean; reserve: number; fullFrom: number | null; liftedFrom: number | null }
 export interface QuotaAccount { account: string; asOf: number | null; error: string; fiveHour: QuotaWindow | null; week: QuotaWindow | null }
 export interface QuotaPoint { at: number; week: number }
 // Published newest-first with running tasks ahead of finished ones; endedAt is null while running.
-// Text fields missing from the data are empty strings; fiveHourUsed is percentage points of the 5-hour window.
+// Text fields missing from the data are empty strings; fiveHourUsed is percentage points of the 5-hour window,
+// a lower bound when fiveHourCrossed (the task ran across a window reset).
 export interface QuotaTask {
   name: string; executor: string; model: string; effort: string; account: string; status: string;
-  startedAt: number; endedAt: number | null; fiveHourUsed: number | null;
+  startedAt: number; endedAt: number | null; fiveHourUsed: number | null; fiveHourCrossed: boolean;
 }
 export interface QuotaDashboard {
   generatedAt: number;
@@ -45,7 +47,7 @@ const time = (value: unknown) => {
 function parseWindow(value: unknown): QuotaWindow | null {
   const raw = record(value);
   if (!raw) return null;
-  return { used: num(raw.used), resetsAt: time(raw.resets_at), fresh: raw.fresh === true, reserve: num(raw.reserve), fullFrom: time(raw.full_from) };
+  return { used: num(raw.used), resetsAt: time(raw.resets_at), fresh: raw.fresh === true, reserve: num(raw.reserve), fullFrom: time(raw.full_from), liftedFrom: time(raw.lifted_from) };
 }
 
 export function parseQuota(value: unknown): QuotaDashboard | null {
@@ -79,6 +81,7 @@ export function parseQuota(value: unknown): QuotaDashboard | null {
       name: text(item.name) || text(item.file), executor: text(item.executor), model: text(item.model), effort: text(item.effort),
       account: text(item.account), status: text(item.status), startedAt, endedAt: time(item.ended_at),
       fiveHourUsed: typeof item.five_hour_used === 'number' && Number.isFinite(item.five_hour_used) ? item.five_hour_used : null,
+      fiveHourCrossed: item.five_hour_crossed === true,
     }];
   });
   return { generatedAt, accounts, advice: list(raw.advice).filter((line): line is string => typeof line === 'string'), history, tasks };

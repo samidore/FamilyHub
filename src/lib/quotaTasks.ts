@@ -28,7 +28,7 @@ function item(task: QuotaTask, now: number) {
     ? `<span class="task-state"><i></i>${when(task.startedAt, now)} 开始</span>`
     : `<span class="task-state">${finishedLabels[task.status] ?? escapeHtml(task.status)} · ${when(task.endedAt!, now)}</span>`;
   const burn = task.fiveHourUsed === null ? ''
-    : `<span class="task-burn"><small>5h 额度</small> ${Math.round(task.fiveHourUsed * 10) / 10}%</span>`;
+    : `<span class="task-burn"><small>5h 额度${task.fiveHourCrossed ? '（跨窗）' : ''}</small> ${task.fiveHourCrossed ? '≥' : ''}${Math.round(task.fiveHourUsed * 10) / 10}%</span>`;
   return `<li class="task" data-status="${escapeHtml(status)}" data-executor="${escapeHtml(task.executor)}">${tags(task)}`
     + `<p class="task-name">${escapeHtml(task.name)}</p>`
     + `<div class="task-foot"><div class="task-when">${time}${state}</div>${burn}</div></li>`;
