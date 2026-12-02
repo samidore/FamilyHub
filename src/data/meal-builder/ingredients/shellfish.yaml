@@ -13,6 +13,7 @@ ingredients:
   - id: shell-on-shrimp
     type: ingredient
     inventory_tracking: counted
+    freezer_behavior: thaw-required
     status: candidate
     name_zh: 带壳虾
     name_en: Shell-On Shrimp
@@ -35,6 +36,7 @@ ingredients:
   - id: squid
     type: ingredient
     inventory_tracking: counted
+    freezer_behavior: thaw-required
     status: candidate
     name_zh: 鱿鱼
     name_en: Squid

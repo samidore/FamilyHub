@@ -12,10 +12,10 @@ test('ordinary counted ready stock uses aggregate +/- and protects queued reserv
   assert.equal(adjustReadyAggregate(state, 'tomato', 0.5, readyIngredients).inventory.tomato, 1.5);
 });
 
-test('cold non-FIFO freezer-capable sausage stock adjusts without touching frozen stock', async () => {
+test('cold non-FIFO freezer-capable meat and seafood stock adjusts without touching frozen stock', async () => {
   const { ingredients: allIngredients } = await loadMealData();
-  const affected = allIngredients.filter(({ id }) => ['chinese-sausage', 'pork-meatballs'].includes(id));
-  assert.equal(affected.length, 2);
+  const affected = allIngredients.filter(({ id }) => ['chinese-sausage', 'pork-meatballs', 'salmon', 'shell-on-shrimp', 'squid'].includes(id));
+  assert.equal(affected.length, 5);
   for (const item of affected) {
     assert.equal(item.inventoryTracking, 'counted');
     assert.equal(item.freezerBehavior, 'thaw-required');
@@ -43,6 +43,16 @@ test('cold non-FIFO freezer-capable sausage stock adjusts without touching froze
     assert.equal(adjustReadyAggregate(reserved, item.id, -0.5, allIngredients).inventory[item.id], 1);
     assert.equal(adjustReadyAggregate(reserved, item.id, 0.5, allIngredients).inventory[item.id], 1.5);
     assert.equal(adjustReadyAggregate(reserved, item.id, 0.5, allIngredients).freezerInventory[item.id], 2);
+
+    const thawed = startThaw(state, item.id, allIngredients, 1000, 'job', 1);
+    assert.equal(thawed.freezerInventory[item.id], 1);
+    assert.equal(thawed.inventory[item.id], 1);
+    assert.equal(thawed.thawingItems.job.quantity, 1);
+    const completed = completeThaw(thawed, 'job', 2000, allIngredients);
+    assert.equal(completed.inventory[item.id], 2);
+    assert.equal(completed.freezerInventory[item.id], 1);
+    assert.equal(completed.inventoryBatches[item.id], undefined);
+    assert.equal(completed.thawingItems.job, undefined);
   }
 });
 

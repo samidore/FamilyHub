@@ -2,6 +2,7 @@ ingredients:
   - id: salmon
     type: ingredient
     inventory_tracking: counted
+    freezer_behavior: thaw-required
     status: candidate
     name_zh: 三文鱼
     name_en: Salmon
