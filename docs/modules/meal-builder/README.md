@@ -15,3 +15,13 @@ Read only what the change needs: `behavior.md` for UI or meal logic, `data-model
 ## Data source
 
 Active Meal Builder data is the indexed YAML tree under `src/data/meal-builder/`. Indexes define active membership and order; filesystem traversal does not.
+
+## Ingredient coverage report
+
+From the repository root, run:
+
+```bash
+node scripts/report-meal-coverage.mjs
+```
+
+The JSON report includes the data version, active counts, and per-visible-Ingredient Recipe IDs and names. It separately reports missing references, optional-only use, missing required standalone fallbacks, Ingredients with just one required Recipe or one standalone Recipe, and intentional `addon-only` Ingredients. Findings can overlap. A required Recipe is counted once per Ingredient, including each eligible `one_of` member; a standalone Recipe has exactly one requirement. Optional groups count only where a Recipe actually exposes the member. Archived records, recommended pairings, and inventory-neutral Finish choices do not count as independent Recipe coverage. This is a read-only diagnostic, not a replacement for the normal validation gate, and can report all coverage gaps even when that gate would fail. It does not inspect Firebase inventory.
