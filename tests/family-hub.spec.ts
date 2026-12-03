@@ -544,3 +544,18 @@ test('two pages in one browser context receive inventory and current-meal update
   await expect(first.locator('[data-selected-recipe]:visible')).toHaveCount(0);
   await context.close();
 });
+
+test('selected Recipe plan editor spans the full row on a phone', async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto('meal-builder/');
+  await startMeal(page, ['chicken-drumsticks', 'chicken-thighs']);
+  await selectRecipe(page, 'oyster-sauce-braised-chicken');
+
+  const selected = page.locator('[data-selected-recipe="oyster-sauce-braised-chicken"]');
+  await selected.locator('[data-edit-recipe-plan]').click();
+  const row = (await selected.boundingBox())!;
+  const plan = (await selected.locator('[data-recipe-plan-draft]').boundingBox())!;
+  expect(plan.width).toBeGreaterThan(row.width * 0.85);
+  await page.waitForTimeout(600);
+  await selected.screenshot({ path: 'test-results/selected-plan-phone.png' });
+});

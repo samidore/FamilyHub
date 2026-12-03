@@ -701,7 +701,8 @@
     border-radius: 14px;
     background: color-mix(in srgb, var(--berry-soft) 54%, var(--paper));
   }
-  .meal-selected > ul > li > .meal-recipe-plan-draft { flex-basis: 100%; }
+  .meal-selected > ul > li:has(> .meal-recipe-plan-draft) { flex-wrap: wrap; }
+  .meal-selected > ul > li > .meal-recipe-plan-draft { flex-basis: 100%; min-width: 0; }
   .meal-recipe-plan-draft__heading {
     display: flex;
     flex-wrap: wrap;

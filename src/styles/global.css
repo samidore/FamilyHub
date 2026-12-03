@@ -388,9 +388,9 @@ a { color: inherit; }
 .meal-selected h3 { margin: 0 0 10px; }
 .meal-selected ul, .meal-finish-list { display: grid; gap: 8px; margin: 0; padding: 0; list-style: none; }
 .meal-selected li { display: flex; min-height: 54px; align-items: center; justify-content: space-between; gap: 12px; padding: 8px 10px; border: 1px solid color-mix(in srgb, var(--berry) 25%, var(--line)); border-radius: var(--r-control); background: #fff; }
-.meal-selected li > span { display: grid; }
+.meal-selected li > span { display: grid; flex: 1 1 0; min-width: 0; }
 .meal-selected small { color: var(--muted); }
-.meal-selected button { min-height: 48px; border: 0; background: transparent; color: var(--berry); font-weight: 700; cursor: pointer; }
+.meal-selected li > button { min-height: 48px; border: 0; background: transparent; color: var(--berry); font-weight: 700; cursor: pointer; }
 .meal-addon-list { display: grid; gap: 3px; margin-top: 4px; }
 .meal-addon-button { min-height: 40px !important; padding: 2px 0; font-size: var(--fs-sm); text-align: left; }
 .meal-addon-row { display: flex; flex-wrap: wrap; align-items: end; gap: 8px; margin-top: 5px; }
