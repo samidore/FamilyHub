@@ -32,10 +32,10 @@ export interface QuotaDashboard {
   tasks: QuotaTask[];
 }
 
-export const staleAfterMs = 2 * 3600_000;
+export const isQuotaStale = (generatedAt: number, now: number) => now - generatedAt > 3_600_000;
 
 // Fixed display order, grouped; accounts not listed form a trailing group.
-const accountGroups = [['claude-main'], ['codex-main', 'codex-sami'], ['claude-sami']];
+const accountGroups = [['claude-main'], ['codex-main', 'codex-sami'], ['claude-sami'], ['agy-main']];
 export function groupAccounts(accounts: QuotaAccount[]): QuotaAccount[][] {
   const known = new Set(accountGroups.flat());
   const groups = accountGroups.map((names) => names.flatMap((name) => accounts.filter((entry) => entry.account === name)));

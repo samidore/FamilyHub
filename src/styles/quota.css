@@ -6,7 +6,7 @@
   --evergreen: #5fcf9a; --evergreen-soft: #18261f; --risk: #ff7a6b;
   --shadow: none;
   --fs-xs: 15px; --fs-sm: 17px; --fs-md: 19px; --fs-lg: 21px; --fs-h3: 24px; --fs-h2: 30px;
-  --claude: #e8845e; --codex: #7fa6ff; --gpt: #3fd3a0; --main: #e9ecf1; --sami: #f5c04f;
+  --claude: #e8845e; --codex: #7fa6ff; --gpt: #3fd3a0; --agy: #f4cf65; --main: #e9ecf1; --sami: #f5c04f;
   color-scheme: dark;
 }
 .quota-page { background: var(--paper); }
@@ -63,7 +63,7 @@
 .quota-legend { display: flex; flex-wrap: wrap; gap: 6px 16px; list-style: none; margin: 10px 0 0; padding: 0; color: var(--ink-2); font-size: var(--fs-sm); }
 .quota-legend i { display: inline-block; width: 12px; height: 12px; margin-right: 6px; border-radius: 3px; vertical-align: -1px; }
 
-/* Task cards: a stripe and filled tag in the executor colour (Claude coral, Codex blue, GPT green);
+/* Task cards: a stripe and filled tag in the executor colour;
    main is a solid light tag, sami an amber outline. Running cards glow; finished ones recede. */
 .task-group-title { display: flex; gap: 8px; align-items: baseline; margin: 4px 0 10px; color: var(--muted); font-size: var(--fs-sm); font-weight: 700; letter-spacing: .04em; }
 .task-group-title span { font-weight: 400; font-variant-numeric: tabular-nums; }
@@ -74,6 +74,7 @@
 .task[data-executor="claude"] { --exec: var(--claude); }
 .task[data-executor="codex"] { --exec: var(--codex); }
 .task[data-executor="gpt"] { --exec: var(--gpt); }
+.task[data-executor="agy"] { --exec: var(--agy); }
 .task[data-status="running"] { background: linear-gradient(135deg, color-mix(in srgb, var(--exec) 16%, var(--surface)), var(--surface) 70%); border-color: color-mix(in srgb, var(--exec) 45%, var(--line)); }
 .task-tags { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin-bottom: 8px; }
 .tag { padding: 1px 10px; border: 1.5px solid transparent; border-radius: var(--r-pill); font-size: var(--fs-xs); font-weight: 700; line-height: 1.55; white-space: nowrap; }
@@ -100,5 +101,5 @@
 .task-empty { margin: 32px 0; color: var(--muted); font-size: var(--fs-md); text-align: center; }
 @keyframes task-pulse { 50% { opacity: .25; } }
 @media (prefers-reduced-motion: reduce) { .task-state i { animation: none; } }
-.quota-footer { margin: 16px 0 0; color: var(--muted); font-size: var(--fs-sm); }
-.quota-stale { margin-left: 6px; padding: 2px 8px; background: var(--risk); color: #111418; border-radius: var(--r-pill); }
+.quota-updated { margin: 0 0 14px; color: var(--muted); font-size: var(--fs-sm); }
+.quota-updated.quota-stale { color: var(--risk); font-weight: 700; }

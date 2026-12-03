@@ -4,7 +4,7 @@ import { FirebaseHouseholdSession, hasCompleteFirebaseConfig, type FirebaseConfi
 import { accountColor, buildQuotaChart } from './quotaChart.ts';
 import { buildTaskList, tickTasks } from './quotaTasks.ts';
 import {
-  escapeHtml, formatAge, formatClock, formatCountdown, formatStamp, groupAccounts, isRunningTask, parseQuota, staleAfterMs,
+  escapeHtml, formatAge, formatClock, formatCountdown, formatStamp, groupAccounts, isQuotaStale, isRunningTask, parseQuota,
   type QuotaAccount, type QuotaDashboard, type QuotaWindow,
 } from './quotaView.ts';
 
@@ -91,8 +91,10 @@ export function renderQuota(data: QuotaDashboard, now: number) {
   const count = get('quota-tab-count');
   count.textContent = String(running);
   count.hidden = !running;
-  const stale = now - data.generatedAt > staleAfterMs;
-  get('quota-footer').innerHTML = `数据生成于 ${formatStamp(data.generatedAt)}${stale ? ' <strong class="quota-stale">数据过期</strong>' : ''}`;
+  const updated = get('quota-updated');
+  const stale = isQuotaStale(data.generatedAt, now);
+  updated.classList.toggle('quota-stale', stale);
+  updated.textContent = `更新于 ${formatClock(data.generatedAt)}${stale ? ' · 数据过期' : ''}`;
 }
 
 // Two top tabs switch between the quota and task views; the choice is not persisted.

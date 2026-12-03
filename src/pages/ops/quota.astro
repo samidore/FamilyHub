@@ -17,6 +17,7 @@ import '../../styles/quota.css';
       </div>
     </section>
     <div id="quota-app" hidden>
+      <p id="quota-updated" class="quota-updated"></p>
       <div class="quota-tabs" role="tablist" aria-label="视图">
         <button id="quota-tab-quota" type="button" role="tab" aria-selected="true" aria-controls="quota-view-quota">额度</button>
         <button id="quota-tab-tasks" type="button" role="tab" aria-selected="false" aria-controls="quota-view-tasks">任务<span id="quota-tab-count" class="quota-tab-count" hidden></span></button>
@@ -32,7 +33,6 @@ import '../../styles/quota.css';
       <section id="quota-view-tasks" role="tabpanel" aria-labelledby="quota-tab-tasks" hidden>
         <div id="quota-tasks"></div>
       </section>
-      <p id="quota-footer" class="quota-footer"></p>
     </div>
   </main>
   <script>

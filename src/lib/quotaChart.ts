@@ -2,7 +2,9 @@
 import { escapeHtml, formatDay, groupAccounts, type QuotaDashboard } from './quotaView.ts';
 
 // Categorical colours lifted for the dark surface; colour follows the account, not its position.
-const seriesColors: Record<string, string> = { 'claude-main': '#4d9bf5', 'claude-sami': '#f7894f', 'codex-main': '#9d87ff', 'codex-sami': '#2fd3a6' };
+const seriesColors: Record<string, string> = {
+  'claude-main': '#4d9bf5', 'claude-sami': '#f7894f', 'codex-main': '#9d87ff', 'codex-sami': '#2fd3a6', 'agy-main': '#f4cf65',
+};
 const spareColors = ['#f5bd3d', '#f28fba', '#5ccf63', '#f26b6b'];
 export const accountColor = (account: string, index: number) => seriesColors[account] ?? spareColors[index % spareColors.length];
 

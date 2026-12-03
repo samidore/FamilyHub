@@ -58,7 +58,7 @@ async function mountQuota(page: Page) {
   }, bundle);
 }
 
-test('quota dashboard shows advice, two window cards, chart and fresh footer', async ({ page }) => {
+test('quota dashboard shows advice, two window cards, chart and update time', async ({ page }) => {
   await mountQuota(page);
   await expect(page.locator('#quota-message')).toHaveText('正在读取额度数据…');
   await page.evaluate((data) => (window as any).quota.emit(data), sample());
@@ -118,7 +118,7 @@ test('quota dashboard shows advice, two window cards, chart and fresh footer', a
 
   await expect(page.locator('.quota-line')).toHaveCount(4);
   await expect(page.locator('.quota-legend li')).toHaveText(['claude-main 30%', 'codex-main 50%', 'codex-sami 20%', 'claude-sami 82%']);
-  await expect(page.locator('#quota-footer')).toContainText('数据生成于 11-29 20:56');
+  await expect(page.locator('#quota-updated')).toHaveText('更新于 20:56');
   await expect(page.locator('.quota-stale')).toHaveCount(0);
   await expect(page.locator('#quota-message')).toBeHidden();
   // The page is dark regardless of the system scheme (the test runs with colorScheme: 'light').
@@ -215,13 +215,51 @@ test('quota dashboard displays queued tasks in position order without running cl
   await expect(cards.locator('.task-time, [data-started], .task-burn')).toHaveCount(0);
 });
 
-test('quota dashboard flags stale data and handles empty or signed-out states', async ({ page }) => {
+test('quota dashboard displays the agy account and task with distinct colors', async ({ page }) => {
   await mountQuota(page);
-  await page.evaluate((data) => (window as any).quota.emit(data), sample('2026-11-29T18:30:00'));
-  await expect(page.locator('.quota-stale')).toHaveText('数据过期');
+  const data = sample();
+  const agyAccount = { ...data.accounts[0], account: 'agy-main' };
+  await page.evaluate((data) => (window as any).quota.emit(data), {
+    ...data,
+    accounts: [agyAccount, ...data.accounts],
+    history: { ...data.history, 'agy-main': history(38) },
+    tasks: ['agy', 'claude', 'codex'].map((executor) => ({
+      name: executor, executor, account: 'main', model: 'gemini-4-neon-medium',
+      status: 'running', started_at: iso(0, 20),
+    })),
+  });
+
+  for (const card of await page.locator('.quota-card').all()) {
+    await expect(card.locator('.quota-group').last().locator('.quota-name')).toHaveText(['agy-main']);
+  }
+  const lines = page.locator('.quota-line');
+  await expect(lines).toHaveCount(5);
+  const strokes = await lines.evaluateAll((lines) => lines.map((line) => line.getAttribute('stroke')));
+  expect(new Set(strokes).size).toBe(5);
+  await expect(page.locator('.quota-legend li').last()).toHaveText('agy-main 38%');
+
+  await page.locator('#quota-tab-tasks').click();
+  const tag = page.locator('[data-executor="agy"] .tag-exec');
+  await expect(tag).toHaveText('agy');
+  const colors = await page.locator('.tag-exec').evaluateAll((tags) => tags.map((tag) => getComputedStyle(tag).backgroundColor));
+  expect(new Set(colors).size).toBe(3);
+});
+
+test('quota dashboard flags stale data and handles empty or signed-out states', async ({ page }) => {
+  await page.clock.install({ time: now });
+  await mountQuota(page);
+  await page.evaluate((data) => (window as any).quota.emit(data), sample('2026-11-29T20:01:00'));
+  const updated = page.locator('#quota-updated');
+  await expect(updated).toHaveText('更新于 20:01');
+  await expect(page.locator('.quota-stale')).toHaveCount(0);
+
+  await page.clock.setFixedTime(new Date(now.getTime() + 2 * 60_000));
+  await page.clock.fastForward(30_000);
+  await expect(updated).toHaveText('更新于 20:01 · 数据过期');
+  await expect(updated).toHaveCSS('color', 'rgb(255, 122, 107)');
 
   await page.evaluate(() => (window as any).quota.emit(null));
-  await expect(page.locator('#quota-app')).toBeHidden();
+  await expect(updated).toBeHidden();
   await expect(page.locator('#quota-message')).toContainText('还没有额度数据');
 
   await page.evaluate(() => (window as any).quota.setStatus({ connection: 'signed-out', label: '需要登录' }));
