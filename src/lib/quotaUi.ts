@@ -4,7 +4,7 @@ import { FirebaseHouseholdSession, hasCompleteFirebaseConfig, type FirebaseConfi
 import { accountColor, buildQuotaChart } from './quotaChart.ts';
 import { buildTaskList, tickTasks } from './quotaTasks.ts';
 import {
-  escapeHtml, formatAge, formatClock, formatCountdown, formatStamp, groupAccounts, parseQuota, staleAfterMs,
+  escapeHtml, formatAge, formatClock, formatCountdown, formatStamp, groupAccounts, isRunningTask, parseQuota, staleAfterMs,
   type QuotaAccount, type QuotaDashboard, type QuotaWindow,
 } from './quotaView.ts';
 
@@ -87,7 +87,7 @@ export function renderQuota(data: QuotaDashboard, now: number) {
   get('quota-cards').innerHTML = cards(data.accounts, now);
   get('quota-chart').innerHTML = buildQuotaChart(data, now);
   get('quota-tasks').innerHTML = buildTaskList(data.tasks, now);
-  const running = data.tasks.filter((task) => task.endedAt === null).length;
+  const running = data.tasks.filter(isRunningTask).length;
   const count = get('quota-tab-count');
   count.textContent = String(running);
   count.hidden = !running;

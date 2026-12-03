@@ -192,6 +192,29 @@ test('quota dashboard shows reading ages and agent tasks with a live clock', asy
   await expect(running.locator('.task-time')).toHaveText('13 分钟');
 });
 
+test('quota dashboard displays queued tasks in position order without running clocks or count', async ({ page }) => {
+  await mountQuota(page);
+  const queued = {
+    status: 'queued', queued_at: '2026-11-29T20:58:00-05:00', executor: 'codex', model: 'sol', effort: 'high',
+  };
+  const tasks = [
+    { ...queued, position: 10, name: '复核', tier: 'impl', priority: '劣后', waiting_for: '排队' },
+    { file: 'running.md', status: 'running', started_at: '2026-11-29T20:57:00' },
+    { ...queued, position: 2, file: 'publish.md', tier: 'impl', priority: '普通', waiting_for: '等 dispatch-chain-2（同分支）' },
+    { file: 'done.md', status: 'completed', started_at: '2026-11-29T19:00:00', ended_at: '2026-11-29T20:00:00' },
+    { ...queued, position: 1, name: '看板 <更新>', tier: 'sol-high, claude-sonnet-high', priority: '优先', waiting_for: '额度：codex-sami 约 14:05 恢复' },
+  ];
+  await page.evaluate((data) => (window as any).quota.emit(data), { ...sample(), tasks });
+  await expect(page.locator('#quota-tab-count')).toHaveText('1');
+  await page.locator('#quota-tab-tasks').click();
+  await expect(page.locator('.task-group-title')).toHaveText(['进行中1', '等待中3', '已结束1']);
+  const cards = page.locator('.task-list[data-group="queued"] .task');
+  await expect(cards.locator('.task-name')).toHaveText(['#1 看板 <更新> · 优先', '#2 publish.md', '#10 复核 · 劣后']);
+  await expect(cards.locator('.task-state')).toHaveText(['额度：codex-sami 约 14:05 恢复', '等 dispatch-chain-2（同分支）', '排队']);
+  await expect(cards.first().locator('.tag')).toHaveText(['sol-high, claude-sonnet-high', 'Codex', 'Sol', 'high']);
+  await expect(cards.locator('.task-time, [data-started], .task-burn')).toHaveCount(0);
+});
+
 test('quota dashboard flags stale data and handles empty or signed-out states', async ({ page }) => {
   await mountQuota(page);
   await page.evaluate((data) => (window as any).quota.emit(data), sample('2026-11-29T18:30:00'));

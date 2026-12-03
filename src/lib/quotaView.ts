@@ -9,9 +9,20 @@ export interface QuotaPoint { at: number; week: number }
 // Published newest-first with running tasks ahead of finished ones; endedAt is null while running.
 // Text fields missing from the data are empty strings; fiveHourUsed is percentage points of the 5-hour window,
 // a lower bound when fiveHourCrossed (the task ran across a window reset).
-export interface QuotaTask {
-  name: string; executor: string; model: string; effort: string; account: string; status: string;
+interface TaskDetails {
+  name: string; executor: string; model: string; effort: string;
+}
+export interface StartedQuotaTask extends TaskDetails {
+  account: string; status: string;
   startedAt: number; endedAt: number | null; fiveHourUsed: number | null; fiveHourCrossed: boolean;
+}
+export interface QueuedQuotaTask extends TaskDetails {
+  status: 'queued'; startedAt: null; queuedAt: number; tier: string; priority: string; position: number; waitingFor: string;
+}
+export type QuotaTask = StartedQuotaTask | QueuedQuotaTask;
+
+export function isRunningTask(task: QuotaTask) {
+  return task.startedAt !== null && task.endedAt === null;
 }
 export interface QuotaDashboard {
   generatedAt: number;
@@ -73,12 +84,23 @@ export function parseQuota(value: unknown): QuotaDashboard | null {
       return parsed === null ? [] : [{ at: parsed, week: num(week) }];
     }).sort((a, b) => a.at - b.at);
   }
-  const tasks = list(raw.tasks).flatMap((entry) => {
+  const tasks = list(raw.tasks).flatMap<QuotaTask>((entry) => {
     const item = record(entry);
-    const startedAt = time(item?.started_at);
-    if (!item || startedAt === null) return [];
-    return [{
+    if (!item) return [];
+    const details = {
       name: text(item.name) || text(item.file), executor: text(item.executor), model: text(item.model), effort: text(item.effort),
+    };
+    if (item.status === 'queued') {
+      const queuedAt = time(item.queued_at);
+      const position = num(item.position);
+      if (queuedAt === null || !Number.isInteger(position) || position < 1) return [];
+      return [{ ...details, status: 'queued', startedAt: null, queuedAt, tier: text(item.tier),
+        priority: text(item.priority), position, waitingFor: text(item.waiting_for) }];
+    }
+    const startedAt = time(item.started_at);
+    if (startedAt === null) return [];
+    return [{
+      ...details,
       account: text(item.account), status: text(item.status), startedAt, endedAt: time(item.ended_at),
       fiveHourUsed: typeof item.five_hour_used === 'number' && Number.isFinite(item.five_hour_used) ? item.five_hour_used : null,
       fiveHourCrossed: item.five_hour_crossed === true,
