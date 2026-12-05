@@ -66,6 +66,12 @@
   let queueReturnView: QueueReturnView | null = null;
 
   const canWrite = () => repositoryStatus.connection === 'local' || repositoryStatus.connection === 'connected';
+  const app = document.querySelector<HTMLElement>('.meal-builder-app')!;
+  const checkout = document.querySelector<HTMLElement>('#meal-checkout')!;
+  const openCheckout = document.querySelector<HTMLButtonElement>('#meal-open-checkout')!;
+  const linkStatus = document.createElement('p');
+  linkStatus.className = 'shell note-box';
+  linkStatus.setAttribute('role', 'status');
   const nameFor = (id: string) => ingredientById.get(id)?.nameZh ?? id;
   const live = document.querySelector<HTMLElement>('#meal-live');
   const announce = (text: string) => { if (!live) return; live.textContent = ''; requestAnimationFrame(() => { live.textContent = text; }); };
@@ -203,14 +209,53 @@
     return { committed: true as const, state: { ...state, inventory: result.state.inventory, inventoryBatches: result.state.inventoryBatches, pendingCheckoutMeals: [], currentMeal, activeStep, recentMeals: result.state.recentMeals } };
   }
 
-  function scheduleRender() { if (renderQueued) return; renderQueued = true; requestAnimationFrame(() => { renderQueued = false; renderQueueWarning(); renderInventoryReservations(); renderCookPlan(); renderQueuedCheckout(); if (queueOnlyCheckout) showQueueOnlyCheckout(); syncCookNoteVisibility(); }); }
+  function openQueueCheckout() {
+    showQueueOnlyCheckout();
+    renderQueuedCheckout();
+    checkout.scrollIntoView({ block: 'start' });
+  }
+
+  function handleCheckoutLink() {
+    const { activeStep, currentMeal, pendingCheckoutMeals } = household;
+    const cooking = activeStep === 'cook' && currentMeal?.status === 'cooking';
+    if (pendingCheckoutMeals.length || activeStep === 'checkout' || cooking) linkStatus.remove();
+    if (window.location.hash !== '#checkout' || !canWrite() || app.dataset.householdReady !== 'true') return;
+    if (!app.querySelector(`[data-step="${activeStep}"] button[aria-current]`)) return;
+
+    if (pendingCheckoutMeals.length) {
+      openQueueCheckout();
+    } else if (activeStep === 'checkout') {
+      checkout.scrollIntoView({ block: 'start' });
+    } else if (cooking) {
+      openCheckout.click();
+    } else {
+      document.querySelector('.meal-step-band')!.after(linkStatus);
+      linkStatus.textContent = '现在没有待结算的饭';
+    }
+    window.history.replaceState(window.history.state, '', window.location.pathname + window.location.search);
+  }
+
+  function scheduleRender() {
+    if (renderQueued) return;
+    renderQueued = true;
+    requestAnimationFrame(() => {
+      renderQueued = false;
+      renderQueueWarning();
+      renderInventoryReservations();
+      renderCookPlan();
+      renderQueuedCheckout();
+      if (queueOnlyCheckout) showQueueOnlyCheckout();
+      syncCookNoteVisibility();
+      handleCheckoutLink();
+    });
+  }
 
   document.addEventListener('click', (event) => {
     const target = event.target as HTMLElement;
     const queue = target.closest<HTMLButtonElement>('#meal-queue-checkout');
     if (queue) { event.preventDefault(); event.stopImmediatePropagation(); if (!canWrite()) return; void repository.transaction((state) => queueCurrentMealForCheckout(state, ingredients)).then((next) => { household = next; announce('本顿已加入待结算，主材料各预留 1 份。'); scheduleRender(); }).catch((error) => announce(error instanceof Error ? error.message : '排队结算失败。')); return; }
     const openQueued = target.closest<HTMLButtonElement>('#meal-queue-open-checkout');
-    if (openQueued) { event.preventDefault(); event.stopImmediatePropagation(); if (!canWrite() || !household.pendingCheckoutMeals.length) return; showQueueOnlyCheckout(); renderQueuedCheckout(); document.querySelector('#meal-checkout')?.scrollIntoView({ block: 'start' }); return; }
+    if (openQueued) { event.preventDefault(); event.stopImmediatePropagation(); if (!canWrite() || !household.pendingCheckoutMeals.length) return; openQueueCheckout(); return; }
     const back = target.closest<HTMLButtonElement>('#meal-back-cook');
     if (back && queueOnlyCheckout) { event.preventDefault(); event.stopImmediatePropagation(); leaveQueueOnlyCheckout(); scheduleRender(); return; }
     const recipesTarget = target.closest<HTMLButtonElement>('#meal-start-current, [data-step-target="recipes"]');
@@ -243,6 +288,9 @@
   document.addEventListener('change', (event) => { if (!household.pendingCheckoutMeals.length || (!queueOnlyCheckout && household.activeStep !== 'checkout')) return; const input = (event.target as HTMLElement).closest<HTMLInputElement>('[data-queue-used-up-meal]'); if (!input) return; event.stopImmediatePropagation(); const all = allDrafts(); const mealId = input.dataset.queueUsedUpMeal!; const drafts = cloneDrafts(all[mealId] ?? {}); const draft = drafts[input.dataset.queueUsedUpRecipe!]; if (!draft) return; draft.consumption[input.dataset.queueUsedUpIngredient!] = input.checked; void persistActual(mealId, drafts); }, true);
 
   repository.subscribe((next, status) => { household = next; repositoryStatus = status; scheduleRender(); });
+  window.addEventListener('hashchange', handleCheckoutLink);
+  // The page and queue load their Firebase snapshots independently.
+  new MutationObserver(handleCheckoutLink).observe(app, { attributes: true, attributeFilter: ['data-household-ready'] });
   window.addEventListener('pagehide', () => repository.dispose(), { once: true });
   ensureQueueUi(); scheduleRender();
 </script>

@@ -35,6 +35,8 @@ Inventory quantity/batches and current-meal availability/freshness are independe
 - A visible queue warning is present throughout Meal Builder whenever at least one meal is queued, regardless of whether the active step is Inventory, Recipes, Cook, or Checkout. It reports queued-meal count and total counted main-ingredient units reserved, and the warning always includes a `结算` button. If the current meal has not reached Cook, this button opens a queue-only Checkout without changing the current meal or its active step; returning or completing that checkout restores the in-progress meal view.
 - Queue order is preserved. When the current meal enters Checkout, all queued meals plus the current meal enter the same checkout session. When queue-only Checkout is opened earlier, only queued meals enter that session. Final totals are validated against current live inventory and committed once; either every meal in that checkout session is completed and removed from the queue, or nothing is deducted.
 
+Opening `meal-builder/#checkout` waits for household state to load, including after sign-in if needed. Queued meals take priority and open queue-only Checkout locally without changing shared state. With an empty queue, the link scrolls to an already open Checkout or uses the normal Checkout action for a meal in Cook. If neither applies, the page stays on its current step and shows `现在没有待结算的饭`. The page also handles fragment changes while open. It removes the fragment after handling it so a refresh does not trigger it again.
+
 ## Recipe composition: Plan and Actual
 
 Every Recipe composition has only three concepts:
