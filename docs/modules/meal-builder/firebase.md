@@ -44,6 +44,27 @@ Set these under **Settings → Secrets and variables → Actions → Variables**
 
 `PUBLIC_FIREBASE_STORAGE_BUCKET` and `PUBLIC_FIREBASE_MESSAGING_SENDER_ID` are optional. Repository variables are compiled into the production artifact; rerun the Pages workflow after changing them.
 
+## 本机 CLI
+
+Use Node.js 24 and install the repository dependencies with `pnpm install --frozen-lockfile`. Run `node "<FamilyHub checkout>/scripts/familyhub.mjs" <command>` from any working directory.
+
+Create `%LOCALAPPDATA%/FamilyHub/config.json` locally. Use the site's `PUBLIC_FIREBASE_DATABASE_URL`, its household ID, your enrolled Google email, and the path to your existing Firebase service-account JSON. Relative credential paths resolve from the config directory. Keep the config and service-account file outside Git.
+
+```json
+{
+  "databaseURL": "https://<database>.firebaseio.com",
+  "householdId": "family-household",
+  "actorEmail": "member@example.com",
+  "credentials": "service-account.json"
+}
+```
+
+- `today` prints the read-only Today summary. `watch` prints an initial summary, then newline-delimited `summary` and `meal` events. Summary updates wait one second after changes. Menu events wait three minutes after a selection change, with the opening selection as the baseline. Meal events include `signature`, `key`, `title`, and `body`.
+- `stock-import <file> [--dry-run] [--again]` uses the [inventory import v1 format](inventory-import.md). The preview lists Chinese names, quantities, destinations, and unmatched items. A successful write records the file's SHA-256 in `%LOCALAPPDATA%/FamilyHub/applied.jsonl`. Use `--again` only to intentionally import the same file again.
+- `notebook-patch <file> [--dry-run]` accepts the Notebook Developer page's [v1 creation and metadata update patches](../sami-notebook/README.md). `notebook-done <itemId> [--dry-run]` completes an item or advances its recurrence. Notebook writes use the display name of the member matching `actorEmail`.
+
+Successful one-shot commands print one JSON object. Failures exit nonzero with a Chinese message on stderr. All dry-runs leave Firebase unchanged. For emulator use, set `FIREBASE_DATABASE_EMULATOR_HOST` and point the config URL at the emulator's project namespace. Emulator runs do not require a service-account file.
+
 ## Household state shape
 
 Aggregate inventory keeps the existing compact representation:

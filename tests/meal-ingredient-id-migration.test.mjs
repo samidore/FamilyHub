@@ -2,6 +2,7 @@ import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
 import test from 'node:test';
 import { LocalHouseholdRepository } from '../src/lib/householdRepository.ts';
+import { householdTransactionStep } from '../src/lib/householdTransaction.ts';
 import {
   CANONICAL_CHICKEN_THIGH_ID,
   hasLegacyChickenThighIngredientIds,
@@ -107,5 +108,10 @@ test('Firebase repository persists legacy chicken thigh migration transactionall
   const source = await readFile('src/lib/householdRepository.ts', 'utf8');
   assert.match(source, /hasLegacyChickenThighIngredientIds\(snapshot\.val\(\)\)/);
   assert.match(source, /runTransaction\(this\.stateRef, \(value\) => normalizePersistedState\(value, this\.ingredients\)\)/);
-  assert.match(source, /const current = normalizePersistedState\(value, this\.ingredients\)/);
+  assert.match(source, /householdTransactionStep\(value, mutator, this\.ingredients\)/);
+  const result = householdTransactionStep(legacyState(), (current) => {
+    assert.deepEqual(current.inventory, { 'chicken-thighs': 4 });
+    return current;
+  }, ingredients);
+  assert.deepEqual(result.inventory, { 'chicken-thighs': 4 });
 });

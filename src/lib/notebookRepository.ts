@@ -1,5 +1,6 @@
 import { cloneNotebookState, defaultNotebookState, normalizeMemberDisplayName, normalizeNotebookState, type NotebookState } from './notebookDomain.ts';
 import { attributeNewNotebookItems } from './notebookAttribution.ts';
+import { notebookTransactionStep } from './householdTransaction.ts';
 import {
   FirebaseHouseholdSession,
   googleIdentity,
@@ -114,11 +115,7 @@ export class FirebaseNotebookRepository implements NotebookRepository {
   async transaction(mutator: (current: NotebookState) => NotebookState) {
     await this.ready.catch(() => undefined);
     this.assertReady();
-    const transaction = await runTransaction(this.notebookRef, (value) => {
-      const current = normalizeNotebookState(value);
-      const next = mutator(cloneNotebookState(current));
-      return normalizeNotebookState(attributeNewNotebookItems(current, next, this.getCurrentMemberDisplayName()));
-    });
+    const transaction = await runTransaction(this.notebookRef, (value) => notebookTransactionStep(value, mutator, () => this.getCurrentMemberDisplayName()));
     this.setStateFromSnapshot(transaction.snapshot);
     return this.getSnapshot();
   }

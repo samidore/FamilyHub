@@ -1,8 +1,11 @@
+/** Loads the Meal Builder catalog from the repository.
+ * Reads: src/data/meal-builder (YAML) */
 import { readdir, readFile } from 'node:fs/promises';
 import path from 'node:path';
+import { fileURLToPath } from 'node:url';
 import { parseMealFiles } from '../src/data/mealParser.mjs';
 
-const root = path.resolve('src/data/meal-builder');
+const root = fileURLToPath(new URL('../src/data/meal-builder/', import.meta.url));
 
 export async function readMealFiles() {
   const names = await readdir(root, { recursive: true });

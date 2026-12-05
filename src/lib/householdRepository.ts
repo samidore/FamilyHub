@@ -12,7 +12,8 @@ import {
   type Inventory,
 } from './household.ts';
 import type { MealIngredient, MealRecipe, MealState } from './mealEngine.ts';
-import { hasLegacyChickenThighIngredientIds, migrateLegacyChickenThighIngredientIds } from './mealIngredientIdMigration.ts';
+import { hasLegacyChickenThighIngredientIds } from './mealIngredientIdMigration.ts';
+import { householdTransactionStep, normalizePersistedState } from './householdTransaction.ts';
 import {
   FirebaseHouseholdSession,
   googleIdentity,
@@ -83,9 +84,6 @@ function cloneState(state: HouseholdState): HouseholdState {
   return JSON.parse(JSON.stringify(state)) as HouseholdState;
 }
 
-function normalizePersistedState(value: unknown, ingredients?: MealIngredient[] | Record<string, MealIngredient>) {
-  return normalizeHouseholdState(migrateLegacyChickenThighIngredientIds(value), ingredients);
-}
 function hasLegacyFrozenMetadata(value: unknown): boolean {
   if (!value || typeof value !== 'object') return false;
   if (Array.isArray(value)) return value.some(hasLegacyFrozenMetadata);
@@ -295,11 +293,7 @@ export class FirebaseHouseholdRepository implements HouseholdRepository {
   }
 
   private async remoteTransaction(mutator: (state: HouseholdState) => HouseholdState) {
-    const transaction = await runTransaction(this.stateRef, (value) => {
-      const current = normalizePersistedState(value, this.ingredients);
-      const proposed = mutator(cloneState(current));
-      return normalizeHouseholdState(reconcileInventoryBatchState(current, proposed, this.ingredients), this.ingredients);
-    });
+    const transaction = await runTransaction(this.stateRef, (value) => householdTransactionStep(value, mutator, this.ingredients));
     return normalizePersistedState(transaction.snapshot.val(), this.ingredients);
   }
   private assertReady() { if (this.status.connection !== 'connected') throw new Error(this.status.error ?? '家庭连接尚未准备好'); }
