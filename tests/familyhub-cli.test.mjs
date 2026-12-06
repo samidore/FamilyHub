@@ -114,14 +114,74 @@ async function checkNotebook({ notebook, run, put }) {
   assert.equal((await read()).items[oneOffId].completedByName, displayName);
 }
 
+async function seedSummaryBoards(ref) {
+  const notebook = defaultNotebookState();
+  const now = Date.now();
+  const date = new Date(now);
+  const createdAt = new Date(date.getFullYear(), date.getMonth(), date.getDate() - 7, 12).getTime();
+  const board = (id, order, options = {}) => ({
+    id, title: id, order, kind: 'task', visible: true, collapsed: false, createdAt, updatedAt: createdAt, ...options,
+  });
+  notebook.boards = {
+    second: board('second', 4, { showQueueAge: false, collapsed: true }),
+    hidden: board('hidden', 1, { visible: false }),
+    empty: board('empty', 5),
+    media: board('media', 3, { kind: 'media' }),
+    first: board('first', 0, { showQueueAge: true }),
+  };
+  notebook.settings.recurringBoardOrder = 2;
+  notebook.settings.viewFilter = 'completed';
+  const item = (id, options = {}) => ({
+    id, title: id, details: 'fixture', priority: 'normal', status: 'active', createdAt, updatedAt: createdAt, ...options,
+  });
+  const today = `${date.getFullYear()}-${String(date.getMonth() + 1).padStart(2, '0')}-${String(date.getDate()).padStart(2, '0')}`;
+  const recurrence = { kind: 'afterCompletion', intervalDays: 3 };
+  notebook.items = {
+    urgent: item('urgent', { priority: 'urgent', dueDate: addNotebookCalendarDays(today, 30), dueTime: '09:00' }),
+    high: item('high', { priority: 'high' }),
+    shared: item('shared'),
+    earlier: item('earlier'),
+    low: item('low', { priority: 'low' }),
+    completed: item('completed', { status: 'completed', completedAt: now }),
+    hiddenOnly: item('hiddenOnly'),
+    mediaOnly: item('mediaOnly'),
+    later: item('later', { recurrence, dueDate: addNotebookCalendarDays(today, 3) }),
+    sooner: item('sooner', { recurrence, dueDate: addNotebookCalendarDays(today, 2) }),
+    overdue: item('overdue', { recurrence, dueDate: addNotebookCalendarDays(today, -1) }),
+    undated: item('undated', { recurrence: { unit: 'day', interval: 3 } }),
+  };
+  notebook.memberships = {
+    first: { shared: { order: 5 }, earlier: { order: 4 }, high: { order: 7 }, low: { order: 0 }, urgent: { order: 8 }, completed: { order: 2 }, sooner: { order: 3 } },
+    second: { shared: { order: 0 } },
+    hidden: { hiddenOnly: { order: 0 } },
+    media: { mediaOnly: { order: 0 } },
+  };
+  await ref.set(notebook);
+  return today;
+}
+
 async function checkWatch(t, { cwd, env, stock, notebook, run }, { ingredients, recipes }) {
   const meal = createCurrentMealFromInventory({}, { mealId: 'sample-meal' }, ingredients);
   const state = normalizeHouseholdState({ currentMeal: { ...meal, selectedRecipeIds: [recipes[0].id] } }, ingredients);
   await stock.set(state);
+  const today = await seedSummaryBoards(notebook);
   const before = (await stock.once('value')).val();
   const summary = await run('today');
-  assert.deepEqual(Object.keys(summary).sort(), ['checkoutDue', 'expiring', 'generatedAt', 'highStock', 'meal', 'queuedMeals', 'thawing', 'upcoming', 'urgent']);
+  assert.deepEqual(Object.keys(summary).sort(), ['activeCount', 'boards', 'checkoutDue', 'expiring', 'generatedAt', 'highStock', 'meal', 'queuedMeals', 'thawing', 'upcoming', 'urgent']);
   assert.deepEqual(Object.keys(summary.urgent[0]).sort(), ['dueDate', 'dueTime', 'id', 'priority', 'title']);
+  assert.deepEqual(summary.boards.map(({ title, kind, total, items }) => [title, kind, total, items.map(({ id }) => id)]), [
+    ['first', 'task', 5, ['urgent', 'high', 'earlier', 'shared', 'low']],
+    ['反复干', 'recurring', 4, ['overdue', 'sooner', 'later', 'undated']],
+    ['second', 'task', 1, ['shared']],
+    ['empty', 'task', 0, []],
+  ]);
+  const [first, recurring, second] = summary.boards;
+  assert.deepEqual(first.items[0], { ...summary.urgent.find(({ id }) => id === 'urgent'), ageDays: 7 });
+  assert.ok(first.items.every(({ ageDays }) => ageDays === 7));
+  assert.ok([...recurring.items, ...second.items].every((item) => !('ageDays' in item)));
+  assert.deepEqual(recurring.items.map(({ remainingDays }) => remainingDays), [-1, 2, 3, undefined]);
+  assert.deepEqual(second.items[0], { id: 'shared', title: 'shared', priority: 'normal', dueDate: null, dueTime: null });
+  assert.equal(summary.activeCount, 9);
   assert.deepEqual((await stock.once('value')).val(), before);
 
   const child = spawn(process.execPath, [cli, 'watch'], { cwd, env });
@@ -143,6 +203,8 @@ async function checkWatch(t, { cwd, env, stock, notebook, run }, { ingredients, 
   });
   const [initial] = await once(events, 'summary', { signal: AbortSignal.timeout(12000) });
   assert.deepEqual(initial.meal, summary.meal);
+  assert.deepEqual(initial.boards, summary.boards);
+  assert.equal(initial.activeCount, summary.activeCount);
   await sleep(mealQuietMs + 100);
   assert.deepEqual(output.map(({ type }) => type), ['summary']);
 
@@ -152,12 +214,15 @@ async function checkWatch(t, { cwd, env, stock, notebook, run }, { ingredients, 
     await stock.child('currentMeal/selectedRecipeIds').set(recipes.slice(0, count).map(({ id }) => id));
   }
   await notebook.child(`items/${initial.urgent[0].id}/title`).set('监听到的新标题');
+  await notebook.child('items/sooner/dueDate').set(today);
   const [event] = await mealEvent;
   assert.equal(event.key, `meal:sample-meal:${event.signature.slice(0, 8)}`);
   assert.match(event.body, /共 4 道/);
   const [change] = await updated;
   assert.equal(change.meal.dishes.length, 4);
   assert.equal(change.urgent[0].title, '监听到的新标题');
+  assert.equal(change.boards[1].items[1].remainingDays, 0);
+  assert.equal(change.activeCount, summary.activeCount);
   assert.deepEqual(output.map(({ type }) => type), ['summary', 'meal', 'summary']);
 }
 

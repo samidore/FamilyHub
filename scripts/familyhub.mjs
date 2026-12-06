@@ -9,11 +9,15 @@ import { cert, deleteApp, initializeApp } from 'firebase-admin/app';
 import { getDatabase } from 'firebase-admin/database';
 import { householdTransactionStep, normalizePersistedState, notebookTransactionStep } from '../src/lib/householdTransaction.ts';
 import { applyInventoryImport, parseInventoryImport } from '../src/lib/inventoryImport.ts';
-import { completeRecurringNotebookItem, setNotebookItemStatus } from '../src/lib/notebookActions.ts';
-import { normalizeMemberDisplayName, normalizeNotebookState } from '../src/lib/notebookDomain.ts';
+import {
+  completeRecurringNotebookItem, notebookItemsForSection, notebookRecurringActiveItems,
+  notebookRecurringRemainingDays, orderedNotebookBoardLayout, setNotebookItemStatus,
+} from '../src/lib/notebookActions.ts';
+import { NOTEBOOK_PRIORITIES, normalizeMemberDisplayName, normalizeNotebookState } from '../src/lib/notebookDomain.ts';
 import { notebookLocalDateKey } from '../src/lib/notebookDueSoon.ts';
 import { applyNotebookItemUpdatePatch, createNotebookItemUpdatePreview, validateNotebookItemUpdatePatch } from '../src/lib/notebookItemUpdatePatch.ts';
 import { applyNotebookPatch, createNotebookPatchPreview, prepareNotebookPatchItemIds, validateNotebookPatch } from '../src/lib/notebookPatch.ts';
+import { notebookBoardShowsQueueAge, notebookQueueAgeDays } from '../src/lib/notebookQueueAge.ts';
 import { buildTodaySummary } from '../src/lib/todayDomain.ts';
 import { loadMealData } from './load-meal-data.mjs';
 
@@ -83,18 +87,44 @@ async function transact(ref, step) {
   throw new Error('FamilyHub 事务未提交。');
 }
 
+const summaryTask = ({ id, title, dueDate, dueTime, priority }) => ({
+  id, title, dueDate: dueDate ?? null, dueTime: dueTime ?? null, priority,
+});
+
+function summarizeNotebookBoards(notebook, now) {
+  const today = notebookLocalDateKey(now);
+  const boardSummary = (id, title, kind, items) => ({ id, title, kind, total: items.length, items });
+  const boards = [];
+  for (const entry of orderedNotebookBoardLayout(notebook, true)) {
+    if (entry.kind === 'recurring') {
+      const items = notebookRecurringActiveItems(notebook, today).map((item) => {
+        const remainingDays = notebookRecurringRemainingDays(item, today);
+        return { ...summaryTask(item), remainingDays: remainingDays ?? undefined };
+      });
+      boards.push(boardSummary(entry.id, '反复干', 'recurring', items));
+      continue;
+    }
+    const { board } = entry;
+    if (board.kind === 'media') continue;
+    const showQueueAge = notebookBoardShowsQueueAge(board);
+    const items = NOTEBOOK_PRIORITIES.flatMap((priority) => notebookItemsForSection(notebook, board.id, priority, 'active'))
+      .map((item) => ({ ...summaryTask(item), ageDays: showQueueAge ? notebookQueueAgeDays(notebook, item, now) ?? undefined : undefined }));
+    boards.push(boardSummary(board.id, board.title, 'task', items));
+  }
+  const activeCount = new Set(boards.flatMap(({ items }) => items.map(({ id }) => id))).size;
+  return { activeCount, boards };
+}
+
 function summarize(state, notebook, catalog) {
   const generatedAt = Date.now();
   const summary = buildTodaySummary(state, notebook, catalog, generatedAt);
-  const task = ({ id, title, dueDate, dueTime, priority }) => ({
-    id, title, dueDate: dueDate ?? null, dueTime: dueTime ?? null, priority,
-  });
   return {
     generatedAt,
     ...summary,
     checkoutDue: summary.queuedMeals > 0 || summary.meal?.status === 'cooking',
-    urgent: summary.urgent.map(task),
-    upcoming: summary.upcoming.map(task),
+    urgent: summary.urgent.map(summaryTask),
+    upcoming: summary.upcoming.map(summaryTask),
+    ...summarizeNotebookBoards(notebook, generatedAt),
   };
 }
 

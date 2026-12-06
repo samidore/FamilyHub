@@ -60,6 +60,7 @@ Create `%LOCALAPPDATA%/FamilyHub/config.json` locally. Use the site's `PUBLIC_FI
 ```
 
 - `today` prints the read-only Today summary. `watch` prints an initial summary, then newline-delimited `summary` and `meal` events. Summary updates wait one second after changes. Menu events wait three minutes after a selection change, with the opening selection as the baseline. Meal events include `signature`, `key`, `title`, and `body`.
+  Both summaries include `boards` in Notebook layout order, with visible task boards and `反复干`. Each board has `id`, `title`, `kind` (`task` or `recurring`), `total`, and all active `items` in Notebook order. Each item has `id`, `title`, `priority`, `dueDate`, and `dueTime`, plus `ageDays` on task boards with queue age enabled or `remainingDays` on dated recurring items. `activeCount` counts unique item IDs across `boards`.
 - `stock-import <file> [--dry-run] [--again]` uses the [inventory import v1 format](inventory-import.md). The preview lists Chinese names, quantities, destinations, and unmatched items. A successful write records the file's SHA-256 in `%LOCALAPPDATA%/FamilyHub/applied.jsonl`. Use `--again` only to intentionally import the same file again.
 - `notebook-patch <file> [--dry-run]` accepts the Notebook Developer page's [v1 creation and metadata update patches](../sami-notebook/README.md). `notebook-done <itemId> [--dry-run]` completes an item or advances its recurrence. Notebook writes use the display name of the member matching `actorEmail`.
 
