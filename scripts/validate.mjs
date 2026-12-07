@@ -1,4 +1,5 @@
 import { readFile } from 'node:fs/promises';
+import { parseDaycares } from '../src/data/daycareSchema.mjs';
 import { parseDayTripParking, parseDayTrips } from '../src/data/dayTripSchema.mjs';
 import { parseAdultDermatologists, parseColonoscopySpecialists, parseLibraryEvents, parsePediatricDentists } from '../src/data/schemas.mjs';
 import { parseObGynProviders } from '../src/data/obGynSchema.mjs';
@@ -8,6 +9,7 @@ import { loadMealData } from './load-meal-data.mjs';
 
 const readJson = async (file) => JSON.parse(await readFile(file, 'utf8'));
 const trips = parseDayTrips(await readJson('src/data/day-trips.json'));
+const daycares = parseDaycares(await readJson('src/data/daycare.json'));
 const tripParking = parseDayTripParking(await readJson('src/data/day-trip-parking.json'), trips.map((trip) => trip.id));
 const events = parseLibraryEvents(await readJson('src/data/library-events.json'));
 const dentists = parsePediatricDentists(await readJson('src/data/pediatric-dentists.json'));
@@ -19,6 +21,7 @@ const restaurants = parseRestaurants(await readJson('src/data/restaurants.json')
 const meals = await loadMealData();
 
 const eventRangePattern = /^\d{4}-\d{2}-\d{2}(?: – \d{4}-\d{2}-\d{2})?$/;
+console.log(`Validated daycare evidence: ${daycares.length} branch records with field-level sources.`);
 for (const [index, event] of events.entries()) {
   if (event.library !== 'Maurice M. Pine Library' || !event.location.includes('Fair Lawn')) throw new Error(`library-events[${index}]: only Fair Lawn / Maurice M. Pine Library events are allowed`);
   if (!event.verifiedDate) throw new Error(`library-events[${index}].verifiedDate: source verification date is required`);

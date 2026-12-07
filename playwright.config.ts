@@ -18,6 +18,9 @@ export default defineConfig({
     ...devices['Desktop Chrome'],
     viewport: { width: 390, height: 844 },
     colorScheme: 'light',
+    ...(environment.PLAYWRIGHT_CHROMIUM_EXECUTABLE_PATH ? {
+      launchOptions: { executablePath: environment.PLAYWRIGHT_CHROMIUM_EXECUTABLE_PATH },
+    } : {}),
   },
   webServer: {
     command: 'node ./node_modules/astro/astro.js preview --host 127.0.0.1 --port 4322',

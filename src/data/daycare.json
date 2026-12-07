@@ -1,748 +1,2569 @@
 [
   {
-    "id": "kiddie-academy-fair-lawn",
-    "name": "Kiddie Academy of Fair Lawn",
-    "address": "16-00 Pollitt Drive, Fair Lawn, NJ 07410",
-    "phone": "201-773-1616",
+    "id": "apple-montessori-paramus",
+    "name": "Apple Montessori Schools — Paramus",
+    "town": "Washington Township",
+    "address": "95 Linwood Avenue, Washington Township, NJ 07676",
+    "phone": "201-773-1777",
+    "officialUrl": "https://applemontessorischools.com/locations/paramus",
     "verifiedDate": "2026-12-06",
-    "driveMinutes": null,
+    "focus": "verify-care",
+    "assessment": {
+      "reason": "分校有家长直播的直接官方依据，设施与课程资料较具体；继续考虑前需先解决近期照护整改的证据缺口。",
+      "tradeoff": "2026 年官方记录涉及多间教室配比不足及演习记录，2025 年另有粗暴动作记录；目前未读到后续整改报告全文，半日也未确认。",
+      "nextStep": "先索取 2026 年配比及演习问题、2025 年不当动作的整改与复查全文，确认当前目标班老师和人数；再核实半日合同。"
+    },
     "halfDay": {
-      "status": "not-offered",
+      "summary": "分校仅公布 7:00–18:30 开放、8:30–15:30 academic day。集团 2025–2026 新生说明提及 half-day children，但不能证明当前 Paramus 分校两岁班提供半日。",
+      "sources": [
+        "campus",
+        "orientation"
+      ],
+      "status": "lead",
       "minAgeMonths": null,
-      "schedule": null,
-      "notes": "直接反馈的运营政策，未见官网公开说明；需要向分校复核。"
+      "maxAgeMonths": null,
+      "schedule": null
     },
     "camera": {
-      "status": "live",
-      "notes": "分校官网说明所有教室有家长可观看的流媒体；登录时限、费用和室外覆盖仍待确认。"
+      "summary": "Paramus 专属 WatchMeGrow 文件明确提供在园家长查看孩子教室的实时视频；集团 App 说明将权限描述为学年内孩子的 main classroom。具体时段、次数、收费及户外覆盖需确认。",
+      "sources": [
+        "camera",
+        "apps"
+      ],
+      "status": "parent-live"
     },
-    "activities": "2岁 Early Preschool；Life Essentials 涵盖语言、科学、数学、社交情绪和创造性发展（官网课程描述）。",
-    "teachers": null,
-    "indoorFacilities": null,
-    "outdoorFacilities": null,
-    "nutrition": null,
-    "care": null,
-    "screenUse": null,
-    "tuition": null,
-    "availability": null,
-    "reviews": null,
+    "dimensions": {
+      "activities": {
+        "summary": "分校提供 toddler 项目；集团 toddler 课程介绍生活技能、感官、语言、歌曲故事及小组互动，实际两岁教室的日程与执行需现场核实。",
+        "sources": [
+          "campus",
+          "toddler"
+        ]
+      },
+      "teachers": {
+        "summary": "分校页列出园长和教学主管；集团层面的平均任职年数不能代表这间学校的两岁班，具体主班、配置和稳定性待核实。",
+        "sources": [
+          "campus"
+        ]
+      },
+      "indoor": {
+        "summary": "分校描述专门教室和 multipurpose room；两岁班使用安排、面积、采光与雨天运动条件需参观。",
+        "sources": [
+          "campus"
+        ]
+      },
+      "outdoor": {
+        "summary": "分校介绍 certified outdoor classroom 和盐水泳池；不能据此推定两岁班使用泳池或每天户外时长。",
+        "sources": [
+          "campus"
+        ]
+      },
+      "food": {
+        "summary": "集团 FAQ 说明可选择另行订购的午餐；2025–2026 新生资料说明 toddler 午餐可自带或另付费订餐、日间提供加餐。当前分校菜单、收费及半日是否赶上午餐需确认。",
+        "sources": [
+          "faq",
+          "orientation"
+        ]
+      },
+      "care": {
+        "summary": "集团 toddler 项目提供如厕学习支持；App 说明有 ProCare 日常沟通和授权接送流程。分校实际适应期、尿布及交接操作仍需取得现行文件。",
+        "sources": [
+          "toddler",
+          "apps"
+        ]
+      },
+      "screens": {
+        "summary": null,
+        "sources": []
+      },
+      "cost": {
+        "summary": null,
+        "sources": []
+      },
+      "availability": {
+        "summary": null,
+        "sources": []
+      }
+    },
     "licensing": {
-      "id": "CCC116478",
-      "capacity": 146,
-      "status": "listed",
-      "inspectionStatus": "unknown",
-      "notes": "州目录列出执照；具体检查及整改情况未取得。"
+      "summary": "官方对应地址为 95 Linwood Avenue, Washington Township；日托牌照 CCC130588，不能与同品牌其他学校或夏令营牌照混用。已读取动态投诉结论，报告目录最新“Report as of”为 2026-11-23；报告正文及整改状态尚待核对。",
+      "sources": [
+        "nj-apple-paramus"
+      ],
+      "id": "CCC130588",
+      "capacity": 180,
+      "status": "official-listed",
+      "inspectionStatus": "official-history",
+      "findings": [
+        {
+          "date": "2026-09-28",
+          "type": "complaint",
+          "summary": "官方同一投诉 #25508 下确认多间教室人员配比不达标；管理人员和教师承认人员短缺妨碍持续达标。另确认较冷月份未进行消防演习，无法确认 2026 年春季封锁演习，且未保存演习日志以供核验。",
+          "resolution": "州方要求持续达到人员配比、每月消防演习、每年两次封锁演习并保存记录。最新后续报告日期为 2026-11-23，但正文及整改完成证明本次未取得。",
+          "sources": [
+            "nj-apple-paramus"
+          ]
+        },
+        {
+          "date": "2025-11-17",
+          "type": "complaint",
+          "summary": "官方认定教师行为投诉属实（#24749）：管理人员访谈及园内监控录像确认，一名教师从地上抱起孩子并使其坐下时动作粗暴、用力。",
+          "resolution": "调查现场观察到适当的教师行为；州方要求持续遵守。该教师后续处置、当前团队及整改效果尚待核实。",
+          "sources": [
+            "nj-apple-paramus"
+          ]
+        }
+      ]
     },
+    "questions": [
+      "近期配比不足涉及哪些班级？现在编制、缺勤代班和管理督查如何保证落实？请提供后续检查与整改全文。",
+      "位于 95 Linwood Avenue 的这间分校，两岁班现在能否签真正的半日合同？起止时间、每周天数和价格是什么？",
+      "WatchMeGrow 在拟入读班是否可整个在园时段连续查看？午睡、户外和多功能室是否覆盖，有无时长或收费限制？",
+      "两岁班具体老师、任期、实际班额和各时段在岗人数是什么？可否观察正常上午？",
+      "半日内实际活动、自由游戏和户外分别如何安排？请给当前班级日程及最近四周菜单。",
+      "半日是否包含午餐或加餐？完整费用、停课日历、适应期、退学条款及最新检查整改是什么？"
+    ],
     "sources": [
       {
-        "label": "分校官网",
-        "url": "https://kiddieacademy.com/academies/fair-lawn/",
-        "kind": "provider"
+        "id": "campus",
+        "label": "Paramus 分校地址、项目与设施",
+        "url": "https://applemontessorischools.com/locations/paramus",
+        "kind": "provider",
+        "checkedDate": "2026-12-06"
       },
       {
-        "label": "分校介绍与摄像头说明",
-        "url": "https://kiddieacademy.com/academies/fair-lawn/about-us/",
-        "kind": "provider"
+        "id": "camera",
+        "label": "Paramus 分校家长实时视频说明",
+        "url": "https://applemontessorischools.com/paramus-watch-me-grow",
+        "kind": "provider",
+        "checkedDate": "2026-12-06"
       },
       {
-        "label": "NJ 官方机构记录",
-        "url": "https://www.childcarenj.gov/providerdetails.aspx?licenseNumber=CCC116478&uniqueProgramID=802613",
-        "kind": "regulator"
-      }
-    ]
-  },
-  {
-    "id": "tender-years-infant-care",
-    "name": "Tender Years Infant Care, LLC",
-    "address": "2-61 Saddle River Rd, Fair Lawn, NJ 07410",
-    "phone": "201-796-8686",
-    "verifiedDate": "2026-12-06",
-    "driveMinutes": null,
-    "halfDay": {
-      "status": "unknown",
-      "minAgeMonths": null,
-      "schedule": null,
-      "notes": null
-    },
-    "camera": {
-      "status": "unknown",
-      "notes": null
-    },
-    "activities": null,
-    "teachers": null,
-    "indoorFacilities": null,
-    "outdoorFacilities": null,
-    "nutrition": null,
-    "care": null,
-    "screenUse": null,
-    "tuition": null,
-    "availability": null,
-    "reviews": null,
-    "licensing": {
-      "id": "02TEN0001",
-      "capacity": 45,
-      "status": "listed",
-      "inspectionStatus": "unknown",
-      "notes": "州目录列出1–4岁、周一至周五7:30–18:00；不是相邻 Preschool 的同一执照。"
-    },
-    "sources": [
-      {
-        "label": "NJ 官方机构记录",
-        "url": "https://www.childcarenj.gov/providerdetails.aspx?licenseNumber=02TEN0001&uniqueProgramID=704208",
-        "kind": "regulator"
-      }
-    ]
-  },
-  {
-    "id": "tender-years-preschool",
-    "name": "Tender Years Preschool, LLC",
-    "address": "2-65 Saddle River Rd, Fair Lawn, NJ 07410",
-    "phone": "201-796-8686",
-    "verifiedDate": "2026-12-06",
-    "driveMinutes": null,
-    "halfDay": {
-      "status": "unknown",
-      "minAgeMonths": null,
-      "schedule": null,
-      "notes": "第三方目录称可 part-time，具体年龄、半日时段未确认。"
-    },
-    "camera": {
-      "status": "unknown",
-      "notes": null
-    },
-    "activities": null,
-    "teachers": null,
-    "indoorFacilities": null,
-    "outdoorFacilities": null,
-    "nutrition": null,
-    "care": null,
-    "screenUse": null,
-    "tuition": null,
-    "availability": null,
-    "reviews": null,
-    "licensing": {
-      "id": "02TEN0006",
-      "capacity": null,
-      "status": "third-party-listed",
-      "inspectionStatus": "needs-review",
-      "notes": "第三方转载历史检查记录有多项违规；需逐项核对 NJ 官方原始报告、整改及最新状态；不要用转载数量直接认定现状。"
-    },
-    "sources": [
-      {
-        "label": "第三方监管记录转载",
-        "url": "https://checkedcare.com/nj/childcare/fair-lawn/tender-years-preschool-llc-02TEN0006/",
-        "kind": "directory"
+        "id": "apps",
+        "label": "集团家长 App 与直播权限范围",
+        "url": "https://applemontessorischools.com/apps-you-will-need",
+        "kind": "provider",
+        "checkedDate": "2026-12-06"
       },
       {
-        "label": "第三方项目目录",
-        "url": "https://childcarecenter.us/provider_detail/tender_years_preschool_llc_fair_lawn_nj",
-        "kind": "directory"
-      }
-    ]
-  },
-  {
-    "id": "lightbridge-fair-lawn",
-    "name": "Lightbridge Academy — Fair Lawn",
-    "address": "22-50 Maple Ave, Fair Lawn, NJ 07410",
-    "phone": "475-290-6344",
-    "verifiedDate": "2026-12-06",
-    "driveMinutes": null,
-    "halfDay": {
-      "status": "unknown",
-      "minAgeMonths": null,
-      "schedule": null,
-      "notes": null
-    },
-    "camera": {
-      "status": "live",
-      "notes": "分校官网 ParentView 可实时观看；全程权限、收费、两岁班和半日班的权限待确认。"
-    },
-    "activities": "分校提供 Toddler、Preschool 等；课程介绍包括 STREAM、社交和语言发展。",
-    "teachers": null,
-    "indoorFacilities": null,
-    "outdoorFacilities": null,
-    "nutrition": null,
-    "care": null,
-    "screenUse": "Preschool 页面说明使用互动白板和科技桌；两岁班使用频率未知。",
-    "tuition": null,
-    "availability": null,
-    "reviews": null,
-    "licensing": {
-      "id": null,
-      "capacity": null,
-      "status": "unknown",
-      "inspectionStatus": "unknown",
-      "notes": null
-    },
-    "sources": [
-      {
-        "label": "分校官网",
-        "url": "https://lightbridgeacademy.com/fair-lawn-nj/",
-        "kind": "provider"
+        "id": "toddler",
+        "label": "集团 toddler 课程与照护",
+        "url": "https://applemontessorischools.com/programs/toddler",
+        "kind": "provider",
+        "checkedDate": "2026-12-06"
       },
       {
-        "label": "分校课程与直播政策",
-        "url": "https://lightbridgeacademy.com/fair-lawn-nj/programs/preschool/",
-        "kind": "provider"
+        "id": "faq",
+        "label": "集团午餐及报名 FAQ",
+        "url": "https://applemontessorischools.com/faq",
+        "kind": "provider",
+        "checkedDate": "2026-12-06"
       },
       {
-        "label": "分校技术及课程介绍",
-        "url": "https://lightbridgeacademy.com/fair-lawn-nj/why-us/",
-        "kind": "provider"
-      }
-    ]
-  },
-  {
-    "id": "lightbridge-paramus",
-    "name": "Lightbridge Academy — Paramus",
-    "address": "45 Eisenhower Dr #150, Paramus, NJ 07652",
-    "phone": "862-278-2746",
-    "verifiedDate": "2026-12-06",
-    "driveMinutes": null,
-    "halfDay": {
-      "status": "unknown",
-      "minAgeMonths": null,
-      "schedule": null,
-      "notes": null
-    },
-    "camera": {
-      "status": "live",
-      "notes": "分校官网宣传实时视频；具体观看限制、费用及半日班权限待核实。"
-    },
-    "activities": "官网描述 Seedlings 课程，实际两岁班日程未知。",
-    "teachers": null,
-    "indoorFacilities": null,
-    "outdoorFacilities": null,
-    "nutrition": null,
-    "care": null,
-    "screenUse": null,
-    "tuition": null,
-    "availability": null,
-    "reviews": null,
-    "licensing": {
-      "id": null,
-      "capacity": null,
-      "status": "unknown",
-      "inspectionStatus": "unknown",
-      "notes": null
-    },
-    "sources": [
-      {
-        "label": "分校官网",
-        "url": "https://lightbridgeacademy.com/paramus-nj/",
-        "kind": "provider"
-      }
-    ]
-  },
-  {
-    "id": "learning-experience-fair-lawn",
-    "name": "The Learning Experience — Fair Lawn",
-    "address": "15-22 Fair Lawn Ave, Fair Lawn, NJ 07410",
-    "phone": "201-509-8834",
-    "verifiedDate": "2026-12-06",
-    "driveMinutes": null,
-    "halfDay": {
-      "status": "unknown",
-      "minAgeMonths": null,
-      "schedule": null,
-      "notes": null
-    },
-    "camera": {
-      "status": "staff-live-parent-unknown",
-      "notes": "分校 FAQ 说明工作人员可看实时安全监控；未确认家长能否直播或按请求调阅。"
-    },
-    "activities": null,
-    "teachers": "分校称符合或超过州师生比例要求、员工 CPR/急救认证；实际比例及人员稳定性未知。",
-    "indoorFacilities": "分校 FAQ 称教室设备有清洁流程、空气过滤及门口安保；实际空间与活动区待考察。",
-    "outdoorFacilities": null,
-    "nutrition": "分校 FAQ 称提供上午零食、午餐和下午零食，有营养师审核的五周轮换菜单和素食午餐；具体菜单未取得。自带餐食受限制。",
-    "care": null,
-    "screenUse": null,
-    "tuition": null,
-    "availability": null,
-    "reviews": null,
-    "licensing": {
-      "id": null,
-      "capacity": null,
-      "status": "unknown",
-      "inspectionStatus": "unknown",
-      "notes": null
-    },
-    "sources": [
-      {
-        "label": "分校 FAQ（餐食、监控、人员）",
-        "url": "https://thelearningexperience.com/centers/fair-lawn/faqs/",
-        "kind": "provider"
-      }
-    ]
-  },
-  {
-    "id": "sapling-school-fair-lawn",
-    "name": "The Sapling School of Fair Lawn",
-    "address": "35-02 Broadway, Fair Lawn, NJ 07410",
-    "phone": "201-797-0062",
-    "verifiedDate": "2026-12-06",
-    "driveMinutes": null,
-    "halfDay": {
-      "status": "unknown",
-      "minAgeMonths": null,
-      "schedule": null,
-      "notes": "分校公开介绍全天项目；未明确拒绝半日班。"
-    },
-    "camera": {
-      "status": "unknown",
-      "notes": null
-    },
-    "activities": "按年龄和兴趣安排游戏、教师指导及独立探索。",
-    "teachers": null,
-    "indoorFacilities": null,
-    "outdoorFacilities": null,
-    "nutrition": null,
-    "care": null,
-    "screenUse": null,
-    "tuition": null,
-    "availability": null,
-    "reviews": null,
-    "licensing": {
-      "id": "CCC117695",
-      "capacity": 186,
-      "status": "listed",
-      "inspectionStatus": "unknown",
-      "notes": null
-    },
-    "sources": [
-      {
-        "label": "分校官网",
-        "url": "https://thesaplingschool.com/locations/fair-lawn",
-        "kind": "provider"
+        "id": "orientation",
+        "label": "集团 2025–2026 新生说明（非当前分校报价）",
+        "url": "https://applemontessorischools.com/new-parent-orientation-2025",
+        "kind": "provider",
+        "checkedDate": "2026-12-06"
       },
       {
-        "label": "NJ 官方机构记录",
-        "url": "https://www.childcarenj.gov/providerdetails.aspx?licenseNumber=CCC117695&uniqueProgramID=803923",
-        "kind": "regulator"
+        "id": "nj-apple-paramus",
+        "label": "NJ 官方牌照、检查报告目录与投诉结论（动态页面）",
+        "url": "https://www.childcarenj.gov/providerdetails.aspx?uniqueProgramID=817717&licenseNumber=CCC130588",
+        "kind": "regulator",
+        "checkedDate": "2026-12-06"
       }
     ]
   },
   {
     "id": "evergreen-academy",
     "name": "Evergreen Academy",
-    "address": "4-24 Saddle River Rd, Fair Lawn, NJ 07410",
+    "town": "Fair Lawn",
+    "address": "4-24 Saddle River Road, Fair Lawn, NJ 07410",
     "phone": "551-250-0606",
+    "officialUrl": "https://www.egreenacademy.com/",
     "verifiedDate": "2026-12-06",
-    "driveMinutes": null,
+    "focus": "research",
+    "assessment": {
+      "reason": "官网具体介绍每日户外、室内体育活动空间和 Tadpoles 日常记录，可作为本地备选进一步核对。",
+      "tradeoff": "半日合同与家长直播未证实；师生比、真实菜单及当前班级互动尚不能与参考学校比较。",
+      "nextStep": "先问目标年龄的正式半日安排与家长直播，再查看上午实际课表、老师配置和菜单。"
+    },
     "halfDay": {
       "status": "unknown",
       "minAgeMonths": null,
+      "maxAgeMonths": null,
       "schedule": null,
-      "notes": "官网宣传全天学前项目；是否允许上午班待确认。"
+      "summary": "官网列周一至周五 7:00–18:00，未明确半日合同。Toddler 页面列 18 个月–2 岁，Preschool 列 2.5–5 岁，2–2.5 岁的具体分班需确认。",
+      "sources": [
+        "enrollment"
+      ]
     },
     "camera": {
       "status": "unknown",
-      "notes": null
+      "summary": "设施页列教室、走廊及室外安防摄像头，并允许家长白天探访；没有明确远程家长直播权限。Tadpoles 照片与视频片段不能据此当成直播。",
+      "sources": [
+        "facility",
+        "curriculum"
+      ]
     },
-    "activities": "官网 Toddler 项目强调感官探索、早期语言和社交。",
-    "teachers": null,
-    "indoorFacilities": null,
-    "outdoorFacilities": null,
-    "nutrition": null,
-    "care": null,
-    "screenUse": null,
-    "tuition": null,
-    "availability": null,
-    "reviews": null,
+    "dimensions": {
+      "activities": {
+        "summary": "学校介绍采用 HighScope，安排感官、积木、美术、科学探索和社交活动；上午具体课表待取得。",
+        "sources": [
+          "curriculum"
+        ]
+      },
+      "teachers": {
+        "summary": "学校称员工有背景核查、指纹、CPR 与急救培训；目标班老师任期、班额和实际配比未公开。",
+        "sources": [
+          "staff"
+        ]
+      },
+      "indoor": {
+        "summary": "课程页介绍室内体育活动空间及软垫，可在天气不宜户外时做大运动；目标班使用频率待核实。",
+        "sources": [
+          "curriculum"
+        ]
+      },
+      "outdoor": {
+        "summary": "学校称每班每日两次操场活动，另有种植区；是否都在半日时段内需看具体课表。",
+        "sources": [
+          "curriculum"
+        ]
+      },
+      "food": {
+        "summary": null,
+        "sources": []
+      },
+      "care": {
+        "summary": "招生页提到换尿布与如厕学习支持；Tadpoles 用于活动、餐食、睡眠和如厕记录。实际安抚与入园适应方法待观察。",
+        "sources": [
+          "enrollment",
+          "curriculum"
+        ]
+      },
+      "screens": {
+        "summary": "官网说 Pre-K 3、Pre-K 4 使用 Smartboard，但未给每天分钟数；不能据此推定 Toddler 班的屏幕安排。",
+        "sources": [
+          "curriculum"
+        ]
+      },
+      "cost": {
+        "summary": null,
+        "sources": []
+      },
+      "availability": {
+        "summary": "官网有招生信息，但不代表目标班、半日时段或所需入学日期仍有空位。",
+        "sources": [
+          "enrollment"
+        ]
+      }
+    },
     "licensing": {
+      "summary": "官方对应 Evergreen Academy LLC，4-24 Saddle River Road, Fair Lawn，牌照 02LEB0001。动态页面明确显示近五年无已证实投诉；报告目录最新“Report as of”为 2026-08-05。报告正文与整改状态尚待核对，无已证实投诉不等于零检查违规或照护质量已验证。",
+      "sources": [
+        "nj-evergreen"
+      ],
       "id": "02LEB0001",
       "capacity": 48,
-      "status": "listed",
-      "inspectionStatus": "unknown",
-      "notes": null
+      "status": "official-listed",
+      "inspectionStatus": "reports-pending",
+      "findings": []
     },
+    "questions": [
+      "2–2.5 岁儿童进入哪个班？是否能签固定上午半日合同？",
+      "家长能否随时远程看孩子的教室？安防摄像头与 Tadpoles 之外有何权限？",
+      "目标班实际班额、同时在岗老师人数、老师任期和代班安排是什么？",
+      "上午包含多少户外和体育活动？是否使用屏幕，具体多长时间？",
+      "请提供四周真实菜单、半日午饭安排，以及最新检查、整改与退费规则。"
+    ],
     "sources": [
       {
-        "label": "招生及课程官网",
+        "id": "enrollment",
+        "label": "官网 · 招生与年龄",
         "url": "https://www.egreenacademy.com/preschool-daycare-enrollment/",
-        "kind": "provider"
+        "kind": "provider",
+        "checkedDate": "2026-12-06"
       },
       {
+        "id": "curriculum",
+        "label": "官网 · 课程与日常",
+        "url": "https://www.egreenacademy.com/curriculum/",
+        "kind": "provider",
+        "checkedDate": "2026-12-06"
+      },
+      {
+        "id": "facility",
+        "label": "官网 · 设施与监控",
+        "url": "https://www.egreenacademy.com/our-facility/",
+        "kind": "provider",
+        "checkedDate": "2026-12-06"
+      },
+      {
+        "id": "staff",
+        "label": "官网 · 员工说明",
+        "url": "https://www.egreenacademy.com/our-staff/",
+        "kind": "provider",
+        "checkedDate": "2026-12-06"
+      },
+      {
+        "id": "nj-provider",
         "label": "NJ 官方机构记录",
         "url": "https://www.childcarenj.gov/providerdetails.aspx?licenseNumber=02LEB0001&uniqueProgramID=700424",
-        "kind": "regulator"
-      }
-    ]
-  },
-  {
-    "id": "indigokid-montessori",
-    "name": "IndigoKid Montessori School",
-    "address": "13-01 Pollitt Drive, Fair Lawn, NJ 07410",
-    "phone": "888-463-4460",
-    "verifiedDate": "2026-12-06",
-    "driveMinutes": null,
-    "halfDay": {
-      "status": "offered",
-      "minAgeMonths": 36,
-      "schedule": "周一至周五 8:30–13:00",
-      "notes": "正式 Montessori 半日项目明确3–6岁；主页2.5岁泛称不等于半日班资格。"
-    },
-    "camera": {
-      "status": "unknown",
-      "notes": null
-    },
-    "activities": "Montessori，英/俄语班选项。",
-    "teachers": null,
-    "indoorFacilities": null,
-    "outdoorFacilities": null,
-    "nutrition": null,
-    "care": "官网列出入学适应期及情绪处理指导。",
-    "screenUse": null,
-    "tuition": "官网半日班标示 $1,100/月、9月至次年6月，$11,000/学年；价格适用学年需确认。",
-    "availability": null,
-    "reviews": null,
-    "licensing": {
-      "id": "190200094",
-      "capacity": 61,
-      "status": "listed",
-      "inspectionStatus": "unknown",
-      "notes": "州目录列出3–4岁。"
-    },
-    "sources": [
-      {
-        "label": "半日项目及学费",
-        "url": "https://www.indigokid.school/en/school/",
-        "kind": "provider"
+        "kind": "regulator",
+        "checkedDate": "2026-12-06"
       },
       {
-        "label": "NJ 官方机构记录",
-        "url": "https://www.childcarenj.gov/providerdetails.aspx?licenseNumber=190200094&uniqueProgramID=714591",
-        "kind": "regulator"
-      }
-    ]
-  },
-  {
-    "id": "ridgewood-montessori-school-paramus",
-    "name": "Ridgewood Montessori School",
-    "address": "70 Eisenhower Drive, Paramus, NJ 07652",
-    "phone": "201-845-4356",
-    "verifiedDate": "2026-12-06",
-    "driveMinutes": null,
-    "halfDay": {
-      "status": "offered",
-      "minAgeMonths": 24,
-      "schedule": "8:15–11:15 或 12:15–15:15",
-      "notes": "Stepping Stones 面向2岁至不足3岁；每周天数、空位待确认。"
-    },
-    "camera": {
-      "status": "unknown",
-      "notes": null
-    },
-    "activities": "两岁班官网列出语言、艺术、音乐、感官、生活技能及大肌肉运动。",
-    "teachers": null,
-    "indoorFacilities": "官网描述跳跃、攀爬、平衡、爬行等运动活动，场地及面积待确认。",
-    "outdoorFacilities": null,
-    "nutrition": null,
-    "care": null,
-    "screenUse": null,
-    "tuition": null,
-    "availability": null,
-    "reviews": null,
-    "licensing": {
-      "id": null,
-      "capacity": null,
-      "status": "unknown",
-      "inspectionStatus": "unknown",
-      "notes": null
-    },
-    "sources": [
-      {
-        "label": "两岁班项目及半日时间",
-        "url": "https://www.ridgewoodmontessorischool.com/stepping-stones",
-        "kind": "provider"
-      }
-    ]
-  },
-  {
-    "id": "jj-paramus-day-care",
-    "name": "JJ Paramus Day Care",
-    "address": "600 Winters Avenue, Suite B, Paramus, NJ 07652",
-    "phone": "201-500-2951",
-    "verifiedDate": "2026-12-06",
-    "driveMinutes": null,
-    "halfDay": {
-      "status": "offered",
-      "minAgeMonths": 24,
-      "schedule": "周一至周五 7:00–12:00",
-      "notes": "官网明确 Toddler 与 Twos rooms 提供半日；具体班级和出勤天数待确认。"
-    },
-    "camera": {
-      "status": "unknown",
-      "notes": null
-    },
-    "activities": null,
-    "teachers": null,
-    "indoorFacilities": "官网称教室有空气净化和 LED 照明，空间与活动设备待考察。",
-    "outdoorFacilities": null,
-    "nutrition": "官网称现场厨师每日现做午餐、下午零食并含在学费内；实际菜单、半日是否含午餐待确认。",
-    "care": null,
-    "screenUse": null,
-    "tuition": null,
-    "availability": "滚动招生，取决于具体班级空位。",
-    "reviews": null,
-    "licensing": {
-      "id": null,
-      "capacity": null,
-      "status": "unknown",
-      "inspectionStatus": "unknown",
-      "notes": null
-    },
-    "sources": [
-      {
-        "label": "两岁班、半日及餐食",
-        "url": "https://www.paramusdaycare.com/toddler-daycare-paramus-nj/",
-        "kind": "provider"
-      }
-    ]
-  },
-  {
-    "id": "little-ivy-learning-center",
-    "name": "Little Ivy Learning Center",
-    "address": "660 East Glen Avenue, Ridgewood, NJ 07450",
-    "phone": "201-444-0048",
-    "verifiedDate": "2026-12-06",
-    "driveMinutes": null,
-    "halfDay": {
-      "status": "offered",
-      "minAgeMonths": 24,
-      "schedule": "9:00–11:30 或 9:00–12:30",
-      "notes": "官网 PreschoolOnly 覆盖2–3岁；2/3/4/5天视年龄而定。需确认 Junior Nursery 具体时段及空位。"
-    },
-    "camera": {
-      "status": "unknown",
-      "notes": null
-    },
-    "activities": "2–3岁课程含游戏、故事、角色扮演、音乐、运动、自由游戏和户外活动。",
-    "teachers": "官网称小班、固定照护者和低师生比；2–3岁班实际人数比例未核实。",
-    "indoorFacilities": null,
-    "outdoorFacilities": "官网称约4,000平方英尺以上 playground、幼儿独立活动区、草地与户外课堂。",
-    "nutrition": null,
-    "care": "官网 Junior Nursery 说明提供如厕训练和电子日常报告。",
-    "screenUse": null,
-    "tuition": null,
-    "availability": null,
-    "reviews": null,
-    "licensing": {
-      "id": null,
-      "capacity": null,
-      "status": "unknown",
-      "inspectionStatus": "unknown",
-      "notes": null
-    },
-    "sources": [
-      {
-        "label": "半日项目时间",
-        "url": "https://www.mylittleivy.com/programoptions.html",
-        "kind": "provider"
-      },
-      {
-        "label": "两岁班课程",
-        "url": "https://www.mylittleivy.com/ourprograms/juniornurseryprogram.html",
-        "kind": "provider"
-      },
-      {
-        "label": "设施及户外活动",
-        "url": "https://www.mylittleivy.com/ourphilosophy.html",
-        "kind": "provider"
-      },
-      {
-        "label": "校址",
-        "url": "https://www.mylittleivy.com/findinglittleivy.html",
-        "kind": "provider"
+        "id": "nj-evergreen",
+        "label": "NJ 官方牌照、检查报告目录与投诉结论（动态页面）",
+        "url": "https://www.childcarenj.gov/providerdetails.aspx?licenseNumber=02LEB0001&uniqueProgramID=700424",
+        "kind": "regulator",
+        "checkedDate": "2026-12-06"
       }
     ]
   },
   {
     "id": "first-pres-nursery-ridgewood",
     "name": "First Presbyterian Nursery School of Ridgewood",
+    "town": "Ridgewood",
     "address": "722 E Ridgewood Ave, Ridgewood, NJ 07450",
     "phone": "201-445-2552",
+    "officialUrl": "https://www.fpnsr.com/",
     "verifiedDate": "2026-12-06",
-    "driveMinutes": null,
+    "focus": "older",
+    "assessment": {
+      "reason": "两岁半起的短上午幼儿园，公开了活动流程、教师背景与半日选择，适合作为达到入学年龄后的候选。",
+      "tradeoff": "主页与班级页对两岁半的入学截止日期表述不同；直播、真实比例、如厕要求和餐食仍不清楚。",
+      "nextStep": "先确认满两岁半后能否学年中入学，再取得当前班级、如厕、费用与家长观察政策。"
+    },
     "halfDay": {
-      "status": "offered",
+      "summary": "两岁半起的 TWO’s 班有明确半日时段。主页和 brochure 写满 2.5 岁可学年中入学，classes 页却写 9 月 1 日前满 2.5 岁，入学日期条件需书面确认。 本页聚焦 TWO’s 项目；THREE’s 的学年年龄截止日、时段和留班规则需另确认。",
+      "sources": [
+        "home",
+        "classes",
+        "brochure"
+      ],
+      "status": "published",
       "minAgeMonths": 30,
-      "schedule": "9:00–11:30；每周3天 M/W/F 或5天",
-      "notes": "满2.5岁后可报名 Two's Class；空位待确认。"
+      "maxAgeMonths": 35,
+      "schedule": "9:00–11:30；每周三天 M/W/F 或五天"
     },
     "camera": {
-      "status": "unknown",
-      "notes": null
+      "summary": null,
+      "sources": [],
+      "status": "unknown"
     },
-    "activities": null,
-    "teachers": null,
-    "indoorFacilities": null,
-    "outdoorFacilities": null,
-    "nutrition": null,
-    "care": null,
-    "screenUse": null,
-    "tuition": null,
-    "availability": null,
-    "reviews": null,
-    "licensing": {
-      "id": null,
-      "capacity": null,
-      "status": "unknown",
-      "inspectionStatus": "unknown",
-      "notes": null
-    },
-    "sources": [
-      {
-        "label": "学校官网及班级安排",
-        "url": "https://www.fpnsr.com/",
-        "kind": "provider"
+    "dimensions": {
+      "activities": {
+        "summary": "Brochure 列出圈圈时间、学习区、故事、加餐和操场活动；学习区包括美术、建构、语言、科学等。专门体育及西班牙语课标注给三岁、四岁班，不能直接算作两岁半班配置。",
+        "sources": [
+          "brochure"
+        ]
+      },
+      "teachers": {
+        "summary": "学校 brochure 称教师具有本科学位及幼教课程或经验，并每年参加至少 12 小时相关培训；现有两岁半班师生比和教师任期未公布。",
+        "sources": [
+          "brochure"
+        ]
+      },
+      "indoor": {
+        "summary": "Brochure 描述学习区及楼上 gymnasium；两岁半班能否使用体育馆、雨天活动空间大小需单独确认。",
+        "sources": [
+          "brochure"
+        ]
+      },
+      "outdoor": {
+        "summary": "学校说明天气允许时每日使用操场，也会在寒冷天气安排户外活动，要求穿适当衣物。实际两岁半班户外时长未知。",
+        "sources": [
+          "brochure",
+          "parents"
+        ]
+      },
+      "food": {
+        "summary": "日程包含 snack，家长须先与老师确认生日加餐；家长说明称学校为 nut-free。日常具体菜单、由谁提供及过敏管理细则仍待确认。",
+        "sources": [
+          "brochure",
+          "parents"
+        ]
+      },
+      "care": {
+        "summary": "家长说明要求接送授权；遇紧急天气通常跟随 Ridgewood 学校停课或延迟安排。尚无明确的两岁半尿布和如厕政策。",
+        "sources": [
+          "parents"
+        ]
+      },
+      "screens": {
+        "summary": null,
+        "sources": []
+      },
+      "cost": {
+        "summary": "Brochure 说明学费表由学校办公室提供，生病或休假缺席不调整学费；未取得标明当前学年的完整费用。",
+        "sources": [
+          "brochure"
+        ]
+      },
+      "availability": {
+        "summary": null,
+        "sources": []
       }
-    ]
-  },
-  {
-    "id": "glen-rock-coop",
-    "name": "Glen Rock Cooperative Nursery School",
-    "address": "354 Rock Rd, Glen Rock, NJ 07452",
-    "phone": "201-652-1228",
-    "verifiedDate": "2026-12-06",
-    "driveMinutes": null,
-    "halfDay": {
-      "status": "offered",
-      "minAgeMonths": 30,
-      "schedule": "周二、周四 8:45–11:30；可延至12:30",
-      "notes": "2.5–3岁班；每年约4次家长共同参与课堂，官网 FAQ 有$500 opt-out；18–30个月 Toddler & Me 必须家长陪同，不是 drop-off。"
     },
-    "camera": {
-      "status": "unknown",
-      "notes": null
-    },
-    "activities": "Play-based，社交、沟通、创造性游戏、手工；2.5岁班之外的专项活动不要自动归入两岁班。",
-    "teachers": null,
-    "indoorFacilities": null,
-    "outdoorFacilities": null,
-    "nutrition": "Lunch & Play 可自带无坚果午餐或订购热餐；实际菜单未知。",
-    "care": null,
-    "screenUse": null,
-    "tuition": null,
-    "availability": null,
-    "reviews": null,
     "licensing": {
+      "summary": null,
+      "sources": [],
       "id": null,
       "capacity": null,
-      "status": "unknown",
-      "inspectionStatus": "unknown",
-      "notes": null
+      "status": "unverified",
+      "inspectionStatus": "reports-pending",
+      "findings": []
     },
+    "questions": [
+      "孩子满两岁半时可否学年中入学，还是必须在 9 月 1 日前已满两岁半？",
+      "TWO’s 班是否接受尿布或 pull-up，实际班额和老师人数是多少，主班任期多久？",
+      "两岁半上午具体有哪些活动与户外时长？体育馆和专门课程是否适用于这个年龄？",
+      "可否观察常规课堂，家长是否有直播？请提供 snack 菜单、最新检查整改、当前总收费和退出条款。"
+    ],
     "sources": [
       {
-        "label": "课程和午餐安排",
-        "url": "https://glenrockcoop.org/programs/",
-        "kind": "provider"
+        "id": "home",
+        "label": "两岁半班时段与入学简介",
+        "url": "https://www.fpnsr.com/",
+        "kind": "provider",
+        "checkedDate": "2026-12-06"
       },
       {
-        "label": "家长参与与安全 FAQ",
-        "url": "https://glenrockcoop.org/f-a-q/",
-        "kind": "provider"
+        "id": "classes",
+        "label": "班级年龄与时段",
+        "url": "https://www.fpnsr.com/classes",
+        "kind": "provider",
+        "checkedDate": "2026-12-06"
       },
       {
-        "label": "校址",
-        "url": "https://glenrockcoop.org/contact/",
-        "kind": "provider"
+        "id": "brochure",
+        "label": "学校项目与教师 brochure",
+        "url": "https://www.fpnsr.com/_files/ugd/b85a4a_be2b2de7588a492e89776c6f77c72039.pdf",
+        "kind": "provider",
+        "checkedDate": "2026-12-06"
+      },
+      {
+        "id": "parents",
+        "label": "家长日常安排说明",
+        "url": "https://www.fpnsr.com/_files/ugd/b85a4a_a62fca428c7441b08e71fa996820f953.pdf",
+        "kind": "provider",
+        "checkedDate": "2026-12-06"
       }
     ]
   },
   {
     "id": "friends-neighborhood-nature-school",
     "name": "Friends Neighborhood Nature School",
+    "town": "Ridgewood",
     "address": "224 Highwood Ave, Ridgewood, NJ 07450",
     "phone": null,
+    "officialUrl": "https://ridgewoodfriends.org/",
     "verifiedDate": "2026-12-06",
-    "driveMinutes": null,
+    "focus": "older",
+    "assessment": {
+      "reason": "两岁半起的自然与游戏项目，学校公开 5:1 比例、具体半日时间及当学年费用，适合重视户外体验的家庭。",
+      "tradeoff": "必须完全能独立如厕；家长直播未知，且全年合同与退出责任使试换学校的承诺较重。",
+      "nextStep": "先确认如厕和年龄条件，再观察混龄班、户外照护，并核对当前入学的合同与费用。"
+    },
     "halfDay": {
-      "status": "offered",
+      "summary": "公开项目面向 2.5–5 岁混龄；2026–2027 费用文件明确上午、下午半日，以及 M/W/F、T/Th 或五天方案。",
+      "sources": [
+        "program",
+        "tuition"
+      ],
+      "status": "published",
       "minAgeMonths": 30,
-      "schedule": null,
-      "notes": "2.5–5岁混龄；官网明确半日与隔日选项，半日具体时间待确认。"
+      "maxAgeMonths": null,
+      "schedule": "上午 9:00–12:00 或下午 12:00–15:00；每周二、三或五天"
     },
     "camera": {
-      "status": "unknown",
-      "notes": null
+      "summary": null,
+      "sources": [],
+      "status": "unknown"
     },
-    "activities": "自然导向、play-based、户外探索、艺术与协作。",
-    "teachers": "官网公布5:1师生比；混龄班实际教师稳定性待核实。",
-    "indoorFacilities": null,
-    "outdoorFacilities": "官网明确自然与户外是课程核心；独立 playground 面积和雨雪政策待确认。",
-    "nutrition": null,
-    "care": null,
-    "screenUse": null,
-    "tuition": null,
-    "availability": null,
-    "reviews": null,
+    "dimensions": {
+      "activities": {
+        "summary": "以自然探索和游戏为主，包括晨圈、故事、园艺、感官活动、艺术及小组探究；学校强调孩子自主探索和社会情绪学习。",
+        "sources": [
+          "program",
+          "faq"
+        ]
+      },
+      "teachers": {
+        "summary": "学校公布 5:1 学生与老师比例；当前班级实际人数、教师配置和任职稳定性仍需现场确认。",
+        "sources": [
+          "program"
+        ]
+      },
+      "indoor": {
+        "summary": "官网描述两间教室、共享活动室及适合儿童使用的厨房；实际空间与混龄活动安排需参观。",
+        "sources": [
+          "program"
+        ]
+      },
+      "outdoor": {
+        "summary": "自然和户外课堂是主要学习场景，全年安排户外探索；FAQ 说明会按天气、空气质量和儿童舒适度调整，不适合户外时转入室内。",
+        "sources": [
+          "program",
+          "faq"
+        ]
+      },
+      "food": {
+        "summary": null,
+        "sources": []
+      },
+      "care": {
+        "summary": "FAQ 要求入学前完全能独立上厕所，在园不穿尿布或 pull-up；说明采用渐进适应、正向引导，不使用惩罚式 time-out。",
+        "sources": [
+          "faq"
+        ]
+      },
+      "screens": {
+        "summary": null,
+        "sources": []
+      },
+      "cost": {
+        "summary": "2026–2027 学年上午半日费用：每周五天 $9,672、三天 $6,335、两天 $3,852。文件列 25% 不退订金、全年合同，以及 8 月 1 日后退出仍承担全年学费；学年中入学的适用金额与条款需书面确认。",
+        "sources": [
+          "tuition"
+        ]
+      },
+      "availability": {
+        "summary": "官网开放 2026–2027 注册，不能视为当前有空位；有限名额可安排 8:30 早送和 15:00–16:00 延时。",
+        "sources": [
+          "program"
+        ]
+      }
+    },
     "licensing": {
+      "summary": null,
+      "sources": [],
       "id": null,
       "capacity": null,
-      "status": "unknown",
-      "inspectionStatus": "unknown",
-      "notes": null
+      "status": "unverified",
+      "inspectionStatus": "reports-pending",
+      "findings": []
     },
+    "questions": [
+      "目前接受的最低年龄和如厕独立程度是什么，偶发失误如何照护？",
+      "现有混龄班人数、同时在岗老师和主班任期是什么？能否观察上午户外与室内转场？",
+      "半日有无午餐或加餐，由谁提供？最近四周实际菜单是什么？",
+      "是否有家长直播或课堂观察安排？请提供最新检查及整改资料。",
+      "学年中开始的费用是否按比例计算？适应期不合适时，押金和全年学费责任如何处理？"
+    ],
     "sources": [
       {
-        "label": "Preschool 课程、年龄、比例及日程",
+        "id": "program",
+        "label": "年龄、比例、环境与课程",
         "url": "https://ridgewoodfriends.org/preschool",
-        "kind": "provider"
+        "kind": "provider",
+        "checkedDate": "2026-12-06"
       },
       {
-        "label": "校址及办学背景",
-        "url": "https://ridgewoodfriends.org/about",
-        "kind": "provider"
+        "id": "faq",
+        "label": "如厕、适应及正向引导 FAQ",
+        "url": "https://ridgewoodfriends.org/faq",
+        "kind": "provider",
+        "checkedDate": "2026-12-06"
+      },
+      {
+        "id": "tuition",
+        "label": "2026–2027 费用、时段与合同条款",
+        "url": "https://ridgewoodfriends.org/pdf/TuitionAndSchedule/1zC-8HE0sJ_woQCNSjuO5zJH2iTukBzrbwoZ4DuHh6Bk",
+        "kind": "provider",
+        "checkedDate": "2026-12-06"
+      }
+    ]
+  },
+  {
+    "id": "glen-rock-coop",
+    "name": "Glen Rock Cooperative Nursery School",
+    "town": "Glen Rock",
+    "address": "354 Rock Rd, Glen Rock, NJ 07452",
+    "phone": "201-652-1228",
+    "officialUrl": "https://glenrockcoop.org/",
+    "verifiedDate": "2026-12-06",
+    "focus": "older",
+    "assessment": {
+      "reason": "两岁半起的合作式幼儿园，有明确短上午安排，适合重视游戏和家长参与的家庭。",
+      "tradeoff": "2.5’s 仅周二、周四；更小年龄的 Toddler & Me 必须有家长陪同。直播、真实班额和如厕要求待核实。",
+      "nextStep": "确认两岁半班入学条件、家长参与安排和照护方式，并观察一次普通上午。"
+    },
+    "halfDay": {
+      "summary": "2.5’s 面向 2.5–3 岁，家长约每年 co-op 四次。18–30 个月 Toddler & Me 需要家长或照护者在场，不是独立送托。 本页核对的是 2.5’s 项目；3’s 班的上课日不同，学年年龄截止日及生日后留班需另确认。",
+      "sources": [
+        "programs"
+      ],
+      "status": "published",
+      "minAgeMonths": 30,
+      "maxAgeMonths": 35,
+      "schedule": "2.5’s：周二、周四 8:45–11:30；可加 Lunch & Play 至 12:30"
+    },
+    "camera": {
+      "summary": null,
+      "sources": [],
+      "status": "unknown"
+    },
+    "dimensions": {
+      "activities": {
+        "summary": "2.5’s 通过动手游戏、形状颜色和沟通活动练习社交；学校另有音乐、瑜伽、积木及西班牙语等 specials，需确认两岁半班具体参加哪些。",
+        "sources": [
+          "programs"
+        ]
+      },
+      "teachers": {
+        "summary": null,
+        "sources": []
+      },
+      "indoor": {
+        "summary": "项目页提及 Specials room 和 Rainy Day Room；两岁半班的使用安排及空间情况需参观。",
+        "sources": [
+          "programs"
+        ]
+      },
+      "outdoor": {
+        "summary": null,
+        "sources": []
+      },
+      "food": {
+        "summary": "2.5’s 可加 11:30–12:30 的 Lunch & Play，午饭可自带不含坚果的餐食，或通过 Francesca’s Lunch Box 订购热餐；当前菜单与费用需取得。",
+        "sources": [
+          "programs"
+        ]
+      },
+      "care": {
+        "summary": "家长约每年进班协作四次，也可由祖父母或其他照护者参与。FAQ 说明学校主门仅由员工及家长董事会负责人掌握门禁，教会也在上课时锁门。",
+        "sources": [
+          "programs",
+          "faq"
+        ]
+      },
+      "screens": {
+        "summary": null,
+        "sources": []
+      },
+      "cost": {
+        "summary": "FAQ 公布不能参与 co-op 的家庭有 $500 opt-out 费用；学费按月支付。当前基础学费和 Lunch & Play 额外费用未核实。",
+        "sources": [
+          "faq"
+        ]
+      },
+      "availability": {
+        "summary": null,
+        "sources": []
+      }
+    },
+    "licensing": {
+      "summary": null,
+      "sources": [],
+      "id": null,
+      "capacity": null,
+      "status": "unverified",
+      "inspectionStatus": "reports-pending",
+      "findings": []
+    },
+    "questions": [
+      "2.5’s 是否必须已完成如厕训练？当前班额、真实师生比及主班任期是什么？",
+      "周二、周四上午实际有哪些 specials、户外活动和自由游戏，雨天使用什么空间？",
+      "家长一年实际需参与几次？不参与的费用是否仍为 $500？",
+      "Lunch & Play 订餐菜单、总收费、学年假期及退出条款是什么？是否有家长直播或常规观察安排？"
+    ],
+    "sources": [
+      {
+        "id": "programs",
+        "label": "各年龄项目、午餐与 specials",
+        "url": "https://glenrockcoop.org/programs/",
+        "kind": "provider",
+        "checkedDate": "2026-12-06"
+      },
+      {
+        "id": "faq",
+        "label": "参与义务、费用与门禁 FAQ",
+        "url": "https://glenrockcoop.org/f-a-q/",
+        "kind": "provider",
+        "checkedDate": "2026-12-06"
+      }
+    ]
+  },
+  {
+    "id": "indigokid-montessori",
+    "name": "IndigoKid Montessori School",
+    "town": "Fair Lawn",
+    "address": "13-01 Pollitt Drive, Fair Lawn, NJ 07410",
+    "phone": null,
+    "officialUrl": "https://www.indigokid.school/en/",
+    "verifiedDate": "2026-12-06",
+    "focus": "older",
+    "assessment": {
+      "reason": "附近的 Montessori 项目有半日线索，但需先解决年龄与时段的公开信息冲突。",
+      "tradeoff": "主页说 2.5 岁起，详细项目及入学条款却写 3 岁起且已如厕；同一政策页的 part-time 时段也不一致。",
+      "nextStep": "先取得当前学年的书面项目、最低年龄、如厕要求及半日合同，确认适用后再安排课堂观察。"
+    },
+    "halfDay": {
+      "summary": "主页泛称接收 2.5 岁起并提供 half-day，但 Montessori 班和详细条款写 3–6 岁且已如厕。项目段列 8:30–13:00，政策另一段列 9:00–15:00；不能认定两岁半或两岁孩子已符合半日条件。",
+      "sources": [
+        "home",
+        "policy"
+      ],
+      "status": "conflicting",
+      "minAgeMonths": null,
+      "maxAgeMonths": null,
+      "schedule": null
+    },
+    "camera": {
+      "summary": "详细政策提及 24 小时视频监控，但未说明家长实时观看权限，不能当作持续家长直播。",
+      "sources": [
+        "policy"
+      ],
+      "status": "unknown"
+    },
+    "dimensions": {
+      "activities": {
+        "summary": "主页列出英语和俄语 Montessori 班；具体适龄半日活动与户外安排需取得当前班级日程。",
+        "sources": [
+          "home"
+        ]
+      },
+      "teachers": {
+        "summary": null,
+        "sources": []
+      },
+      "indoor": {
+        "summary": null,
+        "sources": []
+      },
+      "outdoor": {
+        "summary": null,
+        "sources": []
+      },
+      "food": {
+        "summary": null,
+        "sources": []
+      },
+      "care": {
+        "summary": "详细条款要求入学时已如厕，并描述新生渐进适应：初期短时到校后逐步延长。该政策页有年龄与时间冲突，应以当前书面入学文件核实。",
+        "sources": [
+          "policy"
+        ]
+      },
+      "screens": {
+        "summary": null,
+        "sources": []
+      },
+      "cost": {
+        "summary": "详细政策页显示若干学费及押金，但未标明适用学年，不能作为当前报价；页面另要求提前 30 天书面通知退出，须确认现行合同。",
+        "sources": [
+          "policy"
+        ]
+      },
+      "availability": {
+        "summary": null,
+        "sources": []
+      }
+    },
+    "licensing": {
+      "summary": null,
+      "sources": [],
+      "id": null,
+      "capacity": null,
+      "status": "unverified",
+      "inspectionStatus": "reports-pending",
+      "findings": []
+    },
+    "questions": [
+      "当前 Montessori 半日项目究竟从 2.5 岁还是 3 岁开始？如厕要求及截止日期是什么？",
+      "当前半日的实际起止时间、每周天数、当学年完整费用和退出条款是什么？",
+      "家长可以连续直播、申请看录像，还是只有内部安防监控？",
+      "请提供拟入读班的实际人数、师生比、主班任期、上午活动与户外安排、餐食菜单及最新检查整改。"
+    ],
+    "sources": [
+      {
+        "id": "home",
+        "label": "学校首页与年龄项目简介",
+        "url": "https://www.indigokid.school/en/",
+        "kind": "provider",
+        "checkedDate": "2026-12-06"
+      },
+      {
+        "id": "policy",
+        "label": "项目、入学与学校政策",
+        "url": "https://www.indigokid.school/en/school/",
+        "kind": "provider",
+        "checkedDate": "2026-12-06"
+      }
+    ]
+  },
+  {
+    "id": "jj-paramus-day-care",
+    "name": "JJ Paramus Day Care",
+    "town": "Paramus",
+    "address": "600 Winters Avenue, Suite B, Paramus, NJ 07652",
+    "phone": "201-500-2951",
+    "officialUrl": "https://www.paramusdaycare.com/",
+    "verifiedDate": "2026-12-06",
+    "focus": "half-day",
+    "assessment": {
+      "reason": "两岁班明确提供 7:00–12:00 半日，且有室内外活动和现场厨师，是值得核实实际运行的候选。",
+      "tradeoff": "家长直播未确认；菜谱、半日午餐和公共 open-play 访客隔离仍有关键空白。",
+      "nextStep": "要求在中午前观察两岁班，而非只参加常规午后参观；同时核实餐食、人员和公共活动区的使用安排。"
+    },
+    "halfDay": {
+      "summary": "官网 Toddler/Twos 页面明确公布半日时段；这里按两岁班记录年龄。Toddler 另接受已经稳定行走的孩子，但未公布统一最低月龄。每周报名天数需另确认。",
+      "sources": [
+        "program"
+      ],
+      "status": "published",
+      "minAgeMonths": 24,
+      "maxAgeMonths": 35,
+      "schedule": "周一至周五 7:00–12:00"
+    },
+    "camera": {
+      "summary": "官网说明安防摄像头及家长 App 的照片、视频更新，没有明确说明家长可以连续观看实时画面。",
+      "sources": [
+        "safety",
+        "faq"
+      ],
+      "status": "unknown"
+    },
+    "dimensions": {
+      "activities": {
+        "summary": "Toddler/Twos 介绍自由游戏、圈圈时间、户外活动和小组活动；教师通过歌曲、故事及游戏使用英语、西班牙语和韩语。实际上午安排需看班级日程。",
+        "sources": [
+          "program"
+        ]
+      },
+      "teachers": {
+        "summary": "学校称师生比达到或优于州要求，但页面列出的法定比例不是本班实测人数。领导页列 Diana Smith 为园长兼 head teacher，并介绍其幼教经历；当前两岁班教师任期未知。",
+        "sources": [
+          "program",
+          "leadership"
+        ]
+      },
+      "indoor": {
+        "summary": "官网描述室内感官游乐空间、空气净化设备和 LED 照明；需核实两岁班的每日使用时段及与公众活动的隔离。",
+        "sources": [
+          "program",
+          "faq"
+        ]
+      },
+      "outdoor": {
+        "summary": "官网描述户外感官游乐空间及天气允许时的户外活动，未给出两岁半日班的固定分钟数。",
+        "sources": [
+          "program"
+        ]
+      },
+      "food": {
+        "summary": "学校称现场厨师每日制作午餐和下午加餐，学费包含；营养页称张贴每周菜单并安排水果、蔬菜及家庭式用餐。尚未取得近期完整菜单，也未确认 12:00 离园前是否吃午饭。",
+        "sources": [
+          "program",
+          "food"
+        ]
+      },
+      "care": {
+        "summary": "Toddler 可穿尿布，两岁班按孩子准备情况协助如厕；提供饮食、睡眠记录及照片视频，家长可探访。FAQ 说公共 open play 在周末，但页脚也列工作日时段，需核实隔离与访客流程。",
+        "sources": [
+          "program",
+          "faq"
+        ]
+      },
+      "screens": {
+        "summary": null,
+        "sources": []
+      },
+      "cost": {
+        "summary": null,
+        "sources": []
+      },
+      "availability": {
+        "summary": "学校说明按年龄班空位滚动招生，不能视为现有空位。常规 tour 为 12:00–18:00，观察半日班需另约上午。",
+        "sources": [
+          "faq"
+        ]
+      }
+    },
+    "licensing": {
+      "summary": "官方持牌名称为 Jumpin Jax Kids Corp.，地址 600 Winters Avenue Unit 2；官网使用 Jumpin’Jax 名称并标 Suite B。动态页面明确显示近五年无已证实投诉，报告目录最新“Report as of”为 2026-11-13。仍应确认入园合同对应的经营主体、套间及牌照，并核对报告正文和整改；不能认定零检查违规。",
+      "sources": [
+        "nj-jj-paramus"
+      ],
+      "id": "150400177",
+      "capacity": 105,
+      "status": "official-listed",
+      "inspectionStatus": "reports-pending",
+      "findings": []
+    },
+    "questions": [
+      "两岁班 7:00–12:00 内的活动、户外、加餐和午饭分别几点？可否在正常上午观察？",
+      "请提供最近四周实际菜单；半日学费是否包含午饭，午饭在 12:00 前完成吗？",
+      "工作日公共 open play 是否开放？访客和在园幼儿如何分区、分时及清洁？",
+      "两岁班实际孩子人数、每时段老师人数、主班老师任期及午间替班安排是什么？",
+      "家长是否可连续观看直播？请提供摄像头政策、最新检查整改及半日完整费用和退出条款。"
+    ],
+    "sources": [
+      {
+        "id": "program",
+        "label": "Toddler / Twos 项目与半日安排",
+        "url": "https://www.paramusdaycare.com/toddler-daycare-paramus-nj/",
+        "kind": "provider",
+        "checkedDate": "2026-12-06"
+      },
+      {
+        "id": "faq",
+        "label": "报名、照护、开放活动与参观 FAQ",
+        "url": "https://www.paramusdaycare.com/faq/",
+        "kind": "provider",
+        "checkedDate": "2026-12-06"
+      },
+      {
+        "id": "food",
+        "label": "现场餐食与菜单说明",
+        "url": "https://www.paramusdaycare.com/food-nutrition-preschool-paramus-nj/",
+        "kind": "provider",
+        "checkedDate": "2026-12-06"
+      },
+      {
+        "id": "safety",
+        "label": "安防与访客说明",
+        "url": "https://www.paramusdaycare.com/security-safety-preschool-paramus-nj/",
+        "kind": "provider",
+        "checkedDate": "2026-12-06"
+      },
+      {
+        "id": "leadership",
+        "label": "园长与团队介绍",
+        "url": "https://www.paramusdaycare.com/leadership-preschool-paramus-new-jersey/",
+        "kind": "provider",
+        "checkedDate": "2026-12-06"
+      },
+      {
+        "id": "tuition",
+        "label": "费用询价与参观时间",
+        "url": "https://www.paramusdaycare.com/tuition-information-preschool-paramus-new-jersey/",
+        "kind": "provider",
+        "checkedDate": "2026-12-06"
+      },
+      {
+        "id": "nj-jj-paramus",
+        "label": "NJ 官方牌照、检查报告目录与投诉结论（动态页面）",
+        "url": "https://www.childcarenj.gov/providerdetails.aspx?uniqueProgramID=706976&licenseNumber=150400177",
+        "kind": "regulator",
+        "checkedDate": "2026-12-06"
+      }
+    ]
+  },
+  {
+    "id": "kiddie-academy-fair-lawn",
+    "name": "Kiddie Academy of Fair Lawn",
+    "town": "Fair Lawn",
+    "address": "16-00 Pollitt Drive, Fair Lawn, NJ 07410",
+    "phone": "201-773-1616",
+    "officialUrl": "https://kiddieacademy.com/academies/fair-lawn/",
+    "verifiedDate": "2026-12-06",
+    "focus": "reference",
+    "assessment": {
+      "reason": "可作为教室直播与课程配置的功能参照；实际照护仍需和其他学校按相同标准核查。",
+      "tradeoff": "除半日方案未公开外，官方存在监督、健康通知等历史投诉记录；不能把功能齐全等同照护已核实。",
+      "nextStep": "先索取最近检查及整改，追问当前目标班的监督、教师配置和家长通知流程；如仍考虑该校，再核对固定早接与收费。"
+    },
+    "halfDay": {
+      "summary": "官网介绍面向全天工作的家庭的安排，未公开明确的 half-day 合同；不能由此认定提供或不提供半日。",
+      "sources": [
+        "ka-about"
+      ],
+      "status": "unknown",
+      "minAgeMonths": null,
+      "maxAgeMonths": null,
+      "schedule": null
+    },
+    "camera": {
+      "summary": "Fair Lawn 分校官网说明每个教室设有 streaming cameras；家长资源页提供 WatchMeGrow 入口。观看时段、费用及户外覆盖未公开明确。",
+      "sources": [
+        "ka-about",
+        "ka-resources"
+      ],
+      "status": "parent-live"
+    },
+    "dimensions": {
+      "activities": {
+        "summary": "两岁 Early Preschool 页面描述故事、分类和模式游戏、音乐动作及自理练习；属于学校课程说明，实际上午日程待查看。",
+        "sources": [
+          "ka-twos"
+        ]
+      },
+      "teachers": {
+        "summary": null,
+        "sources": []
+      },
+      "indoor": {
+        "summary": null,
+        "sources": []
+      },
+      "outdoor": {
+        "summary": "两岁课程页面描述在 playground 跑、爬、跳和玩球；未给出该班每日户外分钟数及雨雪替代安排。",
+        "sources": [
+          "ka-twos"
+        ]
+      },
+      "food": {
+        "summary": "两岁课程 FAQ 说明学校提供餐食和加餐；未取得 Fair Lawn 当前实际菜单，不能判断食材与轮换质量。",
+        "sources": [
+          "ka-twos"
+        ]
+      },
+      "care": {
+        "summary": "两岁课程 FAQ 表示会配合家庭的如厕训练方法；实际执行、午睡安排和安抚方式需向当班老师确认。",
+        "sources": [
+          "ka-twos"
+        ]
+      },
+      "screens": {
+        "summary": null,
+        "sources": []
+      },
+      "cost": {
+        "summary": null,
+        "sources": []
+      },
+      "availability": {
+        "summary": null,
+        "sources": []
+      }
+    },
+    "licensing": {
+      "summary": "官方列为持牌 Child Care Center；已读取动态投诉结论。报告目录最新“Report as of”为 2026-06-30，但报告正文及逐项整改仍待核对；满意的使用体验不能代替对这些记录的复核。",
+      "sources": [
+        "nj-kiddie"
+      ],
+      "id": "CCC116478",
+      "capacity": 146,
+      "status": "official-listed",
+      "inspectionStatus": "official-history",
+      "findings": [
+        {
+          "date": "2025-04-29",
+          "type": "complaint",
+          "summary": "官方认定监督相关投诉属实（#24169）：管理人员和教师访谈确认，教师交谈、未留意时，一名孩子接触盆栽并吃到泥土。指控中的持续时长未在具体调查结论中独立确认。",
+          "resolution": "调查时观察到适当的教师行为；文件显示事后已重新培训主动监督。后续持续效果及最新报告中的整改状态仍需核实。",
+          "sources": [
+            "nj-kiddie"
+          ]
+        },
+        {
+          "date": "2024-03-11",
+          "type": "complaint",
+          "summary": "官方认定健康程序投诉属实（#22962）：访谈确认，园方未将红眼病暴发通知家长。",
+          "resolution": "州方要求书面通知可能接触传染病儿童的家长；本次未取得后续整改完成证明。",
+          "sources": [
+            "nj-kiddie"
+          ]
+        },
+        {
+          "date": "2023-11-30",
+          "type": "complaint",
+          "summary": "官方认定卫生条件投诉属实（#22732）。投诉涉及婴儿教室和走廊水损后维修延迟；具体 Findings 为通用不合规说明，未逐项复述指控细节。",
+          "resolution": "州方记录已列违规并要求整改；本次未读到对应报告正文及完成日期。",
+          "sources": [
+            "nj-kiddie"
+          ]
+        },
+        {
+          "date": "2023-08-01",
+          "type": "complaint",
+          "summary": "官方认定纪律方式投诉属实（#22377）。投诉内容为让孩子到卫生间接受 time-out；具体 Findings 为通用不合规说明，未逐项复述指控细节。",
+          "resolution": "州方要求整改；当前教师、管理人员及纪律执行方式需要重新确认，后续完成日期尚未核实。",
+          "sources": [
+            "nj-kiddie"
+          ]
+        },
+        {
+          "date": "2023-01-31",
+          "type": "complaint",
+          "summary": "官方认定婴儿教室监督投诉属实（#21803）。投诉涉及监督不足和孩子多次受伤；具体 Findings 为通用不合规说明，未逐项确认每次事件经过。",
+          "resolution": "州方要求整改；本次未读到对应报告正文及完成日期。",
+          "sources": [
+            "nj-kiddie"
+          ]
+        }
+      ]
+    },
+    "questions": [
+      "请提供页面列明的官方投诉调查、最新检查及整改复查全文，并说明这些问题在目标班级如何防止再发生。",
+      "是否可签约固定上午班？如只能提前接走，收费、最少出勤天数和午餐安排分别是什么？",
+      "两岁班当前 lead teacher 和 assistant 任职多久？正常时段、午餐和老师休息时各有多少孩子及成人？",
+      "能否提供最近四周实际菜单和一周两岁班日程，包括户外、自由游戏、集体活动与午休？",
+      "家长直播是否覆盖整段在园时间？有哪些中断、会话时限、费用及户外盲区？事故录像保留和调阅流程是什么？",
+      "能否查看最近的州检查、投诉调查结论和整改完成文件？"
+    ],
+    "sources": [
+      {
+        "id": "ka-home",
+        "label": "Fair Lawn 分校官网与联系资料",
+        "url": "https://kiddieacademy.com/academies/fair-lawn/",
+        "kind": "provider",
+        "checkedDate": "2026-12-06"
+      },
+      {
+        "id": "ka-about",
+        "label": "Fair Lawn 分校介绍与直播说明",
+        "url": "https://kiddieacademy.com/academies/fair-lawn/about-us/",
+        "kind": "provider",
+        "checkedDate": "2026-12-06"
+      },
+      {
+        "id": "ka-resources",
+        "label": "Fair Lawn 家长资源与 WatchMeGrow 入口",
+        "url": "https://kiddieacademy.com/academies/fair-lawn/resources/",
+        "kind": "provider",
+        "checkedDate": "2026-12-06"
+      },
+      {
+        "id": "ka-twos",
+        "label": "Fair Lawn 两岁 Early Preschool 项目",
+        "url": "https://kiddieacademy.com/academies/fair-lawn/programs/early-preschool/",
+        "kind": "provider",
+        "checkedDate": "2026-12-06"
+      },
+      {
+        "id": "ka-state",
+        "label": "NJ 官方中心记录",
+        "url": "https://www.childcarenj.gov/providerdetails.aspx?licenseNumber=CCC116478&uniqueProgramID=802613",
+        "kind": "regulator",
+        "checkedDate": "2026-12-06"
+      },
+      {
+        "id": "nj-kiddie",
+        "label": "NJ 官方牌照、检查报告目录与投诉结论（动态页面）",
+        "url": "https://www.childcarenj.gov/providerdetails.aspx?licenseNumber=CCC116478&uniqueProgramID=802613",
+        "kind": "regulator",
+        "checkedDate": "2026-12-06"
+      }
+    ]
+  },
+  {
+    "id": "lightbridge-fair-lawn",
+    "name": "Lightbridge Academy — Fair Lawn",
+    "town": "Fair Lawn",
+    "address": "22-50 Maple Ave, Fair Lawn, NJ 07410",
+    "phone": "201-773-8770",
+    "officialUrl": "https://lightbridgeacademy.com/fair-lawn-nj/",
+    "verifiedDate": "2026-12-06",
+    "focus": "verify-care",
+    "assessment": {
+      "reason": "分校有家长实时直播的明确说明，适合核查透明度要求；是否继续比较取决于照护与设施问题的整改证据。",
+      "tradeoff": "官方历史记录涉及卫生与设施、配比；当前整改全文尚未取得，半日也未确认。",
+      "nextStep": "先要求解释官方虫害、设施和配比问题的整改与复查，再核对具体班级、直播权限及正式半日合同。"
+    },
+    "halfDay": {
+      "summary": "品牌 FAQ 提到多数项目可每周 2–5 天，但这只是出勤天数；Fair Lawn 分校未公开明确上午半日时段。",
+      "sources": [
+        "lbf-home",
+        "lb-faq"
+      ],
+      "status": "unknown",
+      "minAgeMonths": null,
+      "maxAgeMonths": null,
+      "schedule": null
+    },
+    "camera": {
+      "summary": "分校 ParentView 说明家长可登录实时观看；资源页链接 WatchMeGrow。具体房间、观看限制和费用需确认。",
+      "sources": [
+        "lbf-why",
+        "lbf-resources"
+      ],
+      "status": "parent-live"
+    },
+    "dimensions": {
+      "activities": {
+        "summary": "Toddler 页面列出学习区域、拼图、艺术音乐、动作、手语、西语和 yoga；这是课程说明，上午实际安排未取得。",
+        "sources": [
+          "lbf-toddler"
+        ]
+      },
+      "teachers": {
+        "summary": "分校称员工接受 CPR／急救培训；未公开两岁班当前教师名单、任职年限、实际组人数和替班安排。",
+        "sources": [
+          "lbf-home"
+        ]
+      },
+      "indoor": {
+        "summary": null,
+        "sources": []
+      },
+      "outdoor": {
+        "summary": null,
+        "sources": []
+      },
+      "food": {
+        "summary": "分校课程页说明餐食和加餐方案因地点而异；未取得 Fair Lawn 实际菜单、收费及自带餐政策。",
+        "sources": [
+          "lbf-programs"
+        ]
+      },
+      "care": {
+        "summary": "官网说明 Journey app 提供餐食、如厕及日常更新；尚未取得该班午睡、安抚和如厕训练的书面安排。",
+        "sources": [
+          "lbf-toddler"
+        ]
+      },
+      "screens": {
+        "summary": "Preschool 页面说明使用互动白板和 tech tables；该页标示 3–4 岁，不能据此判断两岁班的屏幕使用时长。",
+        "sources": [
+          "lbf-preschool"
+        ]
+      },
+      "cost": {
+        "summary": null,
+        "sources": []
+      },
+      "availability": {
+        "summary": null,
+        "sources": []
+      }
+    },
+    "licensing": {
+      "summary": "已核对官方牌照及动态投诉结论。报告目录最新“Report as of”为 2026-12-04；后续报告正文及整改完成状态尚未核实。家长直播权限不能代替对卫生、人员配比和设施问题的核查。",
+      "sources": [
+        "nj-lightbridge-fair-lawn"
+      ],
+      "id": "110700168",
+      "capacity": 140,
+      "status": "official-listed",
+      "inspectionStatus": "official-history",
+      "findings": [
+        {
+          "date": "2025-08-20",
+          "type": "complaint",
+          "summary": "官方认定卫生投诉属实（#24549）：调查现场在婴儿床内及户外未加盖的水桌发现虫子；访谈和文件确认教室与户外活动区存在虫害。",
+          "resolution": "州方要求持续保持卫生、消除虫害；动态投诉结论未给出后续治理完成状态，需核对最新报告与虫害防治记录。",
+          "sources": [
+            "nj-lightbridge-fair-lawn"
+          ]
+        },
+        {
+          "date": "2023-09-13",
+          "type": "complaint",
+          "summary": "官方认定卫生投诉属实（#22515）。投诉提及婴儿房疑似霉状物和呼吸道疾病；具体 Findings 为通用不合规说明，不能据此声称霉菌检测或疾病因果关系已确认。",
+          "resolution": "州方要求整改；当前维修、环境状况与后续完成日期尚未核实。",
+          "sources": [
+            "nj-lightbridge-fair-lawn"
+          ]
+        },
+        {
+          "date": "2023-07-17",
+          "type": "complaint",
+          "summary": "官方同一投诉 #22317 下列出人员配比不足及两项设施安全问题并认定属实；投诉涉及配比、婴儿房窗户漏水和走廊天花板。具体 Findings 为通用不合规说明。",
+          "resolution": "这些是同一投诉的多个类别；州方要求整改，本次未读到对应报告正文和完成日期。",
+          "sources": [
+            "nj-lightbridge-fair-lawn"
+          ]
+        }
+      ]
+    },
+    "questions": [
+      "请提供页面列明的官方投诉调查、最新检查及整改复查全文，并说明这些问题在目标班级如何防止再发生。",
+      "是否有固定上午 half-day 合同，而非每周少上几天？起止时间、最少天数、学费和午餐是否包含？",
+      "官网的 toddler／preschool 年龄分组不一致：两岁儿童实际进入哪个房间，年龄跨度、人数和老师配置是什么？",
+      "该房间主班与助教过去一年分别更换几次？老师休息、请假和临近接送时如何补位？",
+      "请提供四周菜单、上午日程、户外分钟数，以及两岁班是否使用白板、电视或平板。",
+      "ParentView 是否在半日儿童在园全程开放？费用、室内外覆盖、临时关播和事件录像保留规则是什么？"
+    ],
+    "sources": [
+      {
+        "id": "lbf-home",
+        "label": "Fair Lawn 分校官网、年龄分组和联系资料",
+        "url": "https://lightbridgeacademy.com/fair-lawn-nj/",
+        "kind": "provider",
+        "checkedDate": "2026-12-06"
+      },
+      {
+        "id": "lbf-why",
+        "label": "Fair Lawn ParentView 与技术说明",
+        "url": "https://lightbridgeacademy.com/fair-lawn-nj/why-us/",
+        "kind": "provider",
+        "checkedDate": "2026-12-06"
+      },
+      {
+        "id": "lbf-resources",
+        "label": "Fair Lawn 家长资源与直播入口",
+        "url": "https://lightbridgeacademy.com/fair-lawn-nj/resource-center/",
+        "kind": "provider",
+        "checkedDate": "2026-12-06"
+      },
+      {
+        "id": "lbf-toddler",
+        "label": "Fair Lawn Toddler 课程和家长沟通",
+        "url": "https://lightbridgeacademy.com/fair-lawn-nj/programs/toddler/",
+        "kind": "provider",
+        "checkedDate": "2026-12-06"
+      },
+      {
+        "id": "lbf-preschool",
+        "label": "Fair Lawn Preschool 技术使用说明",
+        "url": "https://lightbridgeacademy.com/fair-lawn-nj/programs/preschool/",
+        "kind": "provider",
+        "checkedDate": "2026-12-06"
+      },
+      {
+        "id": "lbf-programs",
+        "label": "Fair Lawn 课程与因地点而异的餐食方案",
+        "url": "https://lightbridgeacademy.com/fair-lawn-nj/programs/",
+        "kind": "provider",
+        "checkedDate": "2026-12-06"
+      },
+      {
+        "id": "lb-faq",
+        "label": "Lightbridge 品牌共用 FAQ：出勤天数",
+        "url": "https://lightbridgeacademy.com/daycare-questions/",
+        "kind": "provider",
+        "checkedDate": "2026-12-06"
+      },
+      {
+        "id": "nj-lightbridge-fair-lawn",
+        "label": "NJ 官方牌照、检查报告目录与投诉结论（动态页面）",
+        "url": "https://www.childcarenj.gov/providerdetails.aspx?uniqueProgramID=710960&licenseNumber=110700168",
+        "kind": "regulator",
+        "checkedDate": "2026-12-06"
+      }
+    ]
+  },
+  {
+    "id": "lightbridge-paramus",
+    "name": "Lightbridge Academy — Paramus",
+    "town": "Paramus",
+    "address": "45 Eisenhower Dr #150, Paramus, NJ 07652",
+    "phone": "201-843-4700",
+    "officialUrl": "https://lightbridgeacademy.com/paramus-nj/",
+    "verifiedDate": "2026-12-06",
+    "focus": "verify-care",
+    "assessment": {
+      "reason": "分校提供 ParentView 直播；需先核实官方记录涉及的照护、设施和家长沟通问题。",
+      "tradeoff": "官方历史调查涉及监督、纪律/退园流程、事故报告副本及游乐设施；不能因直播而直接认定与参考学校相当。",
+      "nextStep": "先索取近期检查整改，确认实际班级、事故告知与纪律/退园政策如何落实，再讨论半日安排。"
+    },
+    "halfDay": {
+      "summary": "分校宣传灵活安排，但没有公开明确 half-day 时段；品牌 FAQ 的每周 2–5 天不能确认上午班。",
+      "sources": [
+        "lbp-home",
+        "lb-faq"
+      ],
+      "status": "unknown",
+      "minAgeMonths": null,
+      "maxAgeMonths": null,
+      "schedule": null
+    },
+    "camera": {
+      "summary": "Paramus 分校官网明确 ParentView Internet Monitoring 和 live video streaming；观看时段、费用与班级权限需确认。",
+      "sources": [
+        "lbp-home"
+      ],
+      "status": "parent-live"
+    },
+    "dimensions": {
+      "activities": {
+        "summary": "本分校 Toddler 页面描述拼图、艺术音乐、动作、手语、西语和 yoga；这是公布的课程方向，实际上午活动待核实。",
+        "sources": [
+          "lbp-toddler"
+        ]
+      },
+      "teachers": {
+        "summary": "分校称员工获 CPR／急救认证；两岁班当前教师任期、实际人数和缺勤补位未公开。",
+        "sources": [
+          "lbp-home"
+        ]
+      },
+      "indoor": {
+        "summary": null,
+        "sources": []
+      },
+      "outdoor": {
+        "summary": null,
+        "sources": []
+      },
+      "food": {
+        "summary": "Paramus 课程页明确餐食和加餐方案因地点而异；当前菜单、费用和替代餐安排未取得。",
+        "sources": [
+          "lbp-programs"
+        ]
+      },
+      "care": {
+        "summary": "Toddler 页面说明 Journey app 记录餐食、如厕等日常信息；午睡和适应期照护的具体安排仍需向分校索取。",
+        "sources": [
+          "lbp-toddler"
+        ]
+      },
+      "screens": {
+        "summary": "Paramus Preschool 页面列出互动白板和 tech tables，页面标示 3–4 岁；两岁房间是否使用及每天多久仍未知。",
+        "sources": [
+          "lbp-preschool"
+        ]
+      },
+      "cost": {
+        "summary": null,
+        "sources": []
+      },
+      "availability": {
+        "summary": null,
+        "sources": []
+      }
+    },
+    "licensing": {
+      "summary": "官方持牌名称为 Cloud 9 Akademie, LLC dba Lightbridge Academy，45 Eisenhower Drive。已读取动态投诉结论；报告目录最新“Report as of”为 2026-08-27，正文及当前整改状态待核对。",
+      "sources": [
+        "nj-lightbridge-paramus"
+      ],
+      "id": "150100083",
+      "capacity": 177,
+      "status": "official-listed",
+      "inspectionStatus": "official-history",
+      "findings": [
+        {
+          "date": "2025-12-01",
+          "type": "complaint",
+          "summary": "官方同一投诉 #24779 下确认四类问题：早晨交接时教师独自带班，未目睹全部打人事件；两次让孩子回家不符合纪律政策；制定的行为支持计划未实施、家长未事先获知退园风险；未按要求向家长提供已签字的事件报告副本。",
+          "resolution": "调查时监督和纪律行为符合要求，但访谈及文件确认上述历史政策执行问题。后续措施、家长沟通和最新报告的整改完成状态待核实。",
+          "sources": [
+            "nj-lightbridge-paramus"
+          ]
+        },
+        {
+          "date": "2024-08-26",
+          "type": "complaint",
+          "summary": "官方同一投诉 #23475 下确认户外攀爬设备两级台阶破损仍被使用，以及部分教室活动材料不足；材料问题在此前两次检查已被指出，调查当时仍未解决。",
+          "resolution": "园方当时已订购替换台阶，州方要求停止使用有风险的设备并补足材料。调查当时未解决不等于现在仍未解决；后续修复与复查待核实。",
+          "sources": [
+            "nj-lightbridge-paramus"
+          ]
+        },
+        {
+          "date": "2024-08-12",
+          "type": "complaint",
+          "summary": "官方认定环境安全投诉属实（#23426）：调查现场在两个教室看到孩子奔跑、躲藏、边走边吃、捡地上食物或拿他人餐盘食物，教师未能有效管理所有孩子。",
+          "resolution": "管理人员和教师承认当时存在带班困难；州方要求持续维持安全环境，当前人员配置和课堂表现需要实地观察与后续报告验证。",
+          "sources": [
+            "nj-lightbridge-paramus"
+          ]
+        }
+      ]
+    },
+    "questions": [
+      "请提供页面列明的官方投诉调查、最新检查及整改复查全文，并说明这些问题在目标班级如何防止再发生。",
+      "Paramus 两岁班是否提供固定上午合同？具体时段、最少天数、费用、空位和可开始日期是什么？",
+      "实际进入哪个房间？当天人数、固定老师、午餐和老师休息时的覆盖分别如何安排？",
+      "能否提供过去四周菜单，并说明自带食物、素食及乳制品替代方案？",
+      "上午孩子能参加多少自由游戏和户外活动？哪些 enrichment 两岁儿童实际参加、哪些另收费？",
+      "ParentView 对该房间和半日儿童是否有时间、设备或会话次数限制？事故录像怎样保存和复核？"
+    ],
+    "sources": [
+      {
+        "id": "lbp-home",
+        "label": "Paramus 分校官网、直播及官方联系电话",
+        "url": "https://lightbridgeacademy.com/paramus-nj/",
+        "kind": "provider",
+        "checkedDate": "2026-12-06"
+      },
+      {
+        "id": "lbp-toddler",
+        "label": "Paramus Toddler 课程与家长沟通",
+        "url": "https://lightbridgeacademy.com/paramus-nj/programs/toddler/",
+        "kind": "provider",
+        "checkedDate": "2026-12-06"
+      },
+      {
+        "id": "lbp-programs",
+        "label": "Paramus 餐食方案说明",
+        "url": "https://lightbridgeacademy.com/paramus-nj/programs/",
+        "kind": "provider",
+        "checkedDate": "2026-12-06"
+      },
+      {
+        "id": "lbp-preschool",
+        "label": "Paramus Preschool 技术使用说明",
+        "url": "https://lightbridgeacademy.com/paramus-nj/programs/preschool/",
+        "kind": "provider",
+        "checkedDate": "2026-12-06"
+      },
+      {
+        "id": "lb-faq",
+        "label": "Lightbridge 品牌共用 FAQ：出勤天数",
+        "url": "https://lightbridgeacademy.com/daycare-questions/",
+        "kind": "provider",
+        "checkedDate": "2026-12-06"
+      },
+      {
+        "id": "nj-lightbridge-paramus",
+        "label": "NJ 官方牌照、检查报告目录与投诉结论（动态页面）",
+        "url": "https://www.childcarenj.gov/providerdetails.aspx?uniqueProgramID=711448&licenseNumber=150100083",
+        "kind": "regulator",
+        "checkedDate": "2026-12-06"
       }
     ]
   },
   {
     "id": "little-crane-montessori",
     "name": "Little Crane Montessori School",
+    "town": "Ridgewood",
     "address": "113 Cottage Place, Ridgewood, NJ 07450",
     "phone": "201-447-3333",
+    "officialUrl": "https://www.littlecranemontessori.com/",
     "verifiedDate": "2026-12-06",
-    "driveMinutes": null,
+    "focus": "older",
+    "assessment": {
+      "reason": "两岁半 Stepping Stones 公开了小班人数、师生比和具体上午流程，值得核查实际课堂与孩子的适应。",
+      "tradeoff": "年龄至少两岁半；直播、是否接受尿布、当前费用与主班配置仍需核实，不能只凭 Montessori 名称判断。",
+      "nextStep": "观察一次正常 Stepping Stones 上午，验证 8–10 人及 1:4–1:5 的公开配置，并取得照护与费用政策。"
+    },
     "halfDay": {
-      "status": "offered",
+      "summary": "Stepping Stones 面向 2.5–3 岁，明确提供三天或五天上午班；延长至 14:45 会加入 Primary 的午餐、午睡和下午活动。 本页核对的是 Stepping Stones（2.5–3 岁）；Primary（3–6 岁）的半日安排及转班规则需另确认。",
+      "sources": [
+        "program"
+      ],
+      "status": "published",
       "minAgeMonths": 30,
-      "schedule": "8:45–11:30；每周3天 Mon/Tue/Wed 或5天",
-      "notes": "2.5–3岁 Stepping Stones；延长班至14:45。"
+      "maxAgeMonths": 35,
+      "schedule": "8:45–11:30；每周三天 Mon/Tue/Wed 或五天"
     },
     "camera": {
-      "status": "unknown",
-      "notes": null
+      "summary": null,
+      "sources": [],
+      "status": "unknown"
     },
-    "activities": "蒙特梭利生活技能、感官、语言、动作、独立性。",
-    "teachers": null,
-    "indoorFacilities": null,
-    "outdoorFacilities": null,
-    "nutrition": null,
-    "care": "两岁半班强调如厕独立和社交。",
-    "screenUse": null,
-    "tuition": null,
-    "availability": null,
-    "reviews": null,
+    "dimensions": {
+      "activities": {
+        "summary": "上午包括圈圈时间、自选或引导的操作、户外游戏和加餐；生活技能、感官、语言和动作活动是重点。",
+        "sources": [
+          "program"
+        ]
+      },
+      "teachers": {
+        "summary": "FAQ 公布 Stepping Stones 每班 8–10 人、师生比 1:4–1:5。教师页列出有 Montessori 资历的园长和其他教师，但不能据此推定拟入读班的主班身份或任期。",
+        "sources": [
+          "faq",
+          "faculty"
+        ]
+      },
+      "indoor": {
+        "summary": "设施页描述独立 Stepping Stones 小教室、儿童尺寸材料、安静休息室及瑜伽空间；两岁半班实际使用范围需观察。",
+        "sources": [
+          "facilities"
+        ]
+      },
+      "outdoor": {
+        "summary": "项目日程包含户外活动；设施页说明有沙箱、跑跳和球类活动，但未公布每日实际时长。",
+        "sources": [
+          "program",
+          "facilities"
+        ]
+      },
+      "food": {
+        "summary": "Stepping Stones 操作时段提供加餐；设施页描述家庭参与安排 snack 和午餐空间。半日具体食物、由谁供应及过敏处理需确认。",
+        "sources": [
+          "program",
+          "facilities"
+        ]
+      },
+      "care": {
+        "summary": "项目把如厕独立、自理、语言及社交作为重点；是否接受尿布或 pull-up、如何照护分离焦虑仍需明确。",
+        "sources": [
+          "program"
+        ]
+      },
+      "screens": {
+        "summary": null,
+        "sources": []
+      },
+      "cost": {
+        "summary": null,
+        "sources": []
+      },
+      "availability": {
+        "summary": "FAQ 将常规申请季列为 12 月至 2 月；这不是当前空位保证，入学时间和候补情况需询问。",
+        "sources": [
+          "faq"
+        ]
+      }
+    },
     "licensing": {
+      "summary": null,
+      "sources": [],
       "id": null,
       "capacity": null,
-      "status": "unknown",
-      "inspectionStatus": "unknown",
-      "notes": null
+      "status": "unverified",
+      "inspectionStatus": "reports-pending",
+      "findings": []
     },
+    "questions": [
+      "Stepping Stones 目前是否确为 8–10 人、1:4–1:5？主班与助教分别是谁、任职多久？",
+      "未完全如厕的孩子能否入学？尿布或 pull-up、事故处理和分离焦虑如何照护？",
+      "三天班是否仍固定周一、二、三？上午自由操作、户外和老师带领活动各如何安排？",
+      "加餐由谁提供、菜单和过敏政策是什么？家长能否连续看直播或观察课堂？",
+      "当前学年半日总费用、空位、适应期、退出条款及最新检查整改是什么？"
+    ],
     "sources": [
       {
-        "label": "Stepping Stones 班级",
+        "id": "program",
+        "label": "Stepping Stones 年龄、时段与日程",
         "url": "https://www.littlecranemontessori.com/programs/stepping-stones",
-        "kind": "provider"
+        "kind": "provider",
+        "checkedDate": "2026-12-06"
       },
       {
-        "label": "校址及电话",
-        "url": "https://www.littlecranemontessori.com/contact-us",
-        "kind": "provider"
+        "id": "faq",
+        "label": "班额、师生比与招生 FAQ",
+        "url": "https://www.littlecranemontessori.com/faqs",
+        "kind": "provider",
+        "checkedDate": "2026-12-06"
+      },
+      {
+        "id": "facilities",
+        "label": "室内外设施与用餐空间",
+        "url": "https://www.littlecranemontessori.com/facilities",
+        "kind": "provider",
+        "checkedDate": "2026-12-06"
+      },
+      {
+        "id": "faculty",
+        "label": "学校教师与资历介绍",
+        "url": "https://www.littlecranemontessori.com/faculty",
+        "kind": "provider",
+        "checkedDate": "2026-12-06"
+      }
+    ]
+  },
+  {
+    "id": "little-ivy-learning-center",
+    "name": "Little Ivy Learning Center",
+    "town": "Ridgewood",
+    "address": "660 East Glen Avenue, Ridgewood, NJ 07450",
+    "phone": "201-444-0048",
+    "officialUrl": "https://www.mylittleivy.com/",
+    "verifiedDate": "2026-12-06",
+    "focus": "verify-care",
+    "assessment": {
+      "reason": "两岁半日方案及户外设施公开说明较明确；应在人员配置整改得到解释后，再看是否值得参观。",
+      "tradeoff": "官方 2025 年调查确认配比问题，后续报告全文与持续整改效果未核实；家长直播和半日菜单也未确认。",
+      "nextStep": "先看配比问题整改、替班制度和目标班实际在岗人数，再核对 Junior Nursery 的上午内容、餐食和直播。"
+    },
+    "halfDay": {
+      "summary": "Junior Nursery 面向 2–3 岁，项目页明确链接 PreschoolOnly 半日方案。全校选项有每周 2、3、4、5 天，具体组合随年龄变化，不能推定两岁班全部可选。 本页聚焦 Junior Nursery（2–3 岁）的半日方案；3 岁班时段和转班规则需另核对。",
+      "sources": [
+        "home",
+        "program",
+        "schedule"
+      ],
+      "status": "published",
+      "minAgeMonths": 24,
+      "maxAgeMonths": 35,
+      "schedule": "9:00–11:30 或 9:00–12:30；每周天数按年龄安排"
+    },
+    "camera": {
+      "summary": null,
+      "sources": [],
+      "status": "unknown"
+    },
+    "dimensions": {
+      "activities": {
+        "summary": "Junior Nursery 以游戏、故事、角色扮演、音乐、创意运动、自由游戏和动手探索为主，同时安排老师带领及孩子自主选择的活动。",
+        "sources": [
+          "program"
+        ]
+      },
+      "teachers": {
+        "summary": "项目页称有专属照护者、小班及较低师生比，但未给出班级人数、比例或老师任期。",
+        "sources": [
+          "program"
+        ]
+      },
+      "indoor": {
+        "summary": "项目描述教室内学习区、角色扮演及美术活动；天气不适合户外时提供室内舞蹈和瑜伽，实际空间大小需参观。",
+        "sources": [
+          "program",
+          "approach"
+        ]
+      },
+      "outdoor": {
+        "summary": "学校描述超过 4,000 平方英尺的操场、较小孩子独立活动区、草地、户外课堂和野餐区，并说明使用雨衣及适当冬装开展户外活动；需确认两岁班每天实际使用。",
+        "sources": [
+          "approach"
+        ]
+      },
+      "food": {
+        "summary": null,
+        "sources": []
+      },
+      "care": {
+        "summary": "Junior Nursery 提供如厕训练支持、每日电子活动记录，并关注入园过渡和情绪表达。学校说明由 PreschoolOnly 转为 PreschoolPlus 时保持原老师、教室和同伴。",
+        "sources": [
+          "program",
+          "schedule"
+        ]
+      },
+      "screens": {
+        "summary": null,
+        "sources": []
+      },
+      "cost": {
+        "summary": null,
+        "sources": []
+      },
+      "availability": {
+        "summary": "PreschoolOnly 的日历更接近公立学校；PreschoolPlus 为 50 周全年项目。是否有当前两岁半日空位仍需联系学校。",
+        "sources": [
+          "schedule"
+        ]
+      }
+    },
+    "licensing": {
+      "summary": "官方持牌地址 660 East Glen Avenue, Ridgewood。已读取动态投诉结论；报告目录最新“Report as of”为 2026-10-22，正文与人员配比整改状态待核对。",
+      "sources": [
+        "nj-little-ivy"
+      ],
+      "id": "02AKI0002",
+      "capacity": 99,
+      "status": "official-listed",
+      "inspectionStatus": "official-history",
+      "findings": [
+        {
+          "date": "2025-02-11",
+          "type": "complaint",
+          "summary": "官方同一投诉 #23956 下确认人员配比问题：现场观察到一名教师照护 14 名孩子、应增加第二名教师（具体结论未注明这 14 名孩子的年龄）；园长承认 Room E 因教师未等替班到位便离开而不止一次配比不足。另一项结论记录教师承认婴儿房午睡时配比不足。",
+          "resolution": "园长表示曾对离岗教师采取纪律措施；调查时婴儿房午睡配比达标，但不能据此认定重复问题已持续解决。需核对当前替班制度、实际配比及最新整改报告。",
+          "sources": [
+            "nj-little-ivy"
+          ]
+        }
+      ]
+    },
+    "questions": [
+      "请解释 2025 年官方配比调查及后续整改：老师离岗前如何确认替班到位，午睡和早晚时段如何配置？",
+      "Junior Nursery 当前可选 9:00–11:30 还是 9:00–12:30？两岁班可选哪些天数，是否有空位？",
+      "实际班额、在岗师生比、专属照护者姓名及任职多久？可否观察孩子哭闹、转场和自由游戏时的互动？",
+      "半日内户外活动多久，使用哪一区？雨雪或高温时如何替代？",
+      "午餐或加餐由谁提供，12:30 方案是否含午餐？请发最近四周菜单。",
+      "家长是收到照片报告还是有连续直播？完整学费、学校假期、适应期与退出条款是什么？"
+    ],
+    "sources": [
+      {
+        "id": "home",
+        "label": "各年龄项目简介",
+        "url": "https://www.mylittleivy.com/",
+        "kind": "provider",
+        "checkedDate": "2026-12-06"
+      },
+      {
+        "id": "program",
+        "label": "Junior Nursery 两至三岁项目",
+        "url": "https://www.mylittleivy.com/ourprograms/juniornurseryprogram.html",
+        "kind": "provider",
+        "checkedDate": "2026-12-06"
+      },
+      {
+        "id": "schedule",
+        "label": "PreschoolOnly / PreschoolPlus 时段与日历",
+        "url": "https://www.mylittleivy.com/programoptions.html",
+        "kind": "provider",
+        "checkedDate": "2026-12-06"
+      },
+      {
+        "id": "approach",
+        "label": "活动方式与室内外空间",
+        "url": "https://www.mylittleivy.com/ourphilosophy.html",
+        "kind": "provider",
+        "checkedDate": "2026-12-06"
+      },
+      {
+        "id": "contact",
+        "label": "地址与联系方式",
+        "url": "https://www.mylittleivy.com/contactus.html",
+        "kind": "provider",
+        "checkedDate": "2026-12-06"
+      },
+      {
+        "id": "nj-little-ivy",
+        "label": "NJ 官方牌照、检查报告目录与投诉结论（动态页面）",
+        "url": "https://www.childcarenj.gov/providerdetails.aspx?uniqueProgramID=707682&licenseNumber=02AKI0002",
+        "kind": "regulator",
+        "checkedDate": "2026-12-06"
+      }
+    ]
+  },
+  {
+    "id": "ridgewood-montessori-school-paramus",
+    "name": "Ridgewood Montessori School",
+    "town": "Paramus",
+    "address": "70 Eisenhower Drive, Paramus, NJ 07652",
+    "phone": "201-845-4356",
+    "officialUrl": "https://www.ridgewoodmontessorischool.com/",
+    "verifiedDate": "2026-12-06",
+    "focus": "half-day",
+    "assessment": {
+      "reason": "公开的两岁 Stepping Stones 半日项目，适合核查短时段 Montessori 学习与照护。",
+      "tradeoff": "家长直播、实际班额、户外时长及教师稳定性仍未建立足够证据，尚不能认定与 Kiddie 同等。",
+      "nextStep": "观察一段正常的 Stepping Stones 上午，并取得该教室的师资、餐食、摄像头和最新检查整改资料。"
+    },
+    "halfDay": {
+      "summary": "Stepping Stones 明确面向 2 岁至 2 岁 11 个月；官网公布上午及下午半日时段。每周可选天数和当前名额需确认。",
+      "sources": [
+        "program"
+      ],
+      "status": "published",
+      "minAgeMonths": 24,
+      "maxAgeMonths": 35,
+      "schedule": "8:15–11:15 或 12:15–15:15"
+    },
+    "camera": {
+      "summary": null,
+      "sources": [],
+      "status": "unknown"
+    },
+    "dimensions": {
+      "activities": {
+        "summary": "Stepping Stones 介绍语言、美术、音乐、感官探索和生活技能练习，以自主操作和探索为主。小学部的科学实验等内容不能直接当作两岁班活动。",
+        "sources": [
+          "program"
+        ]
+      },
+      "teachers": {
+        "summary": "官网列出 Acorn、Pine 两间 Stepping Stones 教室，各有三名教职员姓名；名单不能证明三人同时在班。另称团队长期任职、接受 CPR 与急救训练，但未给出各班任期或真实师生比。",
+        "sources": [
+          "staff",
+          "reasons"
+        ]
+      },
+      "indoor": {
+        "summary": "有独立列出的 Stepping Stones 教室及感官、生活技能材料；实际面积、采光和雨天运动空间需参观。",
+        "sources": [
+          "program",
+          "staff"
+        ]
+      },
+      "outdoor": {
+        "summary": null,
+        "sources": []
+      },
+      "food": {
+        "summary": "官网提供 No Fuss Lunch 订餐入口；是否适用于两岁班、半日是否包含午餐、当前菜单与费用均需确认。",
+        "sources": [
+          "home"
+        ]
+      },
+      "care": {
+        "summary": "学校邀请家长观察课堂、参与阅读或活动；两岁班安抚、换尿布、如厕训练和交接细则仍需单独取得。",
+        "sources": [
+          "parents"
+        ]
+      },
+      "screens": {
+        "summary": null,
+        "sources": []
+      },
+      "cost": {
+        "summary": null,
+        "sources": []
+      },
+      "availability": {
+        "summary": null,
+        "sources": []
+      }
+    },
+    "licensing": {
+      "summary": "官方对应 70 Eisenhower Drive, Paramus 的 Ridgewood Montessori School，牌照 02RID0004。动态页面明确显示近五年无已证实投诉。报告目录最新“Report as of”为 2025-09-29；报告正文与整改状态尚待核对，无已证实投诉不等于零检查违规。",
+      "sources": [
+        "nj-rms-paramus"
+      ],
+      "id": "02RID0004",
+      "capacity": 186,
+      "status": "official-listed",
+      "inspectionStatus": "reports-pending",
+      "findings": []
+    },
+    "questions": [
+      "拟入读哪间 Stepping Stones 教室？上午真实班额、同时在岗老师及主班老师任职多久？",
+      "半日内每天多少户外和自由活动？可否观察孩子在场的普通上午，包括哭闹或转场时老师如何回应？",
+      "是否接受未完成如厕训练的孩子？半日有无午饭、菜单与费用是什么？",
+      "家长是否有连续直播权限？请说明覆盖区域、时段和限制，并提供最新检查与整改记录。",
+      "当前半日每周天数、空位、总费用、学校假期及退学通知或退款条款是什么？"
+    ],
+    "sources": [
+      {
+        "id": "program",
+        "label": "Stepping Stones 两岁项目与时段",
+        "url": "https://www.ridgewoodmontessorischool.com/stepping-stones",
+        "kind": "provider",
+        "checkedDate": "2026-12-06"
+      },
+      {
+        "id": "staff",
+        "label": "分教室教职员名单",
+        "url": "https://www.ridgewoodmontessorischool.com/staff-directory",
+        "kind": "provider",
+        "checkedDate": "2026-12-06"
+      },
+      {
+        "id": "reasons",
+        "label": "学校公开的师资与设施说明",
+        "url": "https://www.ridgewoodmontessorischool.com/reasons-to-choose-us",
+        "kind": "provider",
+        "checkedDate": "2026-12-06"
+      },
+      {
+        "id": "home",
+        "label": "学校首页与午餐入口",
+        "url": "https://www.ridgewoodmontessorischool.com/",
+        "kind": "provider",
+        "checkedDate": "2026-12-06"
+      },
+      {
+        "id": "parents",
+        "label": "家长观察与参与政策",
+        "url": "https://www.ridgewoodmontessorischool.com/parents-role",
+        "kind": "provider",
+        "checkedDate": "2026-12-06"
+      },
+      {
+        "id": "nj-rms-paramus",
+        "label": "NJ 官方牌照、检查报告目录与投诉结论（动态页面）",
+        "url": "https://www.childcarenj.gov/providerdetails.aspx?uniqueProgramID=705344&licenseNumber=02RID0004",
+        "kind": "regulator",
+        "checkedDate": "2026-12-06"
+      }
+    ]
+  },
+  {
+    "id": "tender-years-infant-care",
+    "name": "Tender Years Infant Care, LLC",
+    "town": "Fair Lawn",
+    "address": "2-61 Saddle River Road, Fair Lawn, NJ 07410",
+    "phone": "201-796-8686",
+    "officialUrl": null,
+    "verifiedDate": "2026-12-06",
+    "focus": "research",
+    "assessment": {
+      "reason": "Fair Lawn 的本地备选。相邻两处 Tender Years 使用不同执照，需按具体地址、班级和管理情况分别核实。",
+      "tradeoff": "公开资料不足以比较实际活动、班额、设施、菜单、半日安排和家长监控权限；这些项目仍需直接确认。",
+      "nextStep": "先确认要入读的具体地址和班级，索取一周课表、四周菜单、半日合同及近期检查与整改报告。"
+    },
+    "halfDay": {
+      "summary": null,
+      "sources": [],
+      "status": "unknown",
+      "minAgeMonths": null,
+      "maxAgeMonths": null,
+      "schedule": null
+    },
+    "camera": {
+      "summary": null,
+      "sources": [],
+      "status": "unknown"
+    },
+    "dimensions": {
+      "activities": {
+        "summary": null,
+        "sources": []
+      },
+      "teachers": {
+        "summary": null,
+        "sources": []
+      },
+      "indoor": {
+        "summary": null,
+        "sources": []
+      },
+      "outdoor": {
+        "summary": null,
+        "sources": []
+      },
+      "food": {
+        "summary": null,
+        "sources": []
+      },
+      "care": {
+        "summary": null,
+        "sources": []
+      },
+      "screens": {
+        "summary": null,
+        "sources": []
+      },
+      "cost": {
+        "summary": null,
+        "sources": []
+      },
+      "availability": {
+        "summary": null,
+        "sources": []
+      }
+    },
+    "licensing": {
+      "summary": "官方列为持牌 Child Care Center，地址 2-61 Saddle River Rd；并非注册家庭托育牌照。动态页面明确显示近五年无已证实投诉。检查报告目录最新“Report as of”为 2026-11-04；报告正文和整改状态待核对，无已证实投诉不等于无检查违规。",
+      "sources": [
+        "nj-tender-infant"
+      ],
+      "id": "02TEN0001",
+      "capacity": 45,
+      "status": "official-listed",
+      "inspectionStatus": "reports-pending",
+      "findings": []
+    },
+    "questions": [
+      "目标年龄会在哪个地址、哪个班？实际多少孩子、几位同时在岗的老师？主班老师任职多久？",
+      "是否提供正式的上午半日合同？接送时间、可报天数、午饭和费用分别是什么？",
+      "能否提供最近四周实际菜单，以及自带午餐、替餐和过敏处理规则？",
+      "家长能否实时查看自己班级？若只能申请看录像，申请条件和处理时间是什么？",
+      "能否看一个正常上午，观察自由游戏、户外和老师回应哭闹的情况，并核对最近检查整改？"
+    ],
+    "sources": [
+      {
+        "id": "nj-provider",
+        "label": "NJ 官方机构记录",
+        "url": "https://www.childcarenj.gov/providerdetails.aspx?licenseNumber=02TEN0001&uniqueProgramID=704208",
+        "kind": "regulator",
+        "checkedDate": "2026-12-06"
+      },
+      {
+        "id": "nj-tender-infant",
+        "label": "NJ 官方牌照、检查报告目录与投诉结论（动态页面）",
+        "url": "https://www.childcarenj.gov/providerdetails.aspx?licenseNumber=02TEN0001&uniqueProgramID=704208",
+        "kind": "regulator",
+        "checkedDate": "2026-12-06"
+      }
+    ]
+  },
+  {
+    "id": "tender-years-preschool",
+    "name": "Tender Years Preschool, LLC",
+    "town": "Fair Lawn",
+    "address": "2-65 Saddle River Road, Fair Lawn, NJ 07410",
+    "phone": "201-796-8686",
+    "officialUrl": null,
+    "verifiedDate": "2026-12-06",
+    "focus": "research",
+    "assessment": {
+      "reason": "Fair Lawn 的本地备选。相邻两处 Tender Years 使用不同执照，需按具体地址、班级和管理情况分别核实。",
+      "tradeoff": "公开资料不足以比较实际活动、班额、设施、菜单、半日安排和家长监控权限；这些项目仍需直接确认。",
+      "nextStep": "先确认要入读的具体地址和班级，索取一周课表、四周菜单、半日合同及近期检查与整改报告。"
+    },
+    "halfDay": {
+      "summary": null,
+      "sources": [],
+      "status": "unknown",
+      "minAgeMonths": null,
+      "maxAgeMonths": null,
+      "schedule": null
+    },
+    "camera": {
+      "summary": null,
+      "sources": [],
+      "status": "unknown"
+    },
+    "dimensions": {
+      "activities": {
+        "summary": null,
+        "sources": []
+      },
+      "teachers": {
+        "summary": null,
+        "sources": []
+      },
+      "indoor": {
+        "summary": null,
+        "sources": []
+      },
+      "outdoor": {
+        "summary": null,
+        "sources": []
+      },
+      "food": {
+        "summary": null,
+        "sources": []
+      },
+      "care": {
+        "summary": null,
+        "sources": []
+      },
+      "screens": {
+        "summary": null,
+        "sources": []
+      },
+      "cost": {
+        "summary": null,
+        "sources": []
+      },
+      "availability": {
+        "summary": null,
+        "sources": []
+      }
+    },
+    "licensing": {
+      "summary": "官方列为持牌 Child Care Center，地址 2-65 Saddle River Rd；与 Infant Care 是不同牌照，不能混用记录。动态页面明确显示近五年无已证实投诉。报告目录最新“Report as of”为 2026-11-24；正文和整改状态待核对。官方年龄栏为 Preschool、School age 分类，不是具体年龄承诺。",
+      "sources": [
+        "nj-tender-preschool"
+      ],
+      "id": "02TEN0006",
+      "capacity": 68,
+      "status": "official-listed",
+      "inspectionStatus": "reports-pending",
+      "findings": []
+    },
+    "questions": [
+      "目标年龄会在哪个地址、哪个班？实际多少孩子、几位同时在岗的老师？主班老师任职多久？",
+      "是否提供正式的上午半日合同？接送时间、可报天数、午饭和费用分别是什么？",
+      "能否提供最近四周实际菜单，以及自带午餐、替餐和过敏处理规则？",
+      "家长能否实时查看自己班级？若只能申请看录像，申请条件和处理时间是什么？",
+      "能否看一个正常上午，观察自由游戏、户外和老师回应哭闹的情况，并核对最近检查整改？"
+    ],
+    "sources": [
+      {
+        "id": "nj-provider",
+        "label": "NJ 官方机构记录",
+        "url": "https://www.childcarenj.gov/providerdetails.aspx?uniqueProgramID=700503&licenseNumber=02TEN0006",
+        "kind": "regulator",
+        "checkedDate": "2026-12-06"
+      },
+      {
+        "id": "nj-tender-preschool",
+        "label": "NJ 官方牌照、检查报告目录与投诉结论（动态页面）",
+        "url": "https://www.childcarenj.gov/providerdetails.aspx?uniqueProgramID=700503&licenseNumber=02TEN0006",
+        "kind": "regulator",
+        "checkedDate": "2026-12-06"
+      }
+    ]
+  },
+  {
+    "id": "learning-experience-fair-lawn",
+    "name": "The Learning Experience — Fair Lawn",
+    "town": "Fair Lawn",
+    "address": "15-22 Fair Lawn Ave, Fair Lawn, NJ 07410",
+    "phone": "201-509-8834",
+    "officialUrl": "https://thelearningexperience.com/centers/fair-lawn/",
+    "verifiedDate": "2026-12-06",
+    "focus": "research",
+    "assessment": {
+      "reason": "分校 FAQ 有排班、供餐和沟通说明，可用于比较中心型选择。",
+      "tradeoff": "目前仅确认工作人员的实时安保监控；家长直播、真正半日、实际菜单和具体房间师资尚未确认。",
+      "nextStep": "先明确家长是否能自行看直播及上午合同；若符合需要，再考察两岁房间与餐食。"
+    },
+    "halfDay": {
+      "summary": "分校 FAQ 说 full-time 和 part-time 视教室空位提供，未写明是否能签约每天上午的 half day。",
+      "sources": [
+        "tle-faq"
+      ],
+      "status": "unknown",
+      "minAgeMonths": null,
+      "maxAgeMonths": null,
+      "schedule": null
+    },
+    "camera": {
+      "summary": "分校 FAQ 明确的是供工作人员查看的 live-feed security monitors；家长能否自行直播或申请调阅仍未知，并非已确认拒绝家长访问。",
+      "sources": [
+        "tle-faq"
+      ],
+      "status": "staff-only"
+    },
+    "dimensions": {
+      "activities": {
+        "summary": "分校说明 L.E.A.P. 结合游戏探索和结构化活动；未取得两岁房间的实际周计划，不能把全部 enrichment 直接归入该年龄班。",
+        "sources": [
+          "tle-faq"
+        ]
+      },
+      "teachers": {
+        "summary": "分校 FAQ 称员工接受背景核查、CPR 和急救培训；实际两岁班比例、教师任期和更换情况未公开。",
+        "sources": [
+          "tle-faq"
+        ]
+      },
+      "indoor": {
+        "summary": "分校 FAQ 列出门禁、门警报和空气过滤；教室面积、人数密度及独立运动空间仍待考察。",
+        "sources": [
+          "tle-faq"
+        ]
+      },
+      "outdoor": {
+        "summary": null,
+        "sources": []
+      },
+      "food": {
+        "summary": "分校称每天有 AM snack、午餐、PM snack，五周轮换菜单经营养师审核，午餐有素食替代；自带餐受限制。实际菜单未取得。",
+        "sources": [
+          "tle-faq"
+        ]
+      },
+      "care": {
+        "summary": "分校 FAQ 描述逐步转班、日常记录和开放探访；当前两岁班如何安抚、处理拒食和配合如厕仍需当面了解。",
+        "sources": [
+          "tle-faq"
+        ]
+      },
+      "screens": {
+        "summary": "FAQ 提到 L.E.A.P. Interactive boards；未说明两岁班是否使用、何时使用或每天多久。",
+        "sources": [
+          "tle-faq"
+        ]
+      },
+      "cost": {
+        "summary": null,
+        "sources": []
+      },
+      "availability": {
+        "summary": null,
+        "sources": []
+      }
+    },
+    "licensing": {
+      "summary": null,
+      "sources": [],
+      "id": null,
+      "capacity": null,
+      "status": "unverified",
+      "inspectionStatus": "reports-pending",
+      "findings": []
+    },
+    "questions": [
+      "家长能否在自己的设备上自行看教室实时视频，还是只有工作人员监控或事后申请查看？",
+      "两岁儿童能否签约固定上午班？具体时间、最少天数、费用、午餐和空位如何？",
+      "请提供完整五周实际菜单；哪些餐可替代，不能接受某餐时是否允许合规自带？",
+      "两岁班实际老师和孩子人数是多少，过去一年教师变动与替班安排如何？",
+      "请展示一周真实活动计划，包括户外、自由游戏、互动屏幕及适应期安排。",
+      "能否查看近期州检查、投诉调查结论及整改证明？"
+    ],
+    "sources": [
+      {
+        "id": "tle-home",
+        "label": "Fair Lawn 分校官网和联系资料",
+        "url": "https://thelearningexperience.com/centers/fair-lawn/",
+        "kind": "provider",
+        "checkedDate": "2026-12-06"
+      },
+      {
+        "id": "tle-faq",
+        "label": "Fair Lawn FAQ：排班、工作人员监控、供餐和照护",
+        "url": "https://thelearningexperience.com/centers/fair-lawn/faqs/",
+        "kind": "provider",
+        "checkedDate": "2026-12-06"
+      }
+    ]
+  },
+  {
+    "id": "sapling-school-fair-lawn",
+    "name": "The Sapling School of Fair Lawn",
+    "town": "Fair Lawn",
+    "address": "35-02 Broadway, Fair Lawn, NJ 07410",
+    "phone": "201-797-0062",
+    "officialUrl": "https://thesaplingschool.com/locations/fair-lawn",
+    "verifiedDate": "2026-12-06",
+    "focus": "verify-care",
+    "assessment": {
+      "reason": "公开介绍包含现场做餐与日常户外，旧版官网还说明家长直播；这些功能值得核对当前是否落实。",
+      "tradeoff": "官方历史调查涉及晨间配比和不当拉拽；整改全文、目前人员情况、直播现状与正式半日均待核实。",
+      "nextStep": "先看配比及不当动作问题的整改、目标班老师和普通上午的互动，再确认当前摄像头和 part-time 的实际时段。"
+    },
+    "halfDay": {
+      "summary": "学校共用 FAQ 说明 part-time／drop-in 视各校空位安排，未给出 Fair Lawn 的半日时段；tour 后的免费试读上午不是长期半日合同。",
+      "sources": [
+        "sap-faq",
+        "sap-tour"
+      ],
+      "status": "unknown",
+      "minAgeMonths": null,
+      "maxAgeMonths": null,
+      "schedule": null
+    },
+    "camera": {
+      "summary": "仍可读取的旧版官方介绍称提供 optional live internet cameras，安全页说家长可看自己孩子的教室；新版 Fair Lawn 页面只提 app，当前直播是否继续提供、时段和费用需确认。",
+      "sources": [
+        "sap-legacy-about",
+        "sap-legacy-security",
+        "sap-home"
+      ],
+      "status": "legacy-live"
+    },
+    "dimensions": {
+      "activities": {
+        "summary": "学校共用 2–3 岁课程写明故事、角色游戏、感官和积木探索、艺术、音乐动作；Fair Lawn 页面说明采用同一课程，实际上午日程未取得。",
+        "sources": [
+          "sap-twos",
+          "sap-home"
+        ]
+      },
+      "teachers": {
+        "summary": "Fair Lawn 官网称员工接受背景核查、指纹和 CPR／急救认证；当前两岁班教师任期与实际组人数未公开。",
+        "sources": [
+          "sap-home"
+        ]
+      },
+      "indoor": {
+        "summary": "分校称有全职清洁人员、教室持续空气净化及 ZONO 消毒设备；尚未核实教室面积、人数密度和独立室内运动空间。",
+        "sources": [
+          "sap-home"
+        ]
+      },
+      "outdoor": {
+        "summary": "共用 FAQ 写明天气允许时上下午各一次户外；两岁课程描述围栏 playground，不能外出时做室内活动游戏。Fair Lawn 实际场地和活动时长待观察。",
+        "sources": [
+          "sap-faq",
+          "sap-twos"
+        ]
+      },
+      "food": {
+        "summary": "学校共用 FAQ 说明餐食和加餐含在项目内、由现场厨师制作；Fair Lawn 当前四周菜单及半日包含哪些餐次未取得。",
+        "sources": [
+          "sap-faq"
+        ]
+      },
+      "care": {
+        "summary": "两岁课程说明按孩子准备程度配合家庭如厕训练，午餐时老师同桌，餐后可午睡或安静休息；这是公布的做法，实际执行待观察。",
+        "sources": [
+          "sap-twos"
+        ]
+      },
+      "screens": {
+        "summary": "学校共用 FAQ 说较大儿童使用 smart boards／tablets 并限制时长，未给出年龄界限或分钟数，不能据此认定两岁班无屏幕。",
+        "sources": [
+          "sap-faq"
+        ]
+      },
+      "cost": {
+        "summary": null,
+        "sources": []
+      },
+      "availability": {
+        "summary": null,
+        "sources": []
+      }
+    },
+    "licensing": {
+      "summary": "官方持牌 Child Care Center；已读取动态投诉结论。报告目录最新“Report as of”为 2026-09-23，正文及逐项整改完成状态仍待核对。",
+      "sources": [
+        "nj-sapling"
+      ],
+      "id": "CCC117695",
+      "capacity": 186,
+      "status": "official-listed",
+      "inspectionStatus": "official-history",
+      "findings": [
+        {
+          "date": "2024-07-05",
+          "type": "complaint",
+          "summary": "官方同一投诉 #23289 下确认早晨部分时段人员配比不足，以及教师拉拽孩子手臂。另一项指控提到摇晃孩子，具体访谈结论明确未证实摇晃，仅确认拉手臂；不能扩大为摇晃已被证实。",
+          "resolution": "调查现场配比和教师行为符合要求；州方仍要求持续遵守。后续人员变动、带班支持及最新报告整改状态待核对。",
+          "sources": [
+            "nj-sapling"
+          ]
+        },
+        {
+          "date": "2023-08-25",
+          "type": "complaint",
+          "summary": "官方认定早晨送园时人员配比投诉属实（#22476）；具体 Findings 为通用不合规及已列违规说明。",
+          "resolution": "州方要求整改；本次未取得对应报告正文与完成日期。",
+          "sources": [
+            "nj-sapling"
+          ]
+        }
+      ]
+    },
+    "questions": [
+      "请提供页面列明的官方投诉调查、最新检查及整改复查全文，并说明这些问题在目标班级如何防止再发生。",
+      "Fair Lawn 当前是否继续给家长提供实时教室视频？请提供现行条款、费用、观看时段及故障处理。",
+      "part-time 是否包括长期固定上午班？具体起止时间、最少天数、价格和可入学日期是什么？",
+      "免费试读一上午有哪些条件、成人陪同或离园安排，以及反馈方式？",
+      "请提供四周实际菜单；上午离园前是否有午餐，如何处理不吃、食物替代及过敏？",
+      "两岁班 lead／assistant 各任职多久，典型和最大组人数是多少，老师休息时谁负责？",
+      "官网关门时间 18:00 与州目录 18:30 不同，当前实际运营及合同时间以何为准？"
+    ],
+    "sources": [
+      {
+        "id": "sap-home",
+        "label": "Fair Lawn 当前官网、课程和设施说明",
+        "url": "https://thesaplingschool.com/locations/fair-lawn",
+        "kind": "provider",
+        "checkedDate": "2026-12-06"
+      },
+      {
+        "id": "sap-faq",
+        "label": "学校共用 FAQ：排班、供餐、户外和屏幕",
+        "url": "https://thesaplingschool.com/faq",
+        "kind": "provider",
+        "checkedDate": "2026-12-06"
+      },
+      {
+        "id": "sap-twos",
+        "label": "学校共用 2–3 岁课程与照护流程",
+        "url": "https://thesaplingschool.com/programs/twos",
+        "kind": "provider",
+        "checkedDate": "2026-12-06"
+      },
+      {
+        "id": "sap-tour",
+        "label": "学校 tour 与免费试读上午说明",
+        "url": "https://thesaplingschool.com/tour",
+        "kind": "provider",
+        "checkedDate": "2026-12-06"
+      },
+      {
+        "id": "sap-legacy-about",
+        "label": "旧版官方介绍：optional live internet cameras",
+        "url": "https://thesaplingschool.com/who-we-are/",
+        "kind": "provider",
+        "checkedDate": "2026-12-06"
+      },
+      {
+        "id": "sap-legacy-security",
+        "label": "旧版官方安全页：家长教室视频访问",
+        "url": "https://thesaplingschool.com/school-life/safety-security/",
+        "kind": "provider",
+        "checkedDate": "2026-12-06"
+      },
+      {
+        "id": "sap-state",
+        "label": "NJ 官方 Fair Lawn 中心记录",
+        "url": "https://www.childcarenj.gov/providerdetails.aspx?licenseNumber=CCC117695&uniqueProgramID=803923",
+        "kind": "regulator",
+        "checkedDate": "2026-12-06"
+      },
+      {
+        "id": "nj-sapling",
+        "label": "NJ 官方牌照、检查报告目录与投诉结论（动态页面）",
+        "url": "https://www.childcarenj.gov/providerdetails.aspx?licenseNumber=CCC117695&uniqueProgramID=803923",
+        "kind": "regulator",
+        "checkedDate": "2026-12-06"
+      }
+    ]
+  },
+  {
+    "id": "tutor-time-saddle-brook",
+    "name": "Tutor Time — Saddle Brook",
+    "town": "Saddle Brook",
+    "address": "368 N. Midland Ave, Saddle Brook, NJ 07663",
+    "phone": "201-398-9611",
+    "officialUrl": "https://www.tutortime.com/your-local-school/saddle-brook-nj-6683/",
+    "verifiedDate": "2026-12-06",
+    "focus": "verify-schedule",
+    "assessment": {
+      "reason": "分校官方明确家长直播；本分校第三方目录列 AM half-day，是值得核实的上午班线索。",
+      "tradeoff": "半日尚无官方合同支持；目录和官网招生信息也不一致，实际班级空位需要确认。",
+      "nextStep": "先索取 AM 半日的书面时段、年龄和报价，再核对两岁房间人员、菜单与监管记录。"
+    },
+    "halfDay": {
+      "summary": "Kinside／UrbanSitter 的本分校页面列 Half day AM；官网只确认每周灵活出勤，尚不能确认当前半日合同、适用年龄和空位。",
+      "sources": [
+        "tt-directory",
+        "tt-home"
+      ],
+      "status": "lead",
+      "minAgeMonths": null,
+      "maxAgeMonths": null,
+      "schedule": "AM 半日线索；具体起止时间待确认"
+    },
+    "camera": {
+      "summary": "Saddle Brook 分校明确 SproutAbout 提供家长教室 livestreaming；应用说明称权限随孩子所在教室移动。时段、限制和录像调阅仍需核实。",
+      "sources": [
+        "tt-home",
+        "tt-app"
+      ],
+      "status": "parent-live"
+    },
+    "dimensions": {
+      "activities": {
+        "summary": "分校有 Twos 与 Early Preschool 项目，描述开放式活动区及触觉材料；付费 enrichment 多从三岁或 preschool 开始，不能算作两岁班已包含的活动。",
+        "sources": [
+          "tt-home"
+        ]
+      },
+      "teachers": {
+        "summary": "分校页面列 Twos 2–2.5 岁为 1:6、Early Preschool 2.5–3 岁为 1:10；属于学校发布信息，实际房间配置、教师任期和替班仍待确认。",
+        "sources": [
+          "tt-home"
+        ]
+      },
+      "indoor": {
+        "summary": null,
+        "sources": []
+      },
+      "outdoor": {
+        "summary": "分校 FAQ 说天气允许时每天不止一次户外；未公开该房间的实际分钟数和雨雪替代空间。",
+        "sources": [
+          "tt-home"
+        ]
+      },
+      "food": {
+        "summary": "分校说明提供餐食和加餐，菜单由注册营养师审核并有素食选项；实际菜单、半日餐次及替代餐条件待确认。",
+        "sources": [
+          "tt-home"
+        ]
+      },
+      "care": {
+        "summary": "官网说明 SproutAbout 发送日常照护记录、照片和信息；实际午睡、如厕训练和安抚安排未取得。",
+        "sources": [
+          "tt-home",
+          "tt-app"
+        ]
+      },
+      "screens": {
+        "summary": null,
+        "sources": []
+      },
+      "cost": {
+        "summary": null,
+        "sources": []
+      },
+      "availability": {
+        "summary": "官网显示正在招生，第三方页面同时列无空位；两岁房间及 half-day 当前空位需直接核实。",
+        "sources": [
+          "tt-home",
+          "tt-directory"
+        ]
+      }
+    },
+    "licensing": {
+      "summary": "官方持牌 Child Care Center，368 N Midland Ave。动态页面明确显示近五年无已证实投诉。报告目录最新“Report as of”为 2026-11-06；报告正文及整改状态待核对，不能据此认定零检查违规或课堂质量已优于其他学校。",
+      "sources": [
+        "nj-tutor-time"
+      ],
+      "id": "02TUT0003",
+      "capacity": 180,
+      "status": "official-listed",
+      "inspectionStatus": "reports-pending",
+      "findings": []
+    },
+    "questions": [
+      "目录所列 Half day AM 目前还提供吗？适用年龄、具体起止时间、最少天数、费用和入学日期是什么？",
+      "学校页面列 2–2.5 岁 1:6、2.5–3 岁 1:10：实际分班标准、最大组人数、老师休息时覆盖是什么？",
+      "家长直播在全部在园时段是否开放，户外或换教室后能看什么？事故录像保存多久及如何申请查看？",
+      "请提供四周实际菜单和上午活动表，说明半日是否包含午餐及两岁儿童可参加哪些另收费项目。",
+      "两岁房间主班、助教任职和过去一年更换情况如何？能否观察正常上午和午餐过渡？",
+      "能否提供最新执照、近期州检查、投诉调查结论及整改完成文件？"
+    ],
+    "sources": [
+      {
+        "id": "tt-home",
+        "label": "Saddle Brook 分校官网：直播、项目、比例、供餐和联系资料",
+        "url": "https://www.tutortime.com/your-local-school/saddle-brook-nj-6683/",
+        "kind": "provider",
+        "checkedDate": "2026-12-06"
+      },
+      {
+        "id": "tt-directory",
+        "label": "Kinside／UrbanSitter 本分校 AM 半日线索",
+        "url": "https://daycare.urbansitter.com/childcare/nj/saddle-brook/tutor-time-childcare-learning-center-d54d3415-a79d-4845-a54b-63d570145696",
+        "kind": "directory",
+        "checkedDate": "2026-12-06"
+      },
+      {
+        "id": "tt-app",
+        "label": "Tutor Time 官方 SproutAbout 直播功能",
+        "url": "https://www.tutortime.com/child-care-centers/parent-app/",
+        "kind": "provider",
+        "checkedDate": "2026-12-06"
+      },
+      {
+        "id": "nj-tutor-time",
+        "label": "NJ 官方牌照、检查报告目录与投诉结论（动态页面）",
+        "url": "https://www.childcarenj.gov/providerdetails.aspx?uniqueProgramID=806609&licenseNumber=02TUT0003",
+        "kind": "regulator",
+        "checkedDate": "2026-12-06"
       }
     ]
   }

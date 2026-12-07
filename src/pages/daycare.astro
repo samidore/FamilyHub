@@ -1,0 +1,80 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import SiteHeader from '../components/SiteHeader.astro';
+import FilterShell from '../components/FilterShell.astro';
+import DaycareCard from '../modules/daycare/DaycareCard.astro';
+import DecisionGuide from '../modules/daycare/DecisionGuide.astro';
+import { daycares, latestVerifiedDate } from '../data/catalog';
+import { cameraLabels, focusLabels, halfDayLabels } from '../modules/daycare/presentation';
+import '../styles/daycare.css';
+const records = [...daycares].sort((a, b) => a.name.localeCompare(b.name, 'en'));
+const towns = [...new Set(records.map((item) => item.town))].sort();
+const published = records.filter((item) => item.halfDay.status === 'published');
+const live = records.filter((item) => item.camera.status === 'parent-live');
+const both = published.filter((item) => item.camera.status === 'parent-live');
+---
+<BaseLayout title="Daycare · 附近托育比较 | Family Hub" description="Fair Lawn 周边 daycare 与 half-day preschool：逐项比较活动、老师、设施、饮食、家长直播和官方检查记录。" pageClass="module-page theme-evergreen daycare-page" themeColor="#F4F6F1">
+  <SiteHeader eyebrow="出行与玩乐 · 托育与半日班" title="Daycare · 附近托育比较" description="找值得送去、能让人放心的具体班级。每项分开看证据，再决定是否适合参观和入学。" accent="evergreen" icon="care">
+    <div class="summary-row meta-line"><span>{records.length} 家分校 / 项目</span><span>Fair Lawn 与周边</span><span>来源核对 {latestVerifiedDate(records)}</span></div>
+    <a class="button button--secondary" href="#daycare-filters">直接筛选学校 ↓</a>
+  </SiteHeader>
+  <main id="main-content">
+    <div class="shell daycare-intro">
+      <section class="daycare-evidence-summary" aria-labelledby="daycare-evidence-title">
+        <h2 id="daycare-evidence-title">目前能确认到哪一步</h2>
+        <div class="daycare-evidence-counts">
+          <div><strong>{published.length}</strong><span>官网公布半日安排</span></div>
+          <div><strong>{live.length}</strong><span>有家长直播的当前官方依据</span></div>
+          <div><strong>{both.length}</strong><span>半日与直播均有当前官方依据</span></div>
+        </div>
+        <p>这些是资料状态，不是质量评分。Part-time 可能只是每周少去几天；App 照片、员工监控和申请查看录像，也不等同家长实时观看。</p>
+        <p>名单按名称排列，不设总分。学校公开承诺、官方调查事实和我们的判断分别展示；未确认不代表不提供。历史问题需结合整改和现状，Kiddie 也接受同样核查。</p>
+        <div class="daycare-shortcuts">
+          <a class="button button--secondary" href="?focus=verify-schedule#daycare-filters">先确认半日 + 直播</a>
+          <a class="button button--secondary" href="?age=24#daycare-filters">看已公布的两岁半日班</a>
+          <a class="button button--secondary" href="?focus=older#daycare-filters">看较大年龄的方案</a>
+        </div>
+      </section>
+      <DecisionGuide />
+    </div>
+    <div id="daycare-filters">
+      <FilterShell accent="evergreen" filterId="daycare-filter-panel" countId="daycare-count" clearId="daycare-clear" countText={`显示 ${records.length} / ${records.length} 家 · 名称顺序`}>
+        <div slot="primary" class="filter-primary__grid">
+          <label><span>搜索学校、地点或具体活动</span><input id="daycare-search" type="search" placeholder="例如 Lightbridge、Paramus、户外" autocomplete="off" /></label>
+          <label><span>Half day</span><select id="daycare-half"><option value="">全部半日状态</option>{Object.entries(halfDayLabels).map(([value, label]) => <option value={value}>{label}</option>)}</select></label>
+        </div>
+        <div slot="filters" class="contents">
+          <label><span>家长摄像头权限</span><select id="daycare-camera"><option value="">全部摄像头状态</option>{Object.entries(cameraLabels).map(([value, label]) => <option value={value}>{label}</option>)}</select></label>
+          <label><span>本页已核对的半日项目年龄段</span><select id="daycare-age"><option value="">不限 / 包括年龄待确认</option><option value="24">满 2 岁（24 个月）</option><option value="30">满 2 岁半（30 个月）</option><option value="36">满 3 岁（36 个月）</option></select></label>
+          <label><span>地点</span><select id="daycare-town"><option value="">全部地点</option>{towns.map((town) => <option value={town}>{town}</option>)}</select></label>
+          <label><span>当前核实方向</span><select id="daycare-focus"><option value="">全部方向</option>{Object.entries(focusLabels).map(([value, label]) => <option value={value}>{label}</option>)}</select></label>
+        </div>
+      </FilterShell>
+    </div>
+    <div class="shell listing-main">
+      <p class="daycare-scope-note">年龄筛选对应本页已核对的半日项目。生日后留班、学年截止日、其他年龄项目和当前名额，需向学校另行确认。</p>
+      <noscript><p class="note-box">全部资料已显示。筛选和并排对比需要启用 JavaScript；各校详情和来源仍可直接阅读。</p></noscript>
+      <input id="daycare-selected" type="hidden" />
+      <div id="daycare-compare-toolbar" class="daycare-compare-toolbar" hidden>
+        <p id="daycare-selection-status" role="status" aria-live="polite">选择最多 3 家，逐项对比。</p>
+        <a class="button button--primary" id="daycare-open-comparison" href="#daycare-comparison" hidden>查看对比</a>
+        <button class="clear-button" id="daycare-clear-comparison" type="button" hidden>清空对比</button>
+      </div>
+      <section id="daycare-comparison" class="daycare-comparison" aria-labelledby="daycare-comparison-title" hidden>
+        <h2 id="daycare-comparison-title">逐项对比</h2><p>保留每项依据和待确认信息。选择不会因筛选其他学校而消失。</p>
+        <div id="daycare-comparison-content"></div>
+      </section>
+      <div id="daycare-list" class="record-grid">{records.map((daycare) => <DaycareCard daycare={daycare} />)}</div>
+      <div id="daycare-empty" class="empty-state" hidden>
+        <h2>没有同时符合这些已证实条件的学校</h2>
+        <p>可以先去掉「半日」或「直播」筛选，查看待确认线索。没有公开证据不等于学校不提供。</p>
+        <button class="button button--secondary" id="daycare-empty-clear" type="button">清除筛选，查看全部</button>
+      </div>
+    </div>
+  </main>
+  <footer class="module-footer"><div class="shell note-box">
+    <strong>决定入学前：</strong>确认目标班、当前人员与名额、正式半日合同、直播权限、近四周菜单，以及最新检查和整改。展示的执照容量属于全中心，不能用于推算实际班额或师生比。
+    <a href="https://www.childcarenj.gov/Provider-Search" target="_blank" rel="noopener noreferrer">NJ 官方托育查询 ↗</a>
+  </div></footer>
+  <script>import '../lib/daycareUi';</script>
+</BaseLayout>

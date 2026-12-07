@@ -1,0 +1,73 @@
+---
+/** Server-rendered branch evidence, limitations and questions; no quality score. */
+import type { Daycare } from '../../data/daycareTypes';
+import EvidenceFact from './EvidenceFact.astro';
+import { cameraLabels, dimensionLabels, focusLabels, halfDayLabels } from './presentation';
+const { daycare: d } = Astro.props as { daycare: Daycare };
+const searchable = [d.name, d.town, d.address, ...Object.values(d.assessment),
+  d.halfDay.summary, d.camera.summary, ...Object.values(d.dimensions).map((fact) => fact.summary)].join(' ').toLocaleLowerCase();
+const maps = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(d.name + ' ' + d.address)}`;
+const dimensionKeys = Object.keys(dimensionLabels) as Array<keyof typeof dimensionLabels>;
+---
+<article id={d.id} class="record-card daycare-card" data-daycare data-id={d.id}
+  data-name={d.name} data-search={searchable} data-town={d.town} data-half={d.halfDay.status}
+  data-camera={d.camera.status} data-focus={d.focus}
+  data-min-age={d.halfDay.minAgeMonths ?? ''} data-max-age={d.halfDay.maxAgeMonths ?? ''}>
+  <div class="record-card__top">
+    <div class="badges"><span class="badge">{d.town}</span><span class="badge">{focusLabels[d.focus]}</span></div>
+    <h2>{d.name}</h2>
+    <p class="location-line">{d.address}</p>
+    <p class="daycare-reason"><strong>为什么保留：</strong>{d.assessment.reason}</p>
+    <div class="daycare-card-actions">
+      <button type="button" class="button button--secondary" data-compare-toggle aria-pressed="false" aria-label={`将 ${d.name} 加入对比`} hidden>加入对比</button>
+      <a class="button button--secondary" href={maps} target="_blank" rel="noopener noreferrer">查看位置</a>
+      {d.officialUrl && <a class="button button--secondary" href={d.officialUrl} target="_blank" rel="noopener noreferrer">学校官网</a>}
+    </div>
+  </div>
+  <div class="record-card__body">
+    <section class="info-block"><h3>Half day · 半日安排</h3>
+      <div data-comparison-field="halfDay">
+        <p><strong>{halfDayLabels[d.halfDay.status]}</strong></p>
+        {d.halfDay.schedule && <p><strong>时段：</strong>{d.halfDay.schedule}</p>}
+        {d.halfDay.minAgeMonths !== null && <p><strong>本页对应项目年龄：</strong>{d.halfDay.minAgeMonths}{d.halfDay.maxAgeMonths !== null ? `–${d.halfDay.maxAgeMonths} 个月` : ' 个月起；具体分班和年龄上限需确认'}</p>}
+        <EvidenceFact fact={d.halfDay} sources={d.sources} />
+      </div>
+    </section>
+    <section class="info-block"><h3>Camera · 家长权限</h3>
+      <div data-comparison-field="camera"><p><strong>{cameraLabels[d.camera.status]}</strong></p><EvidenceFact fact={d.camera} sources={d.sources} /></div>
+    </section>
+    <section class="info-block daycare-safety">
+      <h3>执照与官方记录</h3>
+      <div data-comparison-field="licensing">
+        <p>{d.licensing.id ? `执照编号：${d.licensing.id}` : '执照编号待核对'} · {d.licensing.status === 'official-listed' ? '已匹配 NJ 官方机构记录' : '尚未完成官方记录匹配'}</p>
+        <EvidenceFact fact={d.licensing} sources={d.sources} />
+        {d.licensing.findings.length > 0 && <details class="daycare-history"><summary>查看已核实的历史调查与整改说明</summary><ul class="daycare-findings">
+          {d.licensing.findings.map((finding) => <li>
+            <strong>{finding.date} · {finding.type === 'complaint' ? '官方投诉调查' : '检查报告'}</strong>
+            <EvidenceFact fact={{ summary: finding.summary, sources: finding.sources }} sources={d.sources} />
+            <p><strong>整改 / 后续：</strong>{finding.resolution ?? '本次未取得足够的整改结论，需索取原始报告和最新复查。'}</p>
+          </li>)}
+        </ul></details>}
+        {d.licensing.inspectionStatus === 'reports-pending' && <p class="daycare-gap">检查全文与整改尚未核完；此状态不能解读为没有问题。</p>}
+      </div>
+    </section>
+    <p class="daycare-tradeoff"><strong>目前的差距：</strong>{d.assessment.tradeoff}</p>
+    <details class="record-details">
+      <summary>展开活动、老师、设施、饮食与费用</summary>
+      <div class="record-details__content daycare-dimensions">
+        {dimensionKeys.map((key) => <section class="info-block">
+          <h3>{dimensionLabels[key]}</h3><EvidenceFact fact={d.dimensions[key]} sources={d.sources} field={key} />
+        </section>)}
+      </div>
+    </details>
+    <details class="record-details">
+      <summary>联系这家时，具体问什么</summary>
+      <div class="record-details__content">
+        <p><strong>先做这一步：</strong>{d.assessment.nextStep}</p>
+        <ul class="question-list">{d.questions.map((question) => <li>{question}</li>)}</ul>
+        {d.phone && <a class="button button--secondary" href={`tel:${d.phone.replace(/[^+0-9]/g, '')}`}>拨打 {d.phone}</a>}
+      </div>
+    </details>
+    <p class="daycare-verified">公开来源核对：{d.verifiedDate} · 学校介绍代表公开承诺；实际班级需核实。</p>
+  </div>
+</article>

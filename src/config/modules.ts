@@ -5,7 +5,7 @@ export const categoryDefinitions = [
 ] as const;
 
 export type CategoryId = (typeof categoryDefinitions)[number]['id'];
-export type ModuleId = 'day-trips' | 'library-activities' | 'pediatric-dentists' | 'adult-dermatologists' | 'colonoscopy-specialists' | 'ob-gyn' | 'breast-surgeons' | 'meal-builder' | 'restaurants' | 'sami-notebook';
+export type ModuleId = 'day-trips' | 'daycare' | 'library-activities' | 'pediatric-dentists' | 'adult-dermatologists' | 'colonoscopy-specialists' | 'ob-gyn' | 'breast-surgeons' | 'meal-builder' | 'restaurants' | 'sami-notebook';
 export type ModuleAccent = 'evergreen' | 'lake' | 'ochre' | 'berry';
 export type ModuleIcon = 'compass' | 'calendar' | 'care' | 'meal' | 'notebook';
 export type ModulePrivacyClass = 'public-reference' | 'authenticated-household';
@@ -35,6 +35,19 @@ export const moduleRegistry = [
     itemLabel: '个地点',
     accent: 'evergreen',
     icon: 'compass',
+    privacyClass: 'public-reference',
+    status: 'active',
+  },
+  {
+    id: 'daycare',
+    route: '/daycare/',
+    categoryId: 'explore-play',
+    title: 'Daycare',
+    summary: '逐项比较附近托育与半日班的活动、老师、设施、饮食、家长直播和官方检查记录。',
+    keywords: ['托育', '幼儿园', '半日', 'daycare', 'preschool', 'half day', 'camera', 'Kiddie', 'Fair Lawn'],
+    itemLabel: '家分校 / 项目',
+    accent: 'evergreen',
+    icon: 'care',
     privacyClass: 'public-reference',
     status: 'active',
   },

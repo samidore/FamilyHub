@@ -1,4 +1,7 @@
 import rawDayTrips from './day-trips.json';
+import rawDaycares from './daycare.json';
+import { parseDaycares } from './daycareSchema.mjs';
+import type { Daycare } from './daycareTypes';
 import rawDayTripParking from './day-trip-parking.json';
 import rawDayTripBikeExposure from './day-trip-bike-exposure.json';
 import rawLibraryEvents from './library-events.json';
@@ -36,6 +39,7 @@ export const dayTrips = parsedDayTrips.map((trip): DayTripWithParking => ({
   ...(dayTripParking[trip.id] ? { parking: dayTripParking[trip.id] } : {}),
 }));
 export const libraryEvents = parseLibraryEvents(rawLibraryEvents) as LibraryEvent[];
+export const daycares = parseDaycares(rawDaycares) as Daycare[];
 export const pediatricDentists = parsePediatricDentists(rawPediatricDentists) as PediatricDentist[];
 export const adultDermatologists = parseAdultDermatologists(rawAdultDermatologists) as AdultDermatologist[];
 export const colonoscopySpecialists = parseColonoscopySpecialists(rawColonoscopySpecialists) as ColonoscopySpecialist[];
@@ -46,6 +50,7 @@ export const obGynProviders = parseObGynProviders(rawObGynProviders) as ObGynPro
 
 export const moduleRecords: Partial<Record<ModuleId, readonly unknown[]>> = {
   'day-trips': dayTrips,
+  'daycare': daycares,
   'library-activities': libraryEvents,
   'pediatric-dentists': pediatricDentists,
   'adult-dermatologists': adultDermatologists,

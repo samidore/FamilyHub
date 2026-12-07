@@ -1,5 +1,6 @@
 import { readFile, readdir } from 'node:fs/promises';
 import { moduleRegistry } from '../src/config/modules.ts';
+import { parseDaycares } from '../src/data/daycareSchema.mjs';
 import { parseDayTrips } from '../src/data/dayTripSchema.mjs';
 import { parseAdultDermatologists, parseColonoscopySpecialists, parseLibraryEvents, parsePediatricDentists } from '../src/data/schemas.mjs';
 import { parseObGynProviders } from '../src/data/obGynSchema.mjs';
@@ -10,6 +11,7 @@ import { loadMealData } from './load-meal-data.mjs';
 
 const readJson = async (file) => JSON.parse(await readFile(file, 'utf8'));
 const trips = parseDayTrips(await readJson('src/data/day-trips.json'));
+const daycares = parseDaycares(await readJson('src/data/daycare.json'));
 const events = parseLibraryEvents(await readJson('src/data/library-events.json'));
 const dentists = parsePediatricDentists(await readJson('src/data/pediatric-dentists.json'));
 const dermatologists = parseAdultDermatologists(await readJson('src/data/adult-dermatologists.json'));
@@ -33,6 +35,7 @@ for (const file of await readdir('dist', { recursive: true })) {
 
 const records = {
   'day-trips': trips,
+  'daycare': daycares,
   'library-activities': events,
   'pediatric-dentists': dentists,
   'adult-dermatologists': dermatologists,
@@ -44,6 +47,7 @@ const records = {
 };
 const cardAttributes = {
   'day-trips': 'data-destination',
+  'daycare': 'data-daycare',
   'library-activities': 'data-event',
   'pediatric-dentists': 'data-dentist',
   'adult-dermatologists': 'data-dermatologist',

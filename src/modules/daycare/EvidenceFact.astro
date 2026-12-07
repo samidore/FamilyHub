@@ -1,0 +1,13 @@
+---
+/** Renders one public fact with its supporting source links; unknown stays explicit. */
+import type { DaycareFact, DaycareSource } from '../../data/daycareTypes';
+interface Props { fact: DaycareFact; sources: DaycareSource[]; field?: string; }
+const { fact, sources, field } = Astro.props;
+const evidence = fact.sources.map((id) => sources.find((source) => source.id === id)!);
+---
+<div class="daycare-fact" data-comparison-field={field}>
+  <p>{fact.summary ?? '待确认 · 尚未取得可用于比较的具体资料。'}</p>
+  {evidence.length > 0 && <div class="daycare-source-links" aria-label="本项依据">
+    {evidence.map((source) => <a href={source.url} target="_blank" rel="noopener noreferrer">{source.label} ↗</a>)}
+  </div>}
+</div>
