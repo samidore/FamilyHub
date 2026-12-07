@@ -1,0 +1,47 @@
+id: old-duck-soup
+type: recipe
+status: candidate
+name_zh: 老鸭煲
+name_en: Slow-Style Old Duck Soup
+tags: [light-seasoning, non-spicy-base, instant-pot, one-pot, family-shared, low-active-time, advance-start]
+fit_score: 5
+primary_role: protein
+main_protein_category: mixed
+main_protein_ingredient_ids: [whole-duck]
+supporting_protein_ingredient_ids: []
+optional_groups: [soup-addons]
+vegetable_ingredient_ids: []
+meal_contribution: { protein: 1, vegetable: 0, staple: 0 }
+child_coverage: { protein: true, vegetable: false }
+integral_staple_ingredient_ids: []
+recommended_staple_ingredient_ids: [rice]
+active_minutes: 15–25
+meal_window_minutes: 120 分钟
+elapsed_minutes: 120 分钟
+advance_start_required: true
+equipment: [9-quart Instant Pot]
+burner_plan: Pressure-stew duck in the Instant Pot; simmer selected soup add-ons after pressure release.
+child_suitable: yes
+child_texture: 鸭肉压至能轻松撕开，成人彻底去骨并检查碎骨和硬软骨。
+spicy_in_base: false
+deep_fried: false
+salt_level: light
+oil_level: light
+servings: 3
+detail_level: cookable
+ingredients:
+  - ingredient_id: whole-duck
+    role: main-protein
+cook_ingredients:
+  - 整鸭：1只，约1.5–2 kg，分成大块
+  - 水：6–8 cups，以不超过压力锅容量线为准；姜6片；葱2段；绍兴酒1 Tbsp（可省）；盐少量
+  - 可选汤料：冬瓜、白萝卜、山药或其他本次选择的汤里加食材
+steps:
+  - 鸭子去除腔内杂物、剪去多余脂肪并分大块。Instant Pot Sauté 加冷水焯5分钟，撇沫后倒掉焯水。
+  - 加清水、姜葱，鸭块入锅，不加重盐；锁盖 High Pressure 40分钟，自然泄压20分钟。
+  - 确认最厚肉处至少165°F/74°C，肉能轻松从骨边分离；老鸭若仍韧，继续加压10分钟并自然泄压10分钟。
+  - 撇去浮油；若选择汤里加，根茎类先用 Sauté 小滚10–20分钟至软，豆腐、菌菇后下，叶菜最后1–3分钟；不必另做高压。
+  - 关火后少量盐调味，先给孩子盛软鸭肉和低盐汤。
+child_serving: 成人彻底去骨、去硬软骨，检查碎骨并把肉剪小；少盐汤配软肉。
+adult_finish: 成人可另加白胡椒或少量盐。
+substitutions: []

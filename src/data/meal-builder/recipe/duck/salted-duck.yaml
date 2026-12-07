@@ -1,0 +1,45 @@
+id: salted-duck
+type: recipe
+status: candidate
+name_zh: 盐水鸭
+name_en: Nanjing-Style Salted Duck
+tags: [light-seasoning, non-spicy-base, braised, instant-pot, advance-start]
+fit_score: 4
+primary_role: protein
+main_protein_category: mixed
+main_protein_ingredient_ids: [whole-duck]
+supporting_protein_ingredient_ids: []
+vegetable_ingredient_ids: []
+meal_contribution: { protein: 1, vegetable: 0, staple: 0 }
+child_coverage: { protein: false, vegetable: false }
+integral_staple_ingredient_ids: []
+recommended_staple_ingredient_ids: [rice]
+active_minutes: 20–30
+meal_window_minutes: 150 分钟
+elapsed_minutes: 150 分钟
+advance_start_required: true
+equipment: [9-quart Instant Pot]
+burner_plan: Dry-brine ahead; gently pressure-cook in the Instant Pot, then chill before slicing.
+child_suitable: conditional
+child_texture: 盐渍冷切鸭肉不稳定承担孩子软蛋白；选低盐嫩肉并去骨。
+spicy_in_base: false
+deep_fried: false
+salt_level: light
+oil_level: light
+servings: 3
+detail_level: cookable
+ingredients:
+  - ingredient_id: whole-duck
+    role: main-protein
+cook_ingredients:
+  - 整鸭：1只，约1.5–2 kg；盐按鸭重1%准备
+  - 花椒1 tsp；姜5片；葱2根；八角1个；水2 cups
+steps:
+  - 提前4–8小时：盐和花椒干锅炒香放凉，鸭肉擦干、去除腔内杂物，内外薄薄抹匀，盖好冷藏腌制。
+  - 当天擦去表面多余盐和花椒，将水、姜、葱、八角放入 Instant Pot，整鸭置入锅中，确保不超过压力锅容量线。
+  - 锁盖 High Pressure 20分钟，自然泄压20分钟。最厚鸭胸和鸭腿避骨测温均至少165°F/74°C；若不足，每次再加压3–5分钟并自然泄压10分钟后复测。
+  - 取出鸭子沥汁，静置10分钟后分成便于冷却的大块，放浅盒冷藏至凉透（约60–90分钟）；不要在室温久放。
+  - 斩件或切片，尝味即可，不再额外浇咸汁。
+child_serving: 如给孩子尝，选少量嫩肉，去皮、彻底去骨并检查碎骨，剪成小块；另配软蛋白。
+adult_finish: 成人可配姜葱或少量香醋。
+substitutions: []

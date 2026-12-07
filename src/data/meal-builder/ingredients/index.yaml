@@ -38,6 +38,7 @@ categories:
       - chicken-liver
       - duck-wings
       - duck-legs
+      - whole-duck
   - id: beef
     label_zh: 牛肉
     label_en: Beef
@@ -61,6 +62,8 @@ categories:
       - beef-steak
       - beef-skirt-steak
       - beef-tongue-slices
+      - beef-tendon
+      - beef-tendon-balls
   - id: lamb-goat
     label_zh: 羊 / 山羊
     label_en: Lamb / Goat

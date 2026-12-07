@@ -1,13 +1,13 @@
 id: clear-pork-meatball-soup
 type: recipe
 status: candidate
-name_zh: 清汤贡丸
-name_en: Clear Pork Meatball Soup
+name_zh: 清汤丸子（贡丸 / 牛筋丸）
+name_en: Clear Pork or Beef Tendon Ball Soup
 tags: [light-seasoning, non-spicy-base, simmered, stovetop-nonstick, lunch-30, processed]
 fit_score: 3
 primary_role: protein
-main_protein_category: pork
-main_protein_ingredient_ids: [pork-meatballs]
+main_protein_category: mixed
+main_protein_ingredient_ids: [pork-meatballs, beef-tendon-balls]
 supporting_protein_ingredient_ids: []
 vegetable_ingredient_ids: []
 meal_contribution: { protein: 0.5, vegetable: 0, staple: 0 }
@@ -29,16 +29,16 @@ oil_level: light
 servings: 3
 detail_level: cookable
 ingredients:
-  - ingredient_id: pork-meatballs
+  - one_of: [pork-meatballs, beef-tendon-balls]
     role: main-protein
 steps:
   - 锅中加4 cups水或低盐高汤和姜片，煮开。
-  - 下贡丸，转中小火稳定小滚；若包装给出加热时间，以包装为准。
-  - 无更具体包装说明时，煮到全部中心滚热；切开最大一颗确认没有冷芯。
+  - 下贡丸或牛筋丸，转中小火稳定小滚；若包装给出加热时间，以包装为准。
+  - 按包装区分生制与熟制；未标明已熟的丸子煮至中心至少160°F/71°C，熟制丸子加热至中心滚热，切开最大一颗确认没有冷芯。
   - 少量盐和白胡椒调味，关火撒葱花。
 child_serving: 本 Recipe 不计 Child Protein；若少量尝试必须切成非圆形小块。
 adult_finish: 可加香油、白胡椒或辣椒油。
 substitutions: []
 cook_ingredients:
-  - 贡丸：约350 g
+  - 贡丸或牛筋丸：约350 g，任选一种
   - 水或低盐高汤：4 cups；姜 3片；葱 1根；盐和白胡椒少量

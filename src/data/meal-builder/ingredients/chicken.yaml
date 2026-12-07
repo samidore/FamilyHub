@@ -166,3 +166,17 @@ ingredients:
       section: chicken
       order: 130
     tags: []
+  - id: whole-duck
+    type: ingredient
+    inventory_tracking: counted
+    freezer_behavior: thaw-required
+    inventory_freshness: fifo
+    freshness_priority_days: 3
+    status: candidate
+    name_zh: 整鸭
+    name_en: Whole Duck
+    starter:
+      visible: true
+      section: chicken
+      order: 140
+    tags: []

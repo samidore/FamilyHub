@@ -1,0 +1,44 @@
+id: soy-braised-beef-tendon
+type: recipe
+status: candidate
+name_zh: 卤牛筋
+name_en: Soy-Braised Beef Tendon
+tags: [light-seasoning, non-spicy-base, braised, instant-pot, advance-start]
+fit_score: 4
+primary_role: protein
+main_protein_category: beef
+main_protein_ingredient_ids: [beef-tendon]
+supporting_protein_ingredient_ids: []
+vegetable_ingredient_ids: []
+meal_contribution: { protein: 0.5, vegetable: 0, staple: 0 }
+child_coverage: { protein: false, vegetable: false }
+integral_staple_ingredient_ids: []
+recommended_staple_ingredient_ids: [rice]
+active_minutes: 15–25
+meal_window_minutes: 120 分钟
+elapsed_minutes: 120 分钟
+advance_start_required: true
+equipment: [9-quart Instant Pot]
+burner_plan: Pressure-braise in the Instant Pot until fully tender; rest in the braising liquid.
+child_suitable: conditional
+child_texture: 牛筋以胶原和弹性口感为主，不作为孩子的软蛋白。
+spicy_in_base: false
+deep_fried: false
+salt_level: light
+oil_level: light
+servings: 3
+detail_level: cookable
+ingredients:
+  - ingredient_id: beef-tendon
+    role: main-protein
+cook_ingredients:
+  - 牛筋：约500–700 g，切成大段
+  - 水：3 cups；生抽2 Tbsp；老抽1 tsp；绍兴酒1 Tbsp；冰糖1 tsp；姜5片；葱2段；八角1个；桂皮1小段
+steps:
+  - 牛筋冷水入锅，Instant Pot Sauté 煮开焯5分钟，倒掉焯水并冲净牛筋。
+  - 加清水、姜葱及卤料，锁盖 High Pressure 55分钟，自然泄压20分钟。
+  - 检查牛筋是否能用筷子轻松穿透且没有硬芯；若仍硬，再加压10–15分钟，自然泄压10分钟后复查。
+  - 卤汁尝味后按需略调，关火浸15分钟；捞出切小块热吃。若需冷食，分装浅盒尽快冷藏，冷透后切片。
+child_serving: 本菜不计 Child Protein，避免给幼儿弹性大块牛筋，另配软蛋白。
+adult_finish: 可在成人碟加入香醋、香油或辣椒油。
+substitutions: []

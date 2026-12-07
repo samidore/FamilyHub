@@ -224,3 +224,29 @@ ingredients:
       section: beef
       order: 160
     tags: []
+  - id: beef-tendon
+    type: ingredient
+    inventory_tracking: counted
+    freezer_behavior: thaw-required
+    inventory_freshness: fifo
+    freshness_priority_days: 3
+    status: candidate
+    name_zh: 牛筋
+    name_en: Beef Tendon
+    starter:
+      visible: true
+      section: beef
+      order: 170
+    tags: []
+  - id: beef-tendon-balls
+    type: ingredient
+    inventory_tracking: counted
+    freezer_behavior: thaw-required
+    status: candidate
+    name_zh: 牛筋丸
+    name_en: Beef Tendon Balls
+    starter:
+      visible: true
+      section: beef
+      order: 180
+    tags: [processed, supporting-only]
