@@ -1,0 +1,749 @@
+[
+  {
+    "id": "kiddie-academy-fair-lawn",
+    "name": "Kiddie Academy of Fair Lawn",
+    "address": "16-00 Pollitt Drive, Fair Lawn, NJ 07410",
+    "phone": "201-773-1616",
+    "verifiedDate": "2026-12-06",
+    "driveMinutes": null,
+    "halfDay": {
+      "status": "not-offered",
+      "minAgeMonths": null,
+      "schedule": null,
+      "notes": "直接反馈的运营政策，未见官网公开说明；需要向分校复核。"
+    },
+    "camera": {
+      "status": "live",
+      "notes": "分校官网说明所有教室有家长可观看的流媒体；登录时限、费用和室外覆盖仍待确认。"
+    },
+    "activities": "2岁 Early Preschool；Life Essentials 涵盖语言、科学、数学、社交情绪和创造性发展（官网课程描述）。",
+    "teachers": null,
+    "indoorFacilities": null,
+    "outdoorFacilities": null,
+    "nutrition": null,
+    "care": null,
+    "screenUse": null,
+    "tuition": null,
+    "availability": null,
+    "reviews": null,
+    "licensing": {
+      "id": "CCC116478",
+      "capacity": 146,
+      "status": "listed",
+      "inspectionStatus": "unknown",
+      "notes": "州目录列出执照；具体检查及整改情况未取得。"
+    },
+    "sources": [
+      {
+        "label": "分校官网",
+        "url": "https://kiddieacademy.com/academies/fair-lawn/",
+        "kind": "provider"
+      },
+      {
+        "label": "分校介绍与摄像头说明",
+        "url": "https://kiddieacademy.com/academies/fair-lawn/about-us/",
+        "kind": "provider"
+      },
+      {
+        "label": "NJ 官方机构记录",
+        "url": "https://www.childcarenj.gov/providerdetails.aspx?licenseNumber=CCC116478&uniqueProgramID=802613",
+        "kind": "regulator"
+      }
+    ]
+  },
+  {
+    "id": "tender-years-infant-care",
+    "name": "Tender Years Infant Care, LLC",
+    "address": "2-61 Saddle River Rd, Fair Lawn, NJ 07410",
+    "phone": "201-796-8686",
+    "verifiedDate": "2026-12-06",
+    "driveMinutes": null,
+    "halfDay": {
+      "status": "unknown",
+      "minAgeMonths": null,
+      "schedule": null,
+      "notes": null
+    },
+    "camera": {
+      "status": "unknown",
+      "notes": null
+    },
+    "activities": null,
+    "teachers": null,
+    "indoorFacilities": null,
+    "outdoorFacilities": null,
+    "nutrition": null,
+    "care": null,
+    "screenUse": null,
+    "tuition": null,
+    "availability": null,
+    "reviews": null,
+    "licensing": {
+      "id": "02TEN0001",
+      "capacity": 45,
+      "status": "listed",
+      "inspectionStatus": "unknown",
+      "notes": "州目录列出1–4岁、周一至周五7:30–18:00；不是相邻 Preschool 的同一执照。"
+    },
+    "sources": [
+      {
+        "label": "NJ 官方机构记录",
+        "url": "https://www.childcarenj.gov/providerdetails.aspx?licenseNumber=02TEN0001&uniqueProgramID=704208",
+        "kind": "regulator"
+      }
+    ]
+  },
+  {
+    "id": "tender-years-preschool",
+    "name": "Tender Years Preschool, LLC",
+    "address": "2-65 Saddle River Rd, Fair Lawn, NJ 07410",
+    "phone": "201-796-8686",
+    "verifiedDate": "2026-12-06",
+    "driveMinutes": null,
+    "halfDay": {
+      "status": "unknown",
+      "minAgeMonths": null,
+      "schedule": null,
+      "notes": "第三方目录称可 part-time，具体年龄、半日时段未确认。"
+    },
+    "camera": {
+      "status": "unknown",
+      "notes": null
+    },
+    "activities": null,
+    "teachers": null,
+    "indoorFacilities": null,
+    "outdoorFacilities": null,
+    "nutrition": null,
+    "care": null,
+    "screenUse": null,
+    "tuition": null,
+    "availability": null,
+    "reviews": null,
+    "licensing": {
+      "id": "02TEN0006",
+      "capacity": null,
+      "status": "third-party-listed",
+      "inspectionStatus": "needs-review",
+      "notes": "第三方转载历史检查记录有多项违规；需逐项核对 NJ 官方原始报告、整改及最新状态；不要用转载数量直接认定现状。"
+    },
+    "sources": [
+      {
+        "label": "第三方监管记录转载",
+        "url": "https://checkedcare.com/nj/childcare/fair-lawn/tender-years-preschool-llc-02TEN0006/",
+        "kind": "directory"
+      },
+      {
+        "label": "第三方项目目录",
+        "url": "https://childcarecenter.us/provider_detail/tender_years_preschool_llc_fair_lawn_nj",
+        "kind": "directory"
+      }
+    ]
+  },
+  {
+    "id": "lightbridge-fair-lawn",
+    "name": "Lightbridge Academy — Fair Lawn",
+    "address": "22-50 Maple Ave, Fair Lawn, NJ 07410",
+    "phone": "475-290-6344",
+    "verifiedDate": "2026-12-06",
+    "driveMinutes": null,
+    "halfDay": {
+      "status": "unknown",
+      "minAgeMonths": null,
+      "schedule": null,
+      "notes": null
+    },
+    "camera": {
+      "status": "live",
+      "notes": "分校官网 ParentView 可实时观看；全程权限、收费、两岁班和半日班的权限待确认。"
+    },
+    "activities": "分校提供 Toddler、Preschool 等；课程介绍包括 STREAM、社交和语言发展。",
+    "teachers": null,
+    "indoorFacilities": null,
+    "outdoorFacilities": null,
+    "nutrition": null,
+    "care": null,
+    "screenUse": "Preschool 页面说明使用互动白板和科技桌；两岁班使用频率未知。",
+    "tuition": null,
+    "availability": null,
+    "reviews": null,
+    "licensing": {
+      "id": null,
+      "capacity": null,
+      "status": "unknown",
+      "inspectionStatus": "unknown",
+      "notes": null
+    },
+    "sources": [
+      {
+        "label": "分校官网",
+        "url": "https://lightbridgeacademy.com/fair-lawn-nj/",
+        "kind": "provider"
+      },
+      {
+        "label": "分校课程与直播政策",
+        "url": "https://lightbridgeacademy.com/fair-lawn-nj/programs/preschool/",
+        "kind": "provider"
+      },
+      {
+        "label": "分校技术及课程介绍",
+        "url": "https://lightbridgeacademy.com/fair-lawn-nj/why-us/",
+        "kind": "provider"
+      }
+    ]
+  },
+  {
+    "id": "lightbridge-paramus",
+    "name": "Lightbridge Academy — Paramus",
+    "address": "45 Eisenhower Dr #150, Paramus, NJ 07652",
+    "phone": "862-278-2746",
+    "verifiedDate": "2026-12-06",
+    "driveMinutes": null,
+    "halfDay": {
+      "status": "unknown",
+      "minAgeMonths": null,
+      "schedule": null,
+      "notes": null
+    },
+    "camera": {
+      "status": "live",
+      "notes": "分校官网宣传实时视频；具体观看限制、费用及半日班权限待核实。"
+    },
+    "activities": "官网描述 Seedlings 课程，实际两岁班日程未知。",
+    "teachers": null,
+    "indoorFacilities": null,
+    "outdoorFacilities": null,
+    "nutrition": null,
+    "care": null,
+    "screenUse": null,
+    "tuition": null,
+    "availability": null,
+    "reviews": null,
+    "licensing": {
+      "id": null,
+      "capacity": null,
+      "status": "unknown",
+      "inspectionStatus": "unknown",
+      "notes": null
+    },
+    "sources": [
+      {
+        "label": "分校官网",
+        "url": "https://lightbridgeacademy.com/paramus-nj/",
+        "kind": "provider"
+      }
+    ]
+  },
+  {
+    "id": "learning-experience-fair-lawn",
+    "name": "The Learning Experience — Fair Lawn",
+    "address": "15-22 Fair Lawn Ave, Fair Lawn, NJ 07410",
+    "phone": "201-509-8834",
+    "verifiedDate": "2026-12-06",
+    "driveMinutes": null,
+    "halfDay": {
+      "status": "unknown",
+      "minAgeMonths": null,
+      "schedule": null,
+      "notes": null
+    },
+    "camera": {
+      "status": "staff-live-parent-unknown",
+      "notes": "分校 FAQ 说明工作人员可看实时安全监控；未确认家长能否直播或按请求调阅。"
+    },
+    "activities": null,
+    "teachers": "分校称符合或超过州师生比例要求、员工 CPR/急救认证；实际比例及人员稳定性未知。",
+    "indoorFacilities": "分校 FAQ 称教室设备有清洁流程、空气过滤及门口安保；实际空间与活动区待考察。",
+    "outdoorFacilities": null,
+    "nutrition": "分校 FAQ 称提供上午零食、午餐和下午零食，有营养师审核的五周轮换菜单和素食午餐；具体菜单未取得。自带餐食受限制。",
+    "care": null,
+    "screenUse": null,
+    "tuition": null,
+    "availability": null,
+    "reviews": null,
+    "licensing": {
+      "id": null,
+      "capacity": null,
+      "status": "unknown",
+      "inspectionStatus": "unknown",
+      "notes": null
+    },
+    "sources": [
+      {
+        "label": "分校 FAQ（餐食、监控、人员）",
+        "url": "https://thelearningexperience.com/centers/fair-lawn/faqs/",
+        "kind": "provider"
+      }
+    ]
+  },
+  {
+    "id": "sapling-school-fair-lawn",
+    "name": "The Sapling School of Fair Lawn",
+    "address": "35-02 Broadway, Fair Lawn, NJ 07410",
+    "phone": "201-797-0062",
+    "verifiedDate": "2026-12-06",
+    "driveMinutes": null,
+    "halfDay": {
+      "status": "unknown",
+      "minAgeMonths": null,
+      "schedule": null,
+      "notes": "分校公开介绍全天项目；未明确拒绝半日班。"
+    },
+    "camera": {
+      "status": "unknown",
+      "notes": null
+    },
+    "activities": "按年龄和兴趣安排游戏、教师指导及独立探索。",
+    "teachers": null,
+    "indoorFacilities": null,
+    "outdoorFacilities": null,
+    "nutrition": null,
+    "care": null,
+    "screenUse": null,
+    "tuition": null,
+    "availability": null,
+    "reviews": null,
+    "licensing": {
+      "id": "CCC117695",
+      "capacity": 186,
+      "status": "listed",
+      "inspectionStatus": "unknown",
+      "notes": null
+    },
+    "sources": [
+      {
+        "label": "分校官网",
+        "url": "https://thesaplingschool.com/locations/fair-lawn",
+        "kind": "provider"
+      },
+      {
+        "label": "NJ 官方机构记录",
+        "url": "https://www.childcarenj.gov/providerdetails.aspx?licenseNumber=CCC117695&uniqueProgramID=803923",
+        "kind": "regulator"
+      }
+    ]
+  },
+  {
+    "id": "evergreen-academy",
+    "name": "Evergreen Academy",
+    "address": "4-24 Saddle River Rd, Fair Lawn, NJ 07410",
+    "phone": "551-250-0606",
+    "verifiedDate": "2026-12-06",
+    "driveMinutes": null,
+    "halfDay": {
+      "status": "unknown",
+      "minAgeMonths": null,
+      "schedule": null,
+      "notes": "官网宣传全天学前项目；是否允许上午班待确认。"
+    },
+    "camera": {
+      "status": "unknown",
+      "notes": null
+    },
+    "activities": "官网 Toddler 项目强调感官探索、早期语言和社交。",
+    "teachers": null,
+    "indoorFacilities": null,
+    "outdoorFacilities": null,
+    "nutrition": null,
+    "care": null,
+    "screenUse": null,
+    "tuition": null,
+    "availability": null,
+    "reviews": null,
+    "licensing": {
+      "id": "02LEB0001",
+      "capacity": 48,
+      "status": "listed",
+      "inspectionStatus": "unknown",
+      "notes": null
+    },
+    "sources": [
+      {
+        "label": "招生及课程官网",
+        "url": "https://www.egreenacademy.com/preschool-daycare-enrollment/",
+        "kind": "provider"
+      },
+      {
+        "label": "NJ 官方机构记录",
+        "url": "https://www.childcarenj.gov/providerdetails.aspx?licenseNumber=02LEB0001&uniqueProgramID=700424",
+        "kind": "regulator"
+      }
+    ]
+  },
+  {
+    "id": "indigokid-montessori",
+    "name": "IndigoKid Montessori School",
+    "address": "13-01 Pollitt Drive, Fair Lawn, NJ 07410",
+    "phone": "888-463-4460",
+    "verifiedDate": "2026-12-06",
+    "driveMinutes": null,
+    "halfDay": {
+      "status": "offered",
+      "minAgeMonths": 36,
+      "schedule": "周一至周五 8:30–13:00",
+      "notes": "正式 Montessori 半日项目明确3–6岁；主页2.5岁泛称不等于半日班资格。"
+    },
+    "camera": {
+      "status": "unknown",
+      "notes": null
+    },
+    "activities": "Montessori，英/俄语班选项。",
+    "teachers": null,
+    "indoorFacilities": null,
+    "outdoorFacilities": null,
+    "nutrition": null,
+    "care": "官网列出入学适应期及情绪处理指导。",
+    "screenUse": null,
+    "tuition": "官网半日班标示 $1,100/月、9月至次年6月，$11,000/学年；价格适用学年需确认。",
+    "availability": null,
+    "reviews": null,
+    "licensing": {
+      "id": "190200094",
+      "capacity": 61,
+      "status": "listed",
+      "inspectionStatus": "unknown",
+      "notes": "州目录列出3–4岁。"
+    },
+    "sources": [
+      {
+        "label": "半日项目及学费",
+        "url": "https://www.indigokid.school/en/school/",
+        "kind": "provider"
+      },
+      {
+        "label": "NJ 官方机构记录",
+        "url": "https://www.childcarenj.gov/providerdetails.aspx?licenseNumber=190200094&uniqueProgramID=714591",
+        "kind": "regulator"
+      }
+    ]
+  },
+  {
+    "id": "ridgewood-montessori-school-paramus",
+    "name": "Ridgewood Montessori School",
+    "address": "70 Eisenhower Drive, Paramus, NJ 07652",
+    "phone": "201-845-4356",
+    "verifiedDate": "2026-12-06",
+    "driveMinutes": null,
+    "halfDay": {
+      "status": "offered",
+      "minAgeMonths": 24,
+      "schedule": "8:15–11:15 或 12:15–15:15",
+      "notes": "Stepping Stones 面向2岁至不足3岁；每周天数、空位待确认。"
+    },
+    "camera": {
+      "status": "unknown",
+      "notes": null
+    },
+    "activities": "两岁班官网列出语言、艺术、音乐、感官、生活技能及大肌肉运动。",
+    "teachers": null,
+    "indoorFacilities": "官网描述跳跃、攀爬、平衡、爬行等运动活动，场地及面积待确认。",
+    "outdoorFacilities": null,
+    "nutrition": null,
+    "care": null,
+    "screenUse": null,
+    "tuition": null,
+    "availability": null,
+    "reviews": null,
+    "licensing": {
+      "id": null,
+      "capacity": null,
+      "status": "unknown",
+      "inspectionStatus": "unknown",
+      "notes": null
+    },
+    "sources": [
+      {
+        "label": "两岁班项目及半日时间",
+        "url": "https://www.ridgewoodmontessorischool.com/stepping-stones",
+        "kind": "provider"
+      }
+    ]
+  },
+  {
+    "id": "jj-paramus-day-care",
+    "name": "JJ Paramus Day Care",
+    "address": "600 Winters Avenue, Suite B, Paramus, NJ 07652",
+    "phone": "201-500-2951",
+    "verifiedDate": "2026-12-06",
+    "driveMinutes": null,
+    "halfDay": {
+      "status": "offered",
+      "minAgeMonths": 24,
+      "schedule": "周一至周五 7:00–12:00",
+      "notes": "官网明确 Toddler 与 Twos rooms 提供半日；具体班级和出勤天数待确认。"
+    },
+    "camera": {
+      "status": "unknown",
+      "notes": null
+    },
+    "activities": null,
+    "teachers": null,
+    "indoorFacilities": "官网称教室有空气净化和 LED 照明，空间与活动设备待考察。",
+    "outdoorFacilities": null,
+    "nutrition": "官网称现场厨师每日现做午餐、下午零食并含在学费内；实际菜单、半日是否含午餐待确认。",
+    "care": null,
+    "screenUse": null,
+    "tuition": null,
+    "availability": "滚动招生，取决于具体班级空位。",
+    "reviews": null,
+    "licensing": {
+      "id": null,
+      "capacity": null,
+      "status": "unknown",
+      "inspectionStatus": "unknown",
+      "notes": null
+    },
+    "sources": [
+      {
+        "label": "两岁班、半日及餐食",
+        "url": "https://www.paramusdaycare.com/toddler-daycare-paramus-nj/",
+        "kind": "provider"
+      }
+    ]
+  },
+  {
+    "id": "little-ivy-learning-center",
+    "name": "Little Ivy Learning Center",
+    "address": "660 East Glen Avenue, Ridgewood, NJ 07450",
+    "phone": "201-444-0048",
+    "verifiedDate": "2026-12-06",
+    "driveMinutes": null,
+    "halfDay": {
+      "status": "offered",
+      "minAgeMonths": 24,
+      "schedule": "9:00–11:30 或 9:00–12:30",
+      "notes": "官网 PreschoolOnly 覆盖2–3岁；2/3/4/5天视年龄而定。需确认 Junior Nursery 具体时段及空位。"
+    },
+    "camera": {
+      "status": "unknown",
+      "notes": null
+    },
+    "activities": "2–3岁课程含游戏、故事、角色扮演、音乐、运动、自由游戏和户外活动。",
+    "teachers": "官网称小班、固定照护者和低师生比；2–3岁班实际人数比例未核实。",
+    "indoorFacilities": null,
+    "outdoorFacilities": "官网称约4,000平方英尺以上 playground、幼儿独立活动区、草地与户外课堂。",
+    "nutrition": null,
+    "care": "官网 Junior Nursery 说明提供如厕训练和电子日常报告。",
+    "screenUse": null,
+    "tuition": null,
+    "availability": null,
+    "reviews": null,
+    "licensing": {
+      "id": null,
+      "capacity": null,
+      "status": "unknown",
+      "inspectionStatus": "unknown",
+      "notes": null
+    },
+    "sources": [
+      {
+        "label": "半日项目时间",
+        "url": "https://www.mylittleivy.com/programoptions.html",
+        "kind": "provider"
+      },
+      {
+        "label": "两岁班课程",
+        "url": "https://www.mylittleivy.com/ourprograms/juniornurseryprogram.html",
+        "kind": "provider"
+      },
+      {
+        "label": "设施及户外活动",
+        "url": "https://www.mylittleivy.com/ourphilosophy.html",
+        "kind": "provider"
+      },
+      {
+        "label": "校址",
+        "url": "https://www.mylittleivy.com/findinglittleivy.html",
+        "kind": "provider"
+      }
+    ]
+  },
+  {
+    "id": "first-pres-nursery-ridgewood",
+    "name": "First Presbyterian Nursery School of Ridgewood",
+    "address": "722 E Ridgewood Ave, Ridgewood, NJ 07450",
+    "phone": "201-445-2552",
+    "verifiedDate": "2026-12-06",
+    "driveMinutes": null,
+    "halfDay": {
+      "status": "offered",
+      "minAgeMonths": 30,
+      "schedule": "9:00–11:30；每周3天 M/W/F 或5天",
+      "notes": "满2.5岁后可报名 Two's Class；空位待确认。"
+    },
+    "camera": {
+      "status": "unknown",
+      "notes": null
+    },
+    "activities": null,
+    "teachers": null,
+    "indoorFacilities": null,
+    "outdoorFacilities": null,
+    "nutrition": null,
+    "care": null,
+    "screenUse": null,
+    "tuition": null,
+    "availability": null,
+    "reviews": null,
+    "licensing": {
+      "id": null,
+      "capacity": null,
+      "status": "unknown",
+      "inspectionStatus": "unknown",
+      "notes": null
+    },
+    "sources": [
+      {
+        "label": "学校官网及班级安排",
+        "url": "https://www.fpnsr.com/",
+        "kind": "provider"
+      }
+    ]
+  },
+  {
+    "id": "glen-rock-coop",
+    "name": "Glen Rock Cooperative Nursery School",
+    "address": "354 Rock Rd, Glen Rock, NJ 07452",
+    "phone": "201-652-1228",
+    "verifiedDate": "2026-12-06",
+    "driveMinutes": null,
+    "halfDay": {
+      "status": "offered",
+      "minAgeMonths": 30,
+      "schedule": "周二、周四 8:45–11:30；可延至12:30",
+      "notes": "2.5–3岁班；每年约4次家长共同参与课堂，官网 FAQ 有$500 opt-out；18–30个月 Toddler & Me 必须家长陪同，不是 drop-off。"
+    },
+    "camera": {
+      "status": "unknown",
+      "notes": null
+    },
+    "activities": "Play-based，社交、沟通、创造性游戏、手工；2.5岁班之外的专项活动不要自动归入两岁班。",
+    "teachers": null,
+    "indoorFacilities": null,
+    "outdoorFacilities": null,
+    "nutrition": "Lunch & Play 可自带无坚果午餐或订购热餐；实际菜单未知。",
+    "care": null,
+    "screenUse": null,
+    "tuition": null,
+    "availability": null,
+    "reviews": null,
+    "licensing": {
+      "id": null,
+      "capacity": null,
+      "status": "unknown",
+      "inspectionStatus": "unknown",
+      "notes": null
+    },
+    "sources": [
+      {
+        "label": "课程和午餐安排",
+        "url": "https://glenrockcoop.org/programs/",
+        "kind": "provider"
+      },
+      {
+        "label": "家长参与与安全 FAQ",
+        "url": "https://glenrockcoop.org/f-a-q/",
+        "kind": "provider"
+      },
+      {
+        "label": "校址",
+        "url": "https://glenrockcoop.org/contact/",
+        "kind": "provider"
+      }
+    ]
+  },
+  {
+    "id": "friends-neighborhood-nature-school",
+    "name": "Friends Neighborhood Nature School",
+    "address": "224 Highwood Ave, Ridgewood, NJ 07450",
+    "phone": null,
+    "verifiedDate": "2026-12-06",
+    "driveMinutes": null,
+    "halfDay": {
+      "status": "offered",
+      "minAgeMonths": 30,
+      "schedule": null,
+      "notes": "2.5–5岁混龄；官网明确半日与隔日选项，半日具体时间待确认。"
+    },
+    "camera": {
+      "status": "unknown",
+      "notes": null
+    },
+    "activities": "自然导向、play-based、户外探索、艺术与协作。",
+    "teachers": "官网公布5:1师生比；混龄班实际教师稳定性待核实。",
+    "indoorFacilities": null,
+    "outdoorFacilities": "官网明确自然与户外是课程核心；独立 playground 面积和雨雪政策待确认。",
+    "nutrition": null,
+    "care": null,
+    "screenUse": null,
+    "tuition": null,
+    "availability": null,
+    "reviews": null,
+    "licensing": {
+      "id": null,
+      "capacity": null,
+      "status": "unknown",
+      "inspectionStatus": "unknown",
+      "notes": null
+    },
+    "sources": [
+      {
+        "label": "Preschool 课程、年龄、比例及日程",
+        "url": "https://ridgewoodfriends.org/preschool",
+        "kind": "provider"
+      },
+      {
+        "label": "校址及办学背景",
+        "url": "https://ridgewoodfriends.org/about",
+        "kind": "provider"
+      }
+    ]
+  },
+  {
+    "id": "little-crane-montessori",
+    "name": "Little Crane Montessori School",
+    "address": "113 Cottage Place, Ridgewood, NJ 07450",
+    "phone": "201-447-3333",
+    "verifiedDate": "2026-12-06",
+    "driveMinutes": null,
+    "halfDay": {
+      "status": "offered",
+      "minAgeMonths": 30,
+      "schedule": "8:45–11:30；每周3天 Mon/Tue/Wed 或5天",
+      "notes": "2.5–3岁 Stepping Stones；延长班至14:45。"
+    },
+    "camera": {
+      "status": "unknown",
+      "notes": null
+    },
+    "activities": "蒙特梭利生活技能、感官、语言、动作、独立性。",
+    "teachers": null,
+    "indoorFacilities": null,
+    "outdoorFacilities": null,
+    "nutrition": null,
+    "care": "两岁半班强调如厕独立和社交。",
+    "screenUse": null,
+    "tuition": null,
+    "availability": null,
+    "reviews": null,
+    "licensing": {
+      "id": null,
+      "capacity": null,
+      "status": "unknown",
+      "inspectionStatus": "unknown",
+      "notes": null
+    },
+    "sources": [
+      {
+        "label": "Stepping Stones 班级",
+        "url": "https://www.littlecranemontessori.com/programs/stepping-stones",
+        "kind": "provider"
+      },
+      {
+        "label": "校址及电话",
+        "url": "https://www.littlecranemontessori.com/contact-us",
+        "kind": "provider"
+      }
+    ]
+  }
+]
