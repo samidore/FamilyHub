@@ -25,10 +25,11 @@
       "schedule": null
     },
     "camera": {
-      "summary": "Paramus 专属 WatchMeGrow 文件明确提供在园家长查看孩子教室的实时视频；集团 App 说明将权限描述为学年内孩子的 main classroom。具体时段、次数、收费及户外覆盖需确认。",
+      "summary": "Paramus 专属 WatchMeGrow 文件明确提供在园家长查看孩子教室的实时视频；集团 App 说明将权限描述为学年内孩子的 main classroom。具体时段、次数、收费及户外覆盖需确认。 WatchMeGrow 官方说明学校可配置开放时段、摄像头和观看时长；使用同一系统不代表分校设置相同，当前分校的额度与重连规则仍需确认。",
       "sources": [
         "camera",
-        "apps"
+        "apps",
+        "wmg-controls"
       ],
       "status": "parent-live"
     },
@@ -171,6 +172,13 @@
         "label": "NJ 官方牌照、检查报告目录与投诉结论（动态页面）",
         "url": "https://www.childcarenj.gov/providerdetails.aspx?uniqueProgramID=817717&licenseNumber=CCC130588",
         "kind": "regulator",
+        "checkedDate": "2026-12-06"
+      },
+      {
+        "id": "wmg-controls",
+        "label": "WatchMeGrow 官方 · 园方可配置观看权限",
+        "url": "https://watchmegrow.com/solutions/product/family-connect",
+        "kind": "provider",
         "checkedDate": "2026-12-06"
       }
     ]
@@ -979,10 +987,11 @@
       "schedule": null
     },
     "camera": {
-      "summary": "Fair Lawn 分校官网说明每个教室设有 streaming cameras；家长资源页提供 WatchMeGrow 入口。观看时段、费用及户外覆盖未公开明确。",
+      "summary": "Fair Lawn 分校官网说明每个教室设有 streaming cameras；家长资源页提供 WatchMeGrow 入口。观看时段、费用及户外覆盖未公开明确。 WatchMeGrow 官方说明学校可配置开放时段、摄像头和观看时长；使用同一系统不代表分校设置相同，当前分校的额度与重连规则仍需确认。",
       "sources": [
         "ka-about",
-        "ka-resources"
+        "ka-resources",
+        "wmg-controls"
       ],
       "status": "parent-live"
     },
@@ -1138,6 +1147,13 @@
         "label": "NJ 官方牌照、检查报告目录与投诉结论（动态页面）",
         "url": "https://www.childcarenj.gov/providerdetails.aspx?licenseNumber=CCC116478&uniqueProgramID=802613",
         "kind": "regulator",
+        "checkedDate": "2026-12-06"
+      },
+      {
+        "id": "wmg-controls",
+        "label": "WatchMeGrow 官方 · 园方可配置观看权限",
+        "url": "https://watchmegrow.com/solutions/product/family-connect",
+        "kind": "provider",
         "checkedDate": "2026-12-06"
       }
     ]
@@ -2443,8 +2459,8 @@
     "focus": "verify-schedule",
     "assessment": {
       "reason": "分校官方明确家长直播；本分校第三方目录列 AM half-day，是值得核实的上午班线索。",
-      "tradeoff": "半日尚无官方合同支持；目录和官网招生信息也不一致，实际班级空位需要确认。",
-      "nextStep": "先索取 AM 半日的书面时段、年龄和报价，再核对两岁房间人员、菜单与监管记录。"
+      "tradeoff": "半日尚无官方合同支持；直播限手机 App 内的登记教室，不显示操场活动，持续观看与重连规则待确认。实际班级空位也需确认。",
+      "nextStep": "先取得 AM 半日的书面时段、年龄和报价，并演示直播持续观看与重连；再核对两岁房间人员、菜单与检查报告。"
     },
     "halfDay": {
       "summary": "Kinside／UrbanSitter 的本分校页面列 Half day AM；官网只确认每周灵活出勤，尚不能确认当前半日合同、适用年龄和空位。",
@@ -2458,10 +2474,11 @@
       "schedule": "AM 半日线索；具体起止时间待确认"
     },
     "camera": {
-      "summary": "Saddle Brook 分校明确 SproutAbout 提供家长教室 livestreaming；应用说明称权限随孩子所在教室移动。时段、限制和录像调阅仍需核实。",
+      "summary": "Saddle Brook 分校明确提供 SproutAbout 家长教室直播。平台官方 FAQ 说明：仅能在手机 App 观看孩子登记的教室；孩子去操场或公共区域时显示空教室，换班登记可能短暂延迟。单次观看时限、每日额度、重连及分校开放时段未取得明确规则。",
       "sources": [
         "tt-home",
-        "tt-app"
+        "tt-app",
+        "tt-camera-faq"
       ],
       "status": "parent-live"
     },
@@ -2531,7 +2548,7 @@
     "questions": [
       "目录所列 Half day AM 目前还提供吗？适用年龄、具体起止时间、最少天数、费用和入学日期是什么？",
       "学校页面列 2–2.5 岁 1:6、2.5–3 岁 1:10：实际分班标准、最大组人数、老师休息时覆盖是什么？",
-      "家长直播在全部在园时段是否开放，户外或换教室后能看什么？事故录像保存多久及如何申请查看？",
+      "请演示手机端连续观看与重连：单次多久、每天几次或几分钟、超时能否立即重连、午睡及合班时何时开放？官方说明户外时显示空教室，户外日常如何向家长透明说明？",
       "请提供四周实际菜单和上午活动表，说明半日是否包含午餐及两岁儿童可参加哪些另收费项目。",
       "两岁房间主班、助教任职和过去一年更换情况如何？能否观察正常上午和午餐过渡？",
       "能否提供最新执照、近期州检查、投诉调查结论及整改完成文件？"
@@ -2563,6 +2580,13 @@
         "label": "NJ 官方牌照、检查报告目录与投诉结论（动态页面）",
         "url": "https://www.childcarenj.gov/providerdetails.aspx?uniqueProgramID=806609&licenseNumber=02TUT0003",
         "kind": "regulator",
+        "checkedDate": "2026-12-06"
+      },
+      {
+        "id": "tt-camera-faq",
+        "label": "SproutAbout 官方 · 直播范围与手机限制",
+        "url": "https://www.learningcare.com/sproutabout/family-faq/",
+        "kind": "provider",
         "checkedDate": "2026-12-06"
       }
     ]
