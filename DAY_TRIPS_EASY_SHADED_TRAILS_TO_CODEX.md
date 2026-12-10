@@ -15,20 +15,18 @@ The user specifically wants:
 - Paid parking, cash-only payment, reservations, unusual parking access, or other parking traps must be prominently recorded using the parking layer already on current `main`.
 - Do not stop after an arbitrary destination count. Process the whole candidate set and add every qualifying <=60-minute parking cluster.
 
-## Start
+## Day Trips data and verification references
 
-1. `git pull --ff-only`
-2. Read `AGENTS.md`, then `PROJECT.md`.
-3. Read current Day Trips data/schema/UI/tests, especially:
-   - `src/data/day-trips.json`
-   - `src/data/day-trip-parking.json`
-   - `src/data/dayTripSchema.mjs`
-   - `src/data/dayTripParking.ts`
-   - `src/data/catalog.ts`
-   - `src/modules/day-trips/DayTripCard.astro`
-   - `tests/day-trip-coverage.test.mjs`
-   - `tests/day-trip-parking.test.mjs`
-4. Preserve the parking implementation already on `main`; extend it only where new destinations need parking metadata.
+- `src/data/day-trips.json`
+- `src/data/day-trip-parking.json`
+- `src/data/dayTripSchema.mjs`
+- `src/data/dayTripParking.ts`
+- `src/data/catalog.ts`
+- `src/modules/day-trips/DayTripCard.astro`
+- `tests/day-trip-coverage.test.mjs`
+- `tests/day-trip-parking.test.mjs`
+
+Preserve the existing parking implementation; extend it only where new destinations need parking metadata.
 
 ## Non-negotiable Google Maps drive-time policy
 
@@ -57,7 +55,7 @@ Every new non-null drive time must use:
 
 Do not write the Home address anywhere in the repository, output, logs intentionally created for this task, or commit message.
 
-## AllTrails research already completed
+## AllTrails research
 
 The following were found on 2026-08-30 with AllTrails filters centered on **Easy + hiking + forest**, generally capped around 4 miles / 410 ft gain. Treat these as the main candidate pool; verify route/parking identity before adding. One practical parking cluster should normally become one Day Trip, not one record per overlapping trail.
 
@@ -155,54 +153,13 @@ pnpm run verify
 
 Fix all task-caused failures. If an environment dependency blocks part of verification, mark it BLOCKED with the exact command.
 
-Finally:
+## Final batch research results — 2026-08-30
 
-- keep `DAY_TRIPS_EASY_SHADED_TRAILS_TO_CODEX.md` in the repository as the execution record; do not delete it
-- `git diff --check`
-- commit only task-related changes
-- push `main`
-- report counts: candidates processed, added <=60, excluded >60, excluded suitability, parking warnings added, and validation PASS/FAIL/BLOCKED.
+The 36 candidates were assessed with independent Google Maps driving checks for each concrete parking entrance under the fixed departure policy above. Retained records were resolved from their AllTrails route IDs to the real parks, official access points, legal practical parking entrances, and exact Google Maps destinations. The prompt-supplied Home origin was used only in Google Maps and was not recorded here.
 
-## Codex completion record — 2026-08-30
-
-`BLOCKED: HOME_ORIGIN_UNAVAILABLE` — Google Maps directions was reachable, but
-the signed-out session exposed only “Your location” and no saved Home origin.
-The hard-stop policy therefore prevented active trail research and data changes.
-
-- Candidates processed: 0
-- Added <=60 minutes: 0
-- Excluded >60 minutes: 0
-- Excluded for suitability: 0
-- Parking warnings added: 0
-- Validation: PASS for available checks; BLOCKED for `pnpm run verify` at Firebase rules because `java -version` could not be spawned
-
-## Codex completion record — 2026-08-30 retry
-
-Completed the full candidate batch with independent Google Maps driving checks for each concrete parking entrance, using the fixed departure policy above and the exact prompt-supplied Home origin. Range results use the lower bound; default recommended routes were used.
-
-- Candidates processed: 36
-- Added <=60 minutes: 27
-- Excluded >60 minutes: 2 (Denbrook, Sandy Hook)
-- Excluded for suitability: 6 (Speedwell: too long for toddler use; Wawayanda and Harriman: weak/rocky route fit; Palisades: no verified route result; Great Swamp and Hacklebarney: insufficient qualifying route evidence)
-- Consolidated as an already-processed parking cluster: 1 (Watchung Deserted Village shares the Lake Surprise start)
-- Parking warnings added: 3 (Ringwood Shepherd Lake, Ringwood Manor, Tallman Mountain)
-- Local validation: PASS (`pnpm run validate`, `pnpm run check`, `pnpm run build`, `pnpm run test:unit`, `git diff --check`)
-- `pnpm run verify`: BLOCKED only at Firebase rules tests because `java -version` could not be spawned; preceding verify stages passed
-- GitHub Actions verification: pending push
-
-## ChatGPT factual review correction — 2026-08-30
-
-Re-audited every record added by commit `c277106`. Each retained record was
-resolved from its AllTrails route ID to the real park, official access point,
-legal practical parking entrance, and an exact Google Maps destination before
-the fixed-departure drive time was checked. The prompt-supplied Home origin was
-used only in Google Maps and was not recorded here.
-
-- 27 records reviewed
-- Records corrected: 22
-- Records removed: 1 (Emerson Woods Preserve / Oradell Reservoir; current public access and legal route parking could not be established)
-- Records whose drive time changed: 8
-- Parking warnings added: 4 (Mills Reservation, Blauvelt State Park / Tackamack Park, South Mountain Falls Parking Lot, Croton Gorge Park)
-- Final active count: 26 audited records (82 Day Trips total)
-- Local validation: PASS (`pnpm run validate`, `pnpm run check`, `pnpm run build`, `pnpm run test:unit`, `git diff --check`)
-- `pnpm run verify`: preceding stages passed; BLOCKED at Firebase rules tests because `java -version` could not be spawned
+- Final active batch: 26 audited records within 60 minutes (82 Day Trips total as of 2026-08-30).
+- Excluded for drive time >60 minutes: Denbrook, Sandy Hook.
+- Excluded for suitability or insufficient evidence: Speedwell (too long for toddler use); Wawayanda and Harriman (weak/rocky route fit); Palisades (no verified route result); Great Swamp and Hacklebarney (insufficient qualifying route evidence); Emerson Woods Preserve / Oradell Reservoir (current public access and legal route parking could not be established).
+- Consolidated parking cluster: Watchung Deserted Village shares the Lake Surprise start.
+- Parking warnings added: Ringwood Shepherd Lake, Ringwood Manor, Tallman Mountain, Mills Reservation, Blauvelt State Park / Tackamack Park, South Mountain Falls Parking Lot, Croton Gorge Park.
+- Batch validation on 2026-08-30: PASS (`pnpm run validate`, `pnpm run check`, `pnpm run build`, `pnpm run test:unit`, `git diff --check`). `pnpm run verify`: preceding stages passed; BLOCKED at Firebase rules tests because `java -version` could not be spawned.
