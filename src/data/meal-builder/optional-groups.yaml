@@ -167,3 +167,416 @@ optional_groups:
       - ingredient_id: potato
         meal_contribution: { protein: 0, vegetable: 0, staple: 1 }
         checkout_units: 1
+
+  - id: flexible-proteins
+    label_zh: 蛋白质（多选）
+    ingredients:
+      - ingredient_id: whole-pork-tenderloin
+        meal_contribution: { protein: 0.5, vegetable: 0, staple: 0 }
+        checkout_units: 1
+      - ingredient_id: pork-shoulder-chunks
+        meal_contribution: { protein: 0.5, vegetable: 0, staple: 0 }
+        checkout_units: 1
+      - ingredient_id: thin-sliced-pork-belly
+        meal_contribution: { protein: 0.5, vegetable: 0, staple: 0 }
+        checkout_units: 1
+      - ingredient_id: diced-pork-belly
+        meal_contribution: { protein: 0.5, vegetable: 0, staple: 0 }
+        checkout_units: 1
+      - ingredient_id: extra-thin-sliced-pork-belly
+        meal_contribution: { protein: 0.5, vegetable: 0, staple: 0 }
+        checkout_units: 1
+      - ingredient_id: ground-pork
+        meal_contribution: { protein: 0.5, vegetable: 0, staple: 0 }
+        checkout_units: 1
+      - ingredient_id: soft-pork-ribs
+        meal_contribution: { protein: 0.5, vegetable: 0, staple: 0 }
+        checkout_units: 1
+      - ingredient_id: pork-feet
+        meal_contribution: { protein: 0.5, vegetable: 0, staple: 0 }
+        checkout_units: 1
+      - ingredient_id: pork-chops
+        meal_contribution: { protein: 0.5, vegetable: 0, staple: 0 }
+        checkout_units: 1
+      - ingredient_id: pork-liver
+        meal_contribution: { protein: 0.5, vegetable: 0, staple: 0 }
+        checkout_units: 1
+      - ingredient_id: white-oil-sausage
+        meal_contribution: { protein: 0.5, vegetable: 0, staple: 0 }
+        checkout_units: 1
+      - ingredient_id: chinese-sausage
+        meal_contribution: { protein: 0.5, vegetable: 0, staple: 0 }
+        checkout_units: 1
+      - ingredient_id: pork-meatballs
+        meal_contribution: { protein: 0.5, vegetable: 0, staple: 0 }
+        checkout_units: 1
+      - ingredient_id: chicken-thighs
+        meal_contribution: { protein: 0.5, vegetable: 0, staple: 0 }
+        checkout_units: 1
+      - ingredient_id: chicken-breast
+        meal_contribution: { protein: 0.5, vegetable: 0, staple: 0 }
+        checkout_units: 1
+      - ingredient_id: whole-chicken-wings
+        meal_contribution: { protein: 0.5, vegetable: 0, staple: 0 }
+        checkout_units: 1
+      - ingredient_id: party-wings
+        meal_contribution: { protein: 0.5, vegetable: 0, staple: 0 }
+        checkout_units: 1
+      - ingredient_id: chicken-drumsticks
+        meal_contribution: { protein: 0.5, vegetable: 0, staple: 0 }
+        checkout_units: 1
+      - ingredient_id: frozen-chicken-patties
+        meal_contribution: { protein: 0.5, vegetable: 0, staple: 0 }
+        checkout_units: 1
+      - ingredient_id: whole-chicken
+        meal_contribution: { protein: 0.5, vegetable: 0, staple: 0 }
+        checkout_units: 1
+      - ingredient_id: chicken-gizzards
+        meal_contribution: { protein: 0.5, vegetable: 0, staple: 0 }
+        checkout_units: 1
+      - ingredient_id: chicken-hearts
+        meal_contribution: { protein: 0.5, vegetable: 0, staple: 0 }
+        checkout_units: 1
+      - ingredient_id: chicken-liver
+        meal_contribution: { protein: 0.5, vegetable: 0, staple: 0 }
+        checkout_units: 1
+      - ingredient_id: duck-wings
+        meal_contribution: { protein: 0.5, vegetable: 0, staple: 0 }
+        checkout_units: 1
+      - ingredient_id: duck-legs
+        meal_contribution: { protein: 0.5, vegetable: 0, staple: 0 }
+        checkout_units: 1
+      - ingredient_id: whole-duck
+        meal_contribution: { protein: 0.5, vegetable: 0, staple: 0 }
+        checkout_units: 1
+      - ingredient_id: whole-beef-brisket
+        meal_contribution: { protein: 0.5, vegetable: 0, staple: 0 }
+        checkout_units: 1
+      - ingredient_id: sliced-beef-brisket
+        meal_contribution: { protein: 0.5, vegetable: 0, staple: 0 }
+        checkout_units: 1
+      - ingredient_id: hot-pot-beef-slices
+        meal_contribution: { protein: 0.5, vegetable: 0, staple: 0 }
+        checkout_units: 1
+      - ingredient_id: beef-shank
+        meal_contribution: { protein: 0.5, vegetable: 0, staple: 0 }
+        checkout_units: 1
+      - ingredient_id: chuck-roast
+        meal_contribution: { protein: 0.5, vegetable: 0, staple: 0 }
+        checkout_units: 1
+      - ingredient_id: oxtail
+        meal_contribution: { protein: 0.5, vegetable: 0, staple: 0 }
+        checkout_units: 1
+      - ingredient_id: cross-cut-beef-short-ribs
+        meal_contribution: { protein: 0.5, vegetable: 0, staple: 0 }
+        checkout_units: 1
+      - ingredient_id: ground-beef
+        meal_contribution: { protein: 0.5, vegetable: 0, staple: 0 }
+        checkout_units: 1
+      - ingredient_id: frozen-beef-patties
+        meal_contribution: { protein: 0.5, vegetable: 0, staple: 0 }
+        checkout_units: 1
+      - ingredient_id: beef-rib-fingers
+        meal_contribution: { protein: 0.5, vegetable: 0, staple: 0 }
+        checkout_units: 1
+      - ingredient_id: flat-iron-steak
+        meal_contribution: { protein: 0.5, vegetable: 0, staple: 0 }
+        checkout_units: 1
+      - ingredient_id: denver-steak
+        meal_contribution: { protein: 0.5, vegetable: 0, staple: 0 }
+        checkout_units: 1
+      - ingredient_id: boneless-beef-short-ribs
+        meal_contribution: { protein: 0.5, vegetable: 0, staple: 0 }
+        checkout_units: 1
+      - ingredient_id: beef-steak
+        meal_contribution: { protein: 0.5, vegetable: 0, staple: 0 }
+        checkout_units: 1
+      - ingredient_id: beef-skirt-steak
+        meal_contribution: { protein: 0.5, vegetable: 0, staple: 0 }
+        checkout_units: 1
+      - ingredient_id: beef-tongue-slices
+        meal_contribution: { protein: 0.5, vegetable: 0, staple: 0 }
+        checkout_units: 1
+      - ingredient_id: beef-tendon
+        meal_contribution: { protein: 0.5, vegetable: 0, staple: 0 }
+        checkout_units: 1
+      - ingredient_id: beef-tendon-balls
+        meal_contribution: { protein: 0.5, vegetable: 0, staple: 0 }
+        checkout_units: 1
+      - ingredient_id: hot-pot-lamb-slices
+        meal_contribution: { protein: 0.5, vegetable: 0, staple: 0 }
+        checkout_units: 1
+      - ingredient_id: lamb-shoulder-chunks
+        meal_contribution: { protein: 0.5, vegetable: 0, staple: 0 }
+        checkout_units: 1
+      - ingredient_id: lamb-leg-chunks
+        meal_contribution: { protein: 0.5, vegetable: 0, staple: 0 }
+        checkout_units: 1
+      - ingredient_id: ground-lamb
+        meal_contribution: { protein: 0.5, vegetable: 0, staple: 0 }
+        checkout_units: 1
+      - ingredient_id: bone-in-lamb-chops
+        meal_contribution: { protein: 0.5, vegetable: 0, staple: 0 }
+        checkout_units: 1
+      - ingredient_id: boneless-lamb-chops
+        meal_contribution: { protein: 0.5, vegetable: 0, staple: 0 }
+        checkout_units: 1
+      - ingredient_id: lamb-shanks
+        meal_contribution: { protein: 0.5, vegetable: 0, staple: 0 }
+        checkout_units: 1
+      - ingredient_id: lamb-riblets
+        meal_contribution: { protein: 0.5, vegetable: 0, staple: 0 }
+        checkout_units: 1
+      - ingredient_id: skin-on-bone-in-goat-pieces
+        meal_contribution: { protein: 0.5, vegetable: 0, staple: 0 }
+        checkout_units: 1
+      - ingredient_id: lamb-spine-sections
+        meal_contribution: { protein: 0.5, vegetable: 0, staple: 0 }
+        checkout_units: 1
+      - ingredient_id: salmon
+        meal_contribution: { protein: 0.5, vegetable: 0, staple: 0 }
+        checkout_units: 1
+      - ingredient_id: chilean-sea-bass
+        meal_contribution: { protein: 0.5, vegetable: 0, staple: 0 }
+        checkout_units: 1
+      - ingredient_id: live-freshwater-bass
+        meal_contribution: { protein: 0.5, vegetable: 0, staple: 0 }
+        checkout_units: 1
+      - ingredient_id: branzino
+        meal_contribution: { protein: 0.5, vegetable: 0, staple: 0 }
+        checkout_units: 1
+      - ingredient_id: sablefish
+        meal_contribution: { protein: 0.5, vegetable: 0, staple: 0 }
+        checkout_units: 1
+      - ingredient_id: halibut
+        meal_contribution: { protein: 0.5, vegetable: 0, staple: 0 }
+        checkout_units: 1
+      - ingredient_id: black-sea-bass
+        meal_contribution: { protein: 0.5, vegetable: 0, staple: 0 }
+        checkout_units: 1
+      - ingredient_id: grouper
+        meal_contribution: { protein: 0.5, vegetable: 0, staple: 0 }
+        checkout_units: 1
+      - ingredient_id: fish-fillets
+        meal_contribution: { protein: 0.5, vegetable: 0, staple: 0 }
+        checkout_units: 1
+      - ingredient_id: peeled-shrimp
+        meal_contribution: { protein: 0.5, vegetable: 0, staple: 0 }
+        checkout_units: 1
+      - ingredient_id: shell-on-shrimp
+        meal_contribution: { protein: 0.5, vegetable: 0, staple: 0 }
+        checkout_units: 1
+      - ingredient_id: scallops
+        meal_contribution: { protein: 0.5, vegetable: 0, staple: 0 }
+        checkout_units: 1
+      - ingredient_id: squid
+        meal_contribution: { protein: 0.5, vegetable: 0, staple: 0 }
+        checkout_units: 1
+      - ingredient_id: oysters
+        meal_contribution: { protein: 0.5, vegetable: 0, staple: 0 }
+        checkout_units: 1
+      - ingredient_id: mussel-meat
+        meal_contribution: { protein: 0.5, vegetable: 0, staple: 0 }
+        checkout_units: 1
+      - ingredient_id: shrimp-paste
+        meal_contribution: { protein: 0.5, vegetable: 0, staple: 0 }
+        checkout_units: 1
+      - ingredient_id: fish-paste
+        meal_contribution: { protein: 0.5, vegetable: 0, staple: 0 }
+        checkout_units: 1
+      - ingredient_id: fish-balls
+        meal_contribution: { protein: 0.5, vegetable: 0, staple: 0 }
+        checkout_units: 1
+      - ingredient_id: assorted-seafood-balls
+        meal_contribution: { protein: 0.5, vegetable: 0, staple: 0 }
+        checkout_units: 1
+      - ingredient_id: tofu-skin-knots
+        meal_contribution: { protein: 0.5, vegetable: 0, staple: 0 }
+        checkout_units: 1
+      - ingredient_id: eggs
+        meal_contribution: { protein: 0.5, vegetable: 0, staple: 0 }
+        checkout_units: 1
+      - ingredient_id: soft-tofu
+        meal_contribution: { protein: 0.5, vegetable: 0, staple: 0 }
+        checkout_units: 1
+      - ingredient_id: firm-tofu
+        meal_contribution: { protein: 0.5, vegetable: 0, staple: 0 }
+        checkout_units: 1
+      - ingredient_id: egg-tofu
+        meal_contribution: { protein: 0.5, vegetable: 0, staple: 0 }
+        checkout_units: 1
+      - ingredient_id: pressed-tofu
+        meal_contribution: { protein: 0.5, vegetable: 0, staple: 0 }
+        checkout_units: 1
+      - ingredient_id: tofu-sheets
+        meal_contribution: { protein: 0.5, vegetable: 0, staple: 0 }
+        checkout_units: 1
+      - ingredient_id: dried-yuba-sticks
+        meal_contribution: { protein: 0.5, vegetable: 0, staple: 0 }
+        checkout_units: 1
+      - ingredient_id: fried-tofu-puffs
+        meal_contribution: { protein: 0.5, vegetable: 0, staple: 0 }
+        checkout_units: 1
+
+  - id: flexible-nonproteins
+    label_zh: 蔬菜、菌菇等（多选）
+    ingredients:
+      - ingredient_id: baby-napa-cabbage
+        meal_contribution: { protein: 0, vegetable: 1, staple: 0 }
+        checkout_units: 1
+      - ingredient_id: napa-cabbage
+        meal_contribution: { protein: 0, vegetable: 1, staple: 0 }
+        checkout_units: 1
+      - ingredient_id: chinese-greens
+        meal_contribution: { protein: 0, vegetable: 1, staple: 0 }
+        checkout_units: 1
+      - ingredient_id: spinach
+        meal_contribution: { protein: 0, vegetable: 1, staple: 0 }
+        checkout_units: 1
+      - ingredient_id: lettuce
+        meal_contribution: { protein: 0, vegetable: 1, staple: 0 }
+        checkout_units: 1
+      - ingredient_id: youmai-cai
+        meal_contribution: { protein: 0, vegetable: 1, staple: 0 }
+        checkout_units: 1
+      - ingredient_id: choy-sum
+        meal_contribution: { protein: 0, vegetable: 1, staple: 0 }
+        checkout_units: 1
+      - ingredient_id: gai-lan
+        meal_contribution: { protein: 0, vegetable: 1, staple: 0 }
+        checkout_units: 1
+      - ingredient_id: water-spinach
+        meal_contribution: { protein: 0, vegetable: 1, staple: 0 }
+        checkout_units: 1
+      - ingredient_id: sweet-potato-leaves
+        meal_contribution: { protein: 0, vegetable: 1, staple: 0 }
+        checkout_units: 1
+      - ingredient_id: pea-shoots
+        meal_contribution: { protein: 0, vegetable: 1, staple: 0 }
+        checkout_units: 1
+      - ingredient_id: amaranth-greens
+        meal_contribution: { protein: 0, vegetable: 1, staple: 0 }
+        checkout_units: 1
+      - ingredient_id: tong-hao
+        meal_contribution: { protein: 0, vegetable: 1, staple: 0 }
+        checkout_units: 1
+      - ingredient_id: mustard-greens
+        meal_contribution: { protein: 0, vegetable: 1, staple: 0 }
+        checkout_units: 1
+      - ingredient_id: frozen-shepherds-purse
+        meal_contribution: { protein: 0, vegetable: 1, staple: 0 }
+        checkout_units: 1
+      - ingredient_id: broccoli
+        meal_contribution: { protein: 0, vegetable: 1, staple: 0 }
+        checkout_units: 1
+      - ingredient_id: cauliflower
+        meal_contribution: { protein: 0, vegetable: 1, staple: 0 }
+        checkout_units: 1
+      - ingredient_id: green-cabbage
+        meal_contribution: { protein: 0, vegetable: 1, staple: 0 }
+        checkout_units: 1
+      - ingredient_id: winter-melon
+        meal_contribution: { protein: 0, vegetable: 1, staple: 0 }
+        checkout_units: 1
+      - ingredient_id: luffa
+        meal_contribution: { protein: 0, vegetable: 1, staple: 0 }
+        checkout_units: 1
+      - ingredient_id: zucchini
+        meal_contribution: { protein: 0, vegetable: 1, staple: 0 }
+        checkout_units: 1
+      - ingredient_id: cucumber
+        meal_contribution: { protein: 0, vegetable: 1, staple: 0 }
+        checkout_units: 1
+      - ingredient_id: bitter-melon
+        meal_contribution: { protein: 0, vegetable: 1, staple: 0 }
+        checkout_units: 1
+      - ingredient_id: tomato
+        meal_contribution: { protein: 0, vegetable: 1, staple: 0 }
+        checkout_units: 1
+      - ingredient_id: eggplant
+        meal_contribution: { protein: 0, vegetable: 1, staple: 0 }
+        checkout_units: 1
+      - ingredient_id: bell-pepper
+        meal_contribution: { protein: 0, vegetable: 1, staple: 0 }
+        checkout_units: 1
+      - ingredient_id: carrot
+        meal_contribution: { protein: 0, vegetable: 1, staple: 0 }
+        checkout_units: 1
+      - ingredient_id: daikon
+        meal_contribution: { protein: 0, vegetable: 1, staple: 0 }
+        checkout_units: 1
+      - ingredient_id: chinese-yam
+        meal_contribution: { protein: 0, vegetable: 1, staple: 0 }
+        checkout_units: 1
+      - ingredient_id: celtuce
+        meal_contribution: { protein: 0, vegetable: 1, staple: 0 }
+        checkout_units: 1
+      - ingredient_id: water-chestnuts
+        meal_contribution: { protein: 0, vegetable: 1, staple: 0 }
+        checkout_units: 1
+      - ingredient_id: sugar-snap-peas
+        meal_contribution: { protein: 0, vegetable: 1, staple: 0 }
+        checkout_units: 1
+      - ingredient_id: frozen-shelled-edamame
+        meal_contribution: { protein: 0, vegetable: 1, staple: 0 }
+        checkout_units: 1
+      - ingredient_id: frozen-green-peas
+        meal_contribution: { protein: 0, vegetable: 1, staple: 0 }
+        checkout_units: 1
+      - ingredient_id: yellow-chives
+        meal_contribution: { protein: 0, vegetable: 1, staple: 0 }
+        checkout_units: 1
+      - ingredient_id: garlic-chives
+        meal_contribution: { protein: 0, vegetable: 1, staple: 0 }
+        checkout_units: 1
+      - ingredient_id: chinese-celery
+        meal_contribution: { protein: 0, vegetable: 1, staple: 0 }
+        checkout_units: 1
+      - ingredient_id: celery
+        meal_contribution: { protein: 0, vegetable: 1, staple: 0 }
+        checkout_units: 1
+      - ingredient_id: onion
+        meal_contribution: { protein: 0, vegetable: 1, staple: 0 }
+        checkout_units: 1
+      - ingredient_id: garlic-scapes
+        meal_contribution: { protein: 0, vegetable: 1, staple: 0 }
+        checkout_units: 1
+      - ingredient_id: bean-sprouts
+        meal_contribution: { protein: 0, vegetable: 1, staple: 0 }
+        checkout_units: 1
+      - ingredient_id: king-oyster-mushrooms
+        meal_contribution: { protein: 0, vegetable: 1, staple: 0 }
+        checkout_units: 1
+      - ingredient_id: button-cremini-mushrooms
+        meal_contribution: { protein: 0, vegetable: 1, staple: 0 }
+        checkout_units: 1
+      - ingredient_id: fresh-shiitake
+        meal_contribution: { protein: 0, vegetable: 1, staple: 0 }
+        checkout_units: 1
+      - ingredient_id: fresh-mixed-mushrooms
+        meal_contribution: { protein: 0, vegetable: 1, staple: 0 }
+        checkout_units: 1
+      - ingredient_id: enoki-mushrooms
+        meal_contribution: { protein: 0, vegetable: 1, staple: 0 }
+        checkout_units: 1
+      - ingredient_id: fresh-wood-ear-mushrooms
+        meal_contribution: { protein: 0, vegetable: 1, staple: 0 }
+        checkout_units: 1
+      - ingredient_id: potato
+        meal_contribution: { protein: 0, vegetable: 0, staple: 1 }
+        checkout_units: 1
+      - ingredient_id: sweet-potato
+        meal_contribution: { protein: 0, vegetable: 0, staple: 1 }
+        checkout_units: 1
+      - ingredient_id: taro
+        meal_contribution: { protein: 0, vegetable: 0, staple: 1 }
+        checkout_units: 1
+      - ingredient_id: lotus-root
+        meal_contribution: { protein: 0, vegetable: 1, staple: 0 }
+        checkout_units: 1
+      - ingredient_id: kabocha-squash
+        meal_contribution: { protein: 0, vegetable: 0, staple: 1 }
+        checkout_units: 1
+      - ingredient_id: corn
+        meal_contribution: { protein: 0, vegetable: 1, staple: 0 }
+        checkout_units: 1

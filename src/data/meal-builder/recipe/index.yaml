@@ -1,4 +1,6 @@
 categories:
+  - id: flexible
+    directory: flexible
   - id: pork
     directory: pork
   - id: chicken

@@ -49,7 +49,7 @@ export function buildCoverageReport(files, parse = parseYaml) {
     for (const id of required) {
       const row = lookup(id);
       row.required_in.push(reference);
-      if (requirements.length === 1) row.standalone.push(reference);
+      if (requirements.length === 1 && !recipe.tags?.includes('requires-optional-ingredient')) row.standalone.push(reference);
     }
     const optional = new Set();
     for (const id of recipe.optional_groups ?? []) {

@@ -1,0 +1,47 @@
+id: flexible-one-pot-stew
+type: recipe
+status: candidate
+name_zh: 一锅乱炖
+name_en: Flexible One-Pot Stew
+tags:
+  - pinned-recipe
+  - requires-optional-ingredient
+  - family-shared
+  - non-spicy-base
+fit_score: 5
+primary_role: protein
+main_protein_category: mixed
+main_protein_ingredient_ids: []
+supporting_protein_ingredient_ids: []
+optional_groups: [flexible-proteins, flexible-nonproteins]
+vegetable_ingredient_ids: []
+meal_contribution: { protein: 0, vegetable: 0, staple: 0 }
+child_coverage: { protein: false, vegetable: false }
+integral_staple_ingredient_ids: []
+recommended_staple_ingredient_ids: [rice]
+active_minutes: 30–90 分钟（按所选食材）
+meal_window_minutes: 30–90 分钟（按所选食材）
+elapsed_minutes: 30–90 分钟（按所选食材）
+advance_start_required: false
+equipment: [9-quart Instant Pot, stovetop pot]
+burner_plan: 按本次所选食材的烹调需要安排。
+child_suitable: no
+child_texture: 根据实际食材与软烂程度判断，不能仅因选了某种食材就计入孩子组餐。
+spicy_in_base: false
+deep_fried: false
+salt_level: light
+oil_level: light
+servings: 3
+detail_level: cookable
+ingredients: []
+cook_ingredients:
+  - "蛋白质及蔬菜、菌菇等：从库存任意选择一种或多种；按本次份量调整。"
+  - "水或无盐高汤，葱姜蒜、少量生抽；按食材调整。"
+steps:
+  - "按实际选材清洗和切配；生肉与即食食材分开处理。将需要长时间软化的肉、筋腱等先炖至合适质地；压力锅遵循所选食材适用的时间、最低液量和装填线。"
+  - "加入耐煮根茎、硬菜和适合久煮的菌菇，煮至接近熟软；熟肉、丸子、豆腐、海鲜及嫩叶菜等按各自所需时间分批加入。"
+  - "确认每种蛋白质完全熟透，蔬菜熟软，再按口味少盐调味。不要把所有食材用同一压力或时间一并烹煮。"
+  - "分出适合孩子的软嫩食材、剪小块；成人可另行调味。"
+child_serving: 确认所选食材适合孩子、完全熟透且足够嫩软，剪小块后再提供；无法确定则不计入孩子覆盖。
+adult_finish: 孩子份分出后成人可另行调味。
+substitutions: []

@@ -264,11 +264,13 @@ Reconciliation keeps only state for selected, known, currently feasible Recipes;
 
 - Main protein categories: `pork`, `beef`, `lamb`, `chicken`, `egg`, `tofu`, `fish`, `shellfish`, `mixed`, `none`; goat maps to `lamb`.
 - `inventory_tracking` is `counted` or `presence-only`; optional `inventory_freshness` is `fifo` and requires `counted`. Every FIFO Ingredient requires a positive-integer `freshness_priority_days`; that field is invalid without `inventory_freshness`.
+- `pinned-recipe` is a Recipe tag for feasible, unselected candidates that bypass meal-goal filtering and sort first in canonical index order.
+- `requires-optional-ingredient` means at least one member of the referenced optional groups must be available to offer the Recipe and at least one must be selected to confirm Plan. A Recipe with this tag is not a standalone Ingredient fallback even with one hard requirement. Optional contributions and Checkout remain governed by the central registry.
 - `vegetable-centered` is an explicit Recipe tag. It must never be inferred from category, name, or historical provenance. Runtime `vegetableCentered` is derived from this tag.
 - `meal-extra` is an explicit Recipe capability for a stocked meal extra such as 点心. It is always addable when its hard Ingredient is available, contributes zero to Protein/Vegetable/Staple, and is ranked after ordinary meal candidates; it is not a Staple or child-coverage claim.
 - `child-eaten` is an Ingredient fact; `child-all-ingredients-eaten` is a Recipe preparation fact. Optional Child coverage requires both.
 - `addon-only` exempts an Ingredient from standalone fallback. Optional eligibility itself comes only from central optional-group membership plus a Recipe reference to that group.
-- Every visible Ingredient without `addon-only` must have at least one active Recipe with a single required identity group containing that Ingredient.
+- Every visible Ingredient without `addon-only` must have at least one active Recipe with a single required identity group containing that Ingredient and no `requires-optional-ingredient` tag.
 - Recipe Ingredient IDs, `one_of` options, required supporting-protein metadata IDs, optional-group IDs/members, starter sections, and active index entries must resolve. No duplicate IDs, unknown fields, invalid values, unsafe paths, filename/ID mismatch, or unindexed active file is allowed.
 - Active data must not reintroduce the retired `optional_supporting_protein_ingredient_ids`, `easy-braise-addon`, or `iron-pan-braise` systems.
 - Deprecated fields `vegetable_count`, `staple_pairings`, and `child_support_protein_needed` must not return in active records.

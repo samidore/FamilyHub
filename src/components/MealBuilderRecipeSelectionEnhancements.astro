@@ -219,7 +219,7 @@
       const optional = optionalGroupsForRecipe(recipe, optionalGroups).filter((group) => !ready || group.ingredients.some((entry) => selectable.has(entry.ingredientId))).map((group) => group.labelZh);
       const finishes = finishOptionsForRecipe(recipe).map((finish) => finish.labelZh);
       const servings = (ready ? servingOptionsForRecipe(recipe, selectable) : recipe.servingOptions ?? []).map((id) => id === 'rice' ? '米饭' : '面条');
-      card.querySelector<HTMLElement>('[data-candidate-uses]')!.textContent = [...fixed, ...oneOf.map((text) => `${text} 选一`)].join(' · ');
+      card.querySelector<HTMLElement>('[data-candidate-uses]')!.textContent = [...fixed, ...oneOf.map((text) => `${text} 选一`), ...(recipe.tags?.includes('requires-optional-ingredient') ? optional : [])].join(' · ');
       const details = card.querySelector<HTMLDetailsElement>('[data-candidate-composition]')!;
       const summary = details.querySelector<HTMLElement>('.disclosure-closed')!;
       const counts = [optional.length ? `可加 ${optional.length}` : '', servings.length ? `主食 ${servings.length}` : '', finishes.length ? `做法 ${finishes.length}` : ''].filter(Boolean);
@@ -349,7 +349,7 @@
     recipe.requirements.forEach((requirement, index) => {
       if (requirement.anyOf.length <= 1) return;
       const h = document.createElement('h4');
-      h.textContent = '选一';
+      h.textContent = recipe.id === 'protein-vegetable-stir-fry' ? '蛋白质（选一）' : '选一';
       const grid = document.createElement('div');
       grid.className = 'meal-chip-grid meal-recipe-draft-grid';
       const persisted = draft.mode === 'edit' ? meal?.recipeIngredientBindings[recipe.id]?.[index] : undefined;
@@ -375,7 +375,7 @@
       const choices = group.ingredients.filter((entry) => !boundIds.has(entry.ingredientId) && (selectable.has(entry.ingredientId) || (draft.mode === 'edit' && Boolean(meal && persistedOptional(meal, recipe.id, group.id, entry.ingredientId)))));
       if (!choices.length) continue;
       if (!optionalHeadingAdded) {
-        const h = document.createElement('h4'); h.textContent = '可加'; editor.append(h); optionalHeadingAdded = true;
+        const h = document.createElement('h4'); h.textContent = recipe.tags?.includes('requires-optional-ingredient') ? '多选食材（至少一种）' : '可加'; editor.append(h); optionalHeadingAdded = true;
       }
       const label = document.createElement('h5'); label.textContent = group.labelZh; editor.append(label);
       const grid = document.createElement('div'); grid.className = 'meal-chip-grid meal-recipe-draft-grid';
@@ -396,7 +396,7 @@
     confirm.dataset.confirmRecipeDraft = recipe.id;
     confirm.textContent = draft.mode === 'new' ? '确认选择' : '确认修改';
     cancel.disabled = !canWrite();
-    confirm.disabled = !canWrite();
+    confirm.disabled = !canWrite() || (recipe.tags?.includes('requires-optional-ingredient') === true && draft.optionalAddons.length === 0);
     actions.append(cancel, confirm);
     editor.append(actions);
     return editor;
@@ -513,6 +513,7 @@
           cleanAddons.push(addon);
         }
 
+        if (recipe.tags?.includes('requires-optional-ingredient') && cleanAddons.length === 0) return state;
         const selectedAddons = [
           ...meal.selectedAddons.filter((addon) => addon.mainRecipeId !== recipe.id),
           ...cleanAddons.map((addon) => ({ mainRecipeId: recipe.id, ...addon })),

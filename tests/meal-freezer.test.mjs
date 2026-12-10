@@ -132,3 +132,15 @@ test('discard normalization keeps the canonical mutually-exclusive shape', () =>
     { ...valid.good, discardedAt: 0 },
   ]) assert.deepEqual(normalizeDiscardedStock({ invalid }), {});
 });
+
+test('24-hour thaw timer migrates existing 36-hour jobs without losing stock', () => {
+  assert.equal(THAW_DURATION_MS, 24 * 60 * 60 * 1000);
+  const startedAt = Date.UTC(2026, 11, 9, 12);
+  const state = normalizeHouseholdState({ thawingItems: { legacy: { ingredientId: 'chicken-thighs', quantity: 0.5, startedAt, readyAt: startedAt + 36 * 60 * 60 * 1000 } } }, ingredients);
+  assert.deepEqual(state.thawingItems.legacy, { ingredientId: 'chicken-thighs', quantity: 0.5, startedAt, readyAt: startedAt + THAW_DURATION_MS });
+  assert.deepEqual(reconcileDueThawing(state, startedAt + THAW_DURATION_MS - 1, ingredients), state);
+  const due = reconcileDueThawing(state, startedAt + THAW_DURATION_MS, ingredients);
+  assert.equal(due.thawingItems.legacy, undefined);
+  assert.equal(due.inventory['chicken-thighs'], 0.5);
+  assert.equal(cancelThaw(state, 'legacy').freezerInventory['chicken-thighs'], 0.5);
+});

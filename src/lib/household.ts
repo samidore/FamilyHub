@@ -65,7 +65,8 @@ export const MEAL_NOTE_MAX_LENGTH = 1000;
 export const OPTIONAL_ADDON_INITIAL_UNITS = 1;
 export const SUPPORTING_PROTEIN_ADDON_TYPE = 'supporting-protein';
 export const LEGACY_FIFO_MIGRATION_DATE = '2026-08-18';
-export const THAW_DURATION_MS = 36 * 60 * 60 * 1000;
+export const THAW_DURATION_MS = 24 * 60 * 60 * 1000;
+export const LEGACY_THAW_DURATION_MS = 36 * 60 * 60 * 1000;
 export const STOCK_UNDO_WINDOW_MS = 5 * 60 * 1000;
 
 const DATE_KEY_PATTERN = /^\d{4}-\d{2}-\d{2}$/;
@@ -129,7 +130,7 @@ export function normalizeThawingItems(value: unknown, ingredients?: MealIngredie
     const ingredientId = String(raw.ingredientId); const quantity = raw.quantity; const startedAt = raw.startedAt;
     if (typeof quantity !== 'number' || !isPositiveCountedInventoryValue(quantity) || typeof startedAt !== 'number' || !Number.isFinite(startedAt)) continue;
     const readyAt = startedAt + THAW_DURATION_MS;
-    if (typeof raw.readyAt !== 'number' || raw.readyAt !== readyAt) continue;
+    if (typeof raw.readyAt !== 'number' || (raw.readyAt !== readyAt && raw.readyAt !== startedAt + LEGACY_THAW_DURATION_MS)) continue;
     result[id] = { ingredientId, quantity: roundCountedInventoryValue(quantity), startedAt, readyAt };
   }
   return result;

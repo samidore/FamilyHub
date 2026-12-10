@@ -143,6 +143,7 @@ function parseMealRecords(metadata, sectionRecords, ingredientRecords, recipeRec
     const recipeOptionalGroupIds = stringArray(record.optional_groups);
     assert(new Set(recipeOptionalGroupIds).size === recipeOptionalGroupIds.length, `${record.id} has duplicate optional_groups`);
     for (const id of recipeOptionalGroupIds) assert(optionalGroupIds.has(id), `${record.id} references missing optional group ${id}`);
+    if (stringArray(record.tags).includes('requires-optional-ingredient')) assert(recipeOptionalGroupIds.length > 0, `${record.id} requires a selectable optional group`);
     const finishOptions = record.finish_options === undefined ? [] : record.finish_options;
     assert(Array.isArray(finishOptions), `${record.id} finish_options must be an array`);
     const finishIds = new Set(); let defaultFinishCount = 0;
@@ -189,7 +190,7 @@ function parseMealRecords(metadata, sectionRecords, ingredientRecords, recipeRec
   if (enforceCurrentContent) {
     const standaloneRequired = ingredients.filter((ingredient) => ingredient.visible && !ingredient.tags.includes('addon-only'));
     for (const ingredient of standaloneRequired) {
-      assert(recipes.some((recipe) => recipe.requirements.length === 1 && recipe.requirements[0].anyOf.includes(ingredient.id)), `${ingredient.id} is missing a standalone Recipe; tag it addon-only only when that is the intentional product behavior`);
+      assert(recipes.some((recipe) => recipe.requirements.length === 1 && !recipe.tags.includes('requires-optional-ingredient') && recipe.requirements[0].anyOf.includes(ingredient.id)), `${ingredient.id} is missing a standalone Recipe; tag it addon-only only when that is the intentional product behavior`);
     }
     assert(recipes.some((recipe) => recipe.id === 'simple-stir-fried-leafy-greens' && recipe.childCoverage.vegetable === true), 'softened leafy-greens Child Vegetable coverage is missing');
   }

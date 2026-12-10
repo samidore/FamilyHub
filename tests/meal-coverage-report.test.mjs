@@ -53,6 +53,6 @@ test('coverage report agrees with canonical active data and standalone invariant
   for (const row of report.ingredients) {
     const required = data.recipes.filter((recipe) => recipe.requirements.some((requirement) => requirement.anyOf.includes(row.id)));
     assert.deepEqual(row.required_in.map((recipe) => recipe.id), required.map((recipe) => recipe.id));
-    assert.deepEqual(row.standalone.map((recipe) => recipe.id), required.filter((recipe) => recipe.requirements.length === 1).map((recipe) => recipe.id));
+    assert.deepEqual(row.standalone.map((recipe) => recipe.id), required.filter((recipe) => recipe.requirements.length === 1 && !recipe.tags.includes('requires-optional-ingredient')).map((recipe) => recipe.id));
   }
 });

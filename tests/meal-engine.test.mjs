@@ -118,7 +118,7 @@ test('expiring feasible candidates sort before otherwise stronger candidates, ol
   assert.deepEqual(rankCandidates([fresh, staleNewer, staleOld], state, ingredients, {}, [], '2026-08-27').map((item) => item.id), ['r1', 'r2', 'r3']);
 });
 
-test('expiring broccoli keeps 清炒时蔬 available after the vegetable target is met', async () => {
+test('pinned 清炒时蔬 remains available after the vegetable target is met and prefers older stock', async () => {
   const data = await loadMealData();
   const stirFry = data.recipes.find((item) => item.id === 'simple-stir-fried-leafy-greens');
   assert.ok(stirFry?.requirements.some((requirement) => requirement.role === 'vegetable' && requirement.anyOf.includes('broccoli')));
@@ -140,10 +140,11 @@ test('expiring broccoli keeps 清炒时蔬 available after the vegetable target 
   assert.deepEqual(rankCandidates([selectedVegetable, stirFry], base, data.ingredients, binding, [], today).map((item) => item.id), [stirFry.id]);
   assert.deepEqual(binding[stirFry.id], ['broccoli']);
 
-  // Fresh stock, filtered-out broccoli, and an explicit non-expiring one-of choice do not bypass targets.
-  assert.deepEqual(rankCandidates([selectedVegetable, stirFry], { ...base, ingredientFreshnessDates: { ...base.ingredientFreshnessDates, broccoli: '2026-10-21' } }, data.ingredients, {}, [], today), []);
-  assert.deepEqual(rankCandidates([selectedVegetable, stirFry], { ...base, availableIngredientIds: ['cucumber', 'chinese-greens'] }, data.ingredients, {}, [], today), []);
-  assert.deepEqual(rankCandidates([selectedVegetable, stirFry], base, data.ingredients, { [stirFry.id]: ['chinese-greens'] }, [], today), []);
+  // Pinned recipes stay visible even without the freshness exception.
+  assert.deepEqual(rankCandidates([selectedVegetable, stirFry], { ...base, ingredientFreshnessDates: { ...base.ingredientFreshnessDates, broccoli: '2026-10-21' } }, data.ingredients, {}, [], today).map((item) => item.id), [stirFry.id]);
+  assert.deepEqual(rankCandidates([selectedVegetable, stirFry], { ...base, availableIngredientIds: ['cucumber', 'chinese-greens'] }, data.ingredients, {}, [], today).map((item) => item.id), [stirFry.id]);
+  assert.deepEqual(rankCandidates([selectedVegetable, stirFry], base, data.ingredients, { [stirFry.id]: ['chinese-greens'] }, [], today).map((item) => item.id), [stirFry.id]);
+  assert.deepEqual(rankCandidates([selectedVegetable, stirFry], { ...base, availableIngredientIds: ['cucumber'] }, data.ingredients, {}, [], today), []);
 });
 
 test('expiring meat does not revive a protein-only candidate after Protein is filled', () => {
@@ -307,4 +308,28 @@ test('ingredient-dependent child coverage follows the bound Ingredient and keeps
   assert.deepEqual(resolveRecipeChildCoverage(item, ['known'], ingredients), { protein: false, vegetable: true });
   assert.deepEqual(resolveRecipeChildCoverage(item, ['unknown'], ingredients), { protein: false, vegetable: false });
   assert.deepEqual(resolveRecipeChildCoverage(item, ['missing'], ingredients), { protein: false, vegetable: false });
+});
+
+test('three flexible candidates stay pinned in fixed index order when feasible', async () => {
+  const data = await loadMealData();
+  const ids = ['protein-vegetable-stir-fry', 'flexible-one-pot-stew', 'simple-stir-fried-leafy-greens'];
+  const state = { ...defaultMealState(), availableIngredientIds: ['hot-pot-beef-slices', 'pork-meatballs', 'broccoli', 'fresh-shiitake', 'rice'] };
+  const rank = (next) => rankCandidates(data.recipes, next, data.ingredients, {}, [], '2026-12-10', data.optionalGroups).map((item) => item.id);
+  assert.deepEqual(rank(state).slice(0, 3), ids);
+  assert.deepEqual(rank({ ...state, availableIngredientIds: ['broccoli', 'fresh-shiitake'] }).slice(0, 2), ids.slice(1));
+  assert.deepEqual(rank({ ...state, availableIngredientIds: ['hot-pot-beef-slices'] }).slice(0, 1), [ids[1]]);
+  assert.equal(rank({ ...state, availableIngredientIds: [] }).some((id) => ids.includes(id)), false);
+  const stir = data.recipes.find((item) => item.id === ids[0]);
+  const stew = data.recipes.find((item) => item.id === ids[1]);
+  const proteinGroup = data.optionalGroups.find((item) => item.id === 'flexible-proteins');
+  const nonproteinGroup = data.optionalGroups.find((item) => item.id === 'flexible-nonproteins');
+  assert.equal(stir.requirements.length, 1);
+  assert.ok(stir.requirements[0].anyOf.includes('hot-pot-beef-slices'));
+  assert.deepEqual(stir.optionalGroupIds, [nonproteinGroup.id]);
+  assert.equal(stew.requirements.length, 0);
+  assert.deepEqual(stew.optionalGroupIds, [proteinGroup.id, nonproteinGroup.id]);
+  assert.ok(nonproteinGroup.ingredients.some((entry) => entry.ingredientId === 'fresh-shiitake'));
+  assert.ok(nonproteinGroup.ingredients.every((entry) => !stir.requirements[0].anyOf.includes(entry.ingredientId)));
+  const selectedAddons = ['broccoli', 'fresh-shiitake'].map((ingredientId) => ({ mainRecipeId: stir.id, addonType: nonproteinGroup.id, ingredientId }));
+  assert.deepEqual(aggregateMeal([stir], { selectedAddons, optionalGroups: data.optionalGroups, ingredients: data.ingredients }), { protein: 1, vegetable: 2, staple: 0, childProtein: false, childVegetable: false });
 });

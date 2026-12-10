@@ -1,0 +1,50 @@
+id: protein-vegetable-stir-fry
+type: recipe
+status: candidate
+name_zh: 肉炒蔬菜
+name_en: Protein and Vegetable Stir-Fry
+tags:
+  - pinned-recipe
+  - requires-optional-ingredient
+  - family-shared
+  - non-spicy-base
+fit_score: 5
+primary_role: protein
+main_protein_category: mixed
+main_protein_ingredient_ids: [whole-pork-tenderloin, pork-shoulder-chunks, thin-sliced-pork-belly, diced-pork-belly, extra-thin-sliced-pork-belly, ground-pork, soft-pork-ribs, pork-feet, pork-chops, pork-liver, white-oil-sausage, chinese-sausage, pork-meatballs, chicken-thighs, chicken-breast, whole-chicken-wings, party-wings, chicken-drumsticks, frozen-chicken-patties, whole-chicken, chicken-gizzards, chicken-hearts, chicken-liver, duck-wings, duck-legs, whole-duck, whole-beef-brisket, sliced-beef-brisket, hot-pot-beef-slices, beef-shank, chuck-roast, oxtail, cross-cut-beef-short-ribs, ground-beef, frozen-beef-patties, beef-rib-fingers, flat-iron-steak, denver-steak, boneless-beef-short-ribs, beef-steak, beef-skirt-steak, beef-tongue-slices, beef-tendon, beef-tendon-balls, hot-pot-lamb-slices, lamb-shoulder-chunks, lamb-leg-chunks, ground-lamb, bone-in-lamb-chops, boneless-lamb-chops, lamb-shanks, lamb-riblets, skin-on-bone-in-goat-pieces, lamb-spine-sections, salmon, chilean-sea-bass, live-freshwater-bass, branzino, sablefish, halibut, black-sea-bass, grouper, fish-fillets, peeled-shrimp, shell-on-shrimp, scallops, squid, oysters, mussel-meat, shrimp-paste, fish-paste, fish-balls, assorted-seafood-balls, tofu-skin-knots, eggs, soft-tofu, firm-tofu, egg-tofu, pressed-tofu, tofu-sheets, dried-yuba-sticks, fried-tofu-puffs]
+supporting_protein_ingredient_ids: []
+optional_groups: [flexible-nonproteins]
+vegetable_ingredient_ids: []
+meal_contribution: { protein: 1, vegetable: 0, staple: 0 }
+child_coverage: { protein: false, vegetable: false }
+integral_staple_ingredient_ids: []
+recommended_staple_ingredient_ids: [rice]
+active_minutes: 30–45 分钟（需预炖的食材另计）
+meal_window_minutes: 30–45 分钟（需预炖的食材另计）
+elapsed_minutes: 30–45 分钟（需预炖的食材另计）
+advance_start_required: false
+equipment: [wok / iron pan, high-output burner]
+burner_plan: 按本次所选食材的烹调需要安排。
+child_suitable: no
+child_texture: 根据实际食材与软烂程度判断，不能仅因选了某种食材就计入孩子组餐。
+spicy_in_base: false
+deep_fried: false
+salt_level: light
+oil_level: light
+servings: 3
+detail_level: cookable
+ingredients:
+  - one_of: [whole-pork-tenderloin, pork-shoulder-chunks, thin-sliced-pork-belly, diced-pork-belly, extra-thin-sliced-pork-belly, ground-pork, soft-pork-ribs, pork-feet, pork-chops, pork-liver, white-oil-sausage, chinese-sausage, pork-meatballs, chicken-thighs, chicken-breast, whole-chicken-wings, party-wings, chicken-drumsticks, frozen-chicken-patties, whole-chicken, chicken-gizzards, chicken-hearts, chicken-liver, duck-wings, duck-legs, whole-duck, whole-beef-brisket, sliced-beef-brisket, hot-pot-beef-slices, beef-shank, chuck-roast, oxtail, cross-cut-beef-short-ribs, ground-beef, frozen-beef-patties, beef-rib-fingers, flat-iron-steak, denver-steak, boneless-beef-short-ribs, beef-steak, beef-skirt-steak, beef-tongue-slices, beef-tendon, beef-tendon-balls, hot-pot-lamb-slices, lamb-shoulder-chunks, lamb-leg-chunks, ground-lamb, bone-in-lamb-chops, boneless-lamb-chops, lamb-shanks, lamb-riblets, skin-on-bone-in-goat-pieces, lamb-spine-sections, salmon, chilean-sea-bass, live-freshwater-bass, branzino, sablefish, halibut, black-sea-bass, grouper, fish-fillets, peeled-shrimp, shell-on-shrimp, scallops, squid, oysters, mussel-meat, shrimp-paste, fish-paste, fish-balls, assorted-seafood-balls, tofu-skin-knots, eggs, soft-tofu, firm-tofu, egg-tofu, pressed-tofu, tofu-sheets, dried-yuba-sticks, fried-tofu-puffs]
+    role: main-protein
+cook_ingredients:
+  - "所选蛋白质：一份；按食材切薄片、小丁，或提前熟制。"
+  - "所选非蛋白质食材：任选一种或多种，总量约300–500 g；清洗切配。"
+  - "中性油、蒜、少量生抽或蚝油；按实际食材调整。"
+steps:
+  - "先处理蛋白质：薄片或小块可快炒；大块、带骨、筋腱等须事先分切并熟制至合适质地，不能用快炒时间代替炖煮。"
+  - "非蛋白质按质地分组，较硬的蔬菜和根茎先焯或煮至接近熟，菌菇和叶菜分开。"
+  - "热锅少油，先将蛋白质炒至安全熟透（熟制食材炒热），盛出；再依次炒硬菜、菌菇及嫩叶菜。"
+  - "蛋白质回锅，少盐调味，所有食材熟透后出锅；孩子份按食材及嫩软程度另作判断。"
+child_serving: 确认所选食材适合孩子、完全熟透且足够嫩软，剪小块后再提供；无法确定则不计入孩子覆盖。
+adult_finish: 孩子份分出后成人可另行调味。
+substitutions: []

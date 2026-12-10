@@ -3,6 +3,7 @@ import {
   createCurrentMealFromInventory,
   createMealId,
   normalizeHouseholdState,
+  LEGACY_THAW_DURATION_MS,
   cleanupDiscardedStock,
   reconcileInventoryBatchState,
   type CheckoutConsumption,
@@ -89,7 +90,11 @@ function hasLegacyFrozenMetadata(value: unknown): boolean {
   if (Array.isArray(value)) return value.some(hasLegacyFrozenMetadata);
   const record = value as Record<string, unknown>;
   if ('freezerBatches' in record) return true;
-  if (record.thawingItems && typeof record.thawingItems === 'object' && Object.values(record.thawingItems as Record<string, unknown>).some((job) => Boolean(job && typeof job === 'object' && 'sourceBatchKey' in (job as Record<string, unknown>)))) return true;
+  if (record.thawingItems && typeof record.thawingItems === 'object' && Object.values(record.thawingItems as Record<string, unknown>).some((job) => {
+    if (!job || typeof job !== 'object') return false;
+    const thaw = job as Record<string, unknown>;
+    return 'sourceBatchKey' in thaw || (typeof thaw.startedAt === 'number' && thaw.readyAt === thaw.startedAt + LEGACY_THAW_DURATION_MS);
+  })) return true;
   return false;
 }
 function hasExpiredDiscardedStock(state: HouseholdState, now = Date.now()) { return Object.values(state.discardedStock).some((record) => record.undoUntil <= now); }
