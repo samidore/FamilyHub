@@ -19,9 +19,9 @@ meal_contribution: { protein: 1, vegetable: 0, staple: 0 }
 child_coverage: { protein: false, vegetable: false }
 integral_staple_ingredient_ids: []
 recommended_staple_ingredient_ids: [rice]
-active_minutes: 30–45 分钟（需预炖的食材另计）
-meal_window_minutes: 30–45 分钟（需预炖的食材另计）
-elapsed_minutes: 30–45 分钟（需预炖的食材另计）
+active_minutes: 40 分钟
+meal_window_minutes: 40 分钟
+elapsed_minutes: 40 分钟
 advance_start_required: false
 equipment: [wok / iron pan, high-output burner]
 burner_plan: 按本次所选食材的烹调需要安排。

@@ -185,7 +185,7 @@ test('structured data keeps key Ingredient, Recipe, and unified optional-group r
   const wholeBrisketRecipeIds = new Set(kb.recipes.filter((item) => item.requirements.some((requirement) => requirement.anyOf.includes('whole-beef-brisket'))).map((item) => item.id));
   assert.equal(wholeBrisketRecipeIds.has('chinese-red-braised-beef'), true, 'chinese-red-braised-beef must support whole-beef-brisket');
 
-  assert.deepEqual(kb.optionalGroups.map((group) => group.id), ['add-some-richness', 'change-it-up', 'one-pot-mix', 'soup-addons']);
+  assert.deepEqual(kb.optionalGroups.map((group) => group.id), ['add-some-richness', 'change-it-up', 'one-pot-mix', 'soup-addons', 'flexible-proteins', 'flexible-nonproteins']);
   assert.equal(kb.optionalGroups.find((group) => group.id === 'add-some-richness')?.ingredients.some((entry) => entry.ingredientId === 'ground-pork' && entry.contribution.protein === .5), true);
   assert.equal(kb.optionalGroups.find((group) => group.id === 'change-it-up')?.ingredients.some((entry) => entry.ingredientId === 'tomato' && entry.contribution.vegetable === 1), true);
   const onePotIngredientIds = new Set(kb.optionalGroups.find((group) => group.id === 'one-pot-mix')?.ingredients.map((entry) => entry.ingredientId) ?? []);
