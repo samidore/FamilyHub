@@ -2,7 +2,7 @@
 import { spawn, type ChildProcess } from 'node:child_process';
 import { mkdir } from 'node:fs/promises';
 import path from 'node:path';
-import { expect, test, type Page } from '@playwright/test';
+import { expect, test, type Locator, type Page } from '@playwright/test';
 
 const port = process.env.FAMILYHUB_DEV_TEST_PORT ?? '4323';
 const origin = `http://127.0.0.1:${port}`;
@@ -18,6 +18,14 @@ async function shot(page: Page, name: string) {
   if (process.env.FAMILYHUB_UX_SHOTS !== '1') return;
   await mkdir(shots, { recursive: true });
   await page.screenshot({ path: path.join(shots, `${name}.png`), fullPage: false, animations: 'disabled', style: 'astro-dev-toolbar { display: none; }' });
+}
+
+async function confirmRecipeDraft(candidate: Locator) {
+  const confirm = candidate.locator('[data-confirm-recipe-draft]');
+  if (await confirm.isDisabled()) {
+    await candidate.locator('[data-recipe-draft-optional]').first().click();
+  }
+  await confirm.click();
 }
 
 test('Meal Builder dispatches #checkout against the current household state', async ({ page }) => {
@@ -40,7 +48,7 @@ test('Meal Builder dispatches #checkout against the current household state', as
   const startCooking = async () => {
     const candidate = page.locator('[data-meal-recipe]:visible').first();
     await candidate.locator('[data-select-recipe]').click();
-    await candidate.locator('[data-confirm-recipe-draft]').click();
+    await confirmRecipeDraft(candidate);
     await page.locator('#meal-force-next').click();
     await expect(activeStep).toHaveAttribute('data-step', 'cook');
   };
@@ -137,7 +145,7 @@ for (const width of [390, 1440]) {
     await candidate.locator('[data-select-recipe]').click();
     await expect(candidate.locator('[data-recipe-plan-draft]')).toBeVisible();
     await shot(page, `meal-draft-${width}`);
-    await candidate.locator('[data-confirm-recipe-draft]').click();
+    await confirmRecipeDraft(candidate);
     await page.locator('#meal-force-next').click();
     const duration = page.locator('[data-cook-recipe]:visible > summary > span:nth-child(2)');
     expect(await duration.evaluate((node) => getComputedStyle(node).whiteSpace)).toBe('nowrap');
