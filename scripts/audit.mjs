@@ -127,6 +127,8 @@ const expectedOptionalGroups = [
   ['change-it-up', '加番茄'],
   ['one-pot-mix', '顺手焖'],
   ['soup-addons', '汤里加'],
+  ['flexible-proteins', '蛋白质（多选）'],
+  ['flexible-nonproteins', '蔬菜、菌菇等（多选）'],
 ];
 assert(JSON.stringify(meals.optionalGroups.map((group) => [group.id, group.labelZh])) === JSON.stringify(expectedOptionalGroups), 'Meal Builder optional groups do not match the canonical registry');
 assert(meals.optionalGroups.every((group) => new Set(group.ingredients.map((entry) => entry.ingredientId)).size === group.ingredients.length), 'A Meal Builder optional group contains duplicate Ingredient IDs');

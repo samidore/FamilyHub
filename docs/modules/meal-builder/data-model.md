@@ -96,7 +96,9 @@ The current groups are:
 - `add-some-richness` — `加点油水`;
 - `change-it-up` — `加番茄`;
 - `one-pot-mix` — `顺手焖`;
-- `soup-addons` — `汤里加`.
+- `soup-addons` — `汤里加`;
+- `flexible-proteins` — `蛋白质（多选）`;
+- `flexible-nonproteins` — `蔬菜、菌菇等（多选）`.
 
 Groups may overlap. Overlapping members must use the same contribution and checkout quantity; the parser rejects conflicts. Recipes may reference multiple groups. Runtime option lists follow Recipe group order and show an Ingredient once. Any Ingredient present in a Recipe hard or `one_of` requirement is hidden from that Recipe's optional UI, even when it is also in a central group.
 
