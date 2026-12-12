@@ -20,10 +20,17 @@ const breastSurgeons = parseBreastSurgeons(await readJson('src/data/breast-surge
 const restaurants = parseRestaurants(await readJson('src/data/restaurants.json'));
 const meals = await loadMealData();
 
+const eventLibraryTowns = new Map([
+  ['Maurice M. Pine Library', 'Fair Lawn'],
+  ['Glen Rock Public Library', 'Glen Rock'],
+  ['New Milford Public Library', 'New Milford'],
+  ['Northvale Public Library', 'Northvale'],
+]);
 const eventRangePattern = /^\d{4}-\d{2}-\d{2}(?: – \d{4}-\d{2}-\d{2})?$/;
 console.log(`Validated daycare evidence: ${daycares.length} branch records with field-level sources.`);
 for (const [index, event] of events.entries()) {
-  if (event.library !== 'Maurice M. Pine Library' || !event.location.includes('Fair Lawn')) throw new Error(`library-events[${index}]: only Fair Lawn / Maurice M. Pine Library events are allowed`);
+  const town = eventLibraryTowns.get(event.library);
+  if (!town || !event.location.includes(town)) throw new Error(`library-events[${index}]: expected a supported library and matching town`);
   if (!event.verifiedDate) throw new Error(`library-events[${index}].verifiedDate: source verification date is required`);
   if (!eventRangePattern.test(event.dateRange)) throw new Error(`library-events[${index}].dateRange: expected YYYY-MM-DD or YYYY-MM-DD – YYYY-MM-DD`);
   const dates = event.dateRange.match(/\d{4}-\d{2}-\d{2}/g) ?? [];

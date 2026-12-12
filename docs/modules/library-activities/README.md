@@ -2,14 +2,14 @@
 
 ## Purpose
 
-Provide a current view of Maurice M. Pine Library children's activities in Fair Lawn, with family fit judged against an intentionally public `2024 Q3` birth-quarter baseline.
+Provide a current view of children's activities in Fair Lawn and selected nearby libraries, with family fit judged against an intentionally public `2024 Q3` birth-quarter baseline.
 
 ## Route and data
 
 - Route: `/library-activities/`
 - Dataset: `src/data/library-events.json`
 - Parser/type: `parseLibraryEvents` and `LibraryEvent`
-- Scope: Fair Lawn only; use `Maurice M. Pine Library` as the library value, including library-run off-site programs in Fair Lawn.
+- Scope: Maurice M. Pine Library, Glen Rock Public Library, New Milford Public Library, and Northvale Public Library. Use official names and their matching town. No private preferences, plans or registration status.
 
 Records contain public schedule facts, location, age group, activity type, registration mode, date range, drive estimate, and official/Maps links. Schedules and eligibility are time-sensitive.
 
@@ -28,7 +28,7 @@ Records contain public schedule facts, location, age group, activity type, regis
 
 ## Page behavior
 
-Search covers rendered event text. Filters include weekday, family-fit/age group, activity type, and registration mode (drop-in or registration/confirmation required). Sort defaults to chronological event date/time, with shortest drive as the alternative. There is no library filter or library-name sort because the module is Fair Lawn-only. Query/filter state is bookmarkable; counts are derived from the data and expired records are excluded from the live count and results.
+Search covers rendered event text. Filters include weekday, family-fit/age group, activity type, and registration mode (drop-in or registration/confirmation required). Sort defaults to chronological event date/time, with shortest drive as the alternative. Use search to find a library by name; there is no library filter or library-name sort. Query/filter state is bookmarkable; counts are derived from the data and expired records are excluded from the live count and results.
 
 ## Maintenance and acceptance
 

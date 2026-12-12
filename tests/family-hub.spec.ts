@@ -14,7 +14,7 @@ const mcfaulData = dayTripData.find((trip) => trip.name === 'J.A. McFaul Environ
 if (!mcfaulData) throw new Error('J.A. McFaul Environmental Center is missing from Day Trips data');
 const mcfaulDriveText = `${mcfaulData.city}, ${mcfaulData.state} · ${mcfaulData.driveMinutes === null ? '车程待核实' : `约 ${mcfaulData.driveMinutes} 分钟`}`;
 
-const libraryEventCount = JSON.parse(await readFile(new URL('../src/data/library-events.json', import.meta.url), 'utf8')).length;
+const libraryEventFixtures = JSON.parse(await readFile(new URL('../src/data/library-events.json', import.meta.url), 'utf8')) as Array<{ name: string; library: string; location: string; dateRange: string }>;
 
 const pediatricDentistData = JSON.parse(await readFile(new URL('../src/data/pediatric-dentists.json', import.meta.url), 'utf8')) as Array<{ tier: number }>;
 const tierOneDentistCount = pediatricDentistData.filter((item) => item.tier === 1).length;
@@ -116,12 +116,15 @@ test('library scope and medical domain filters work', async ({ page }) => {
   await page.goto('library-activities/');
   await expect(page.locator('#event-library')).toHaveCount(0);
   await expect(page.locator('#event-sort option[value="library"]')).toHaveCount(0);
-  await expect(page.locator('[data-event]')).toHaveCount(libraryEventCount);
-  for (const card of await page.locator('[data-event]').all()) {
-    await expect(card).toContainText('Maurice M. Pine Library');
-    await expect(card).toContainText('Fair Lawn');
+  const cards = page.locator('[data-event]');
+  await expect(cards).toHaveCount(libraryEventFixtures.length);
+  for (const event of libraryEventFixtures) {
+    const card = cards.filter({ has: page.getByRole('heading', { name: event.name, exact: true, includeHidden: true }) }).filter({ hasText: event.dateRange });
+    await expect(card).toHaveCount(1);
+    await expect(card).toContainText(event.library);
+    await expect(card).toContainText(event.location);
   }
-  if (libraryEventCount === 0) await expect(page.locator('#event-empty')).toBeVisible();
+  if (!libraryEventFixtures.length) await expect(page.locator('#event-empty')).toBeVisible();
 
   await page.goto('pediatric-dentists/');
   await page.getByText('更多筛选').click();
