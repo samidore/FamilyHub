@@ -3,6 +3,7 @@ dist/
 .astro/
 test-results/
 playwright-report/
-functions/.env*
+workers/push/.dev.vars*
+.wrangler/
 .firebase/
 database-debug.log

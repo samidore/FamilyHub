@@ -173,6 +173,7 @@ const withBase = (path: string) => `${base.replace(/\/$/, '')}/${path.replace(/^
       messagingSenderId: import.meta.env.PUBLIC_FIREBASE_MESSAGING_SENDER_ID,
       appId: import.meta.env.PUBLIC_FIREBASE_APP_ID,
       householdId: import.meta.env.PUBLIC_FAMILY_HOUSEHOLD_ID,
+      pushWorkerUrl: import.meta.env.PUBLIC_PUSH_WORKER_URL || undefined,
     };
     mountNotebookUi(firebaseConfig, { allowLocal: import.meta.env.DEV });
     setupNotebookQuickAddEnhancements();

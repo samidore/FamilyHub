@@ -24,6 +24,7 @@ export interface FirebaseConfig {
   householdId: string;
   storageBucket?: string;
   messagingSenderId?: string;
+  pushWorkerUrl?: string;
 }
 
 export const firebaseConfigKeys: (keyof FirebaseConfig)[] = ['apiKey', 'authDomain', 'projectId', 'databaseURL', 'appId', 'householdId'];

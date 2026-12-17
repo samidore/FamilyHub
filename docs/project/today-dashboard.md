@@ -14,27 +14,35 @@ The Today page is linked from the existing directory homepage. It is also the `s
 
 ## Notifications
 
-Push is optional per **device** and per **signed-in member**; the user must tap `开启通知` while signed into the installed web app. The subscription endpoint and encryption keys are stored at `households/{householdId}/notificationDevices/{uid}/{deviceId}`, with membership-aware Firebase rules granting read/write only to that UID. The private VAPID key is kept as a Cloud Functions secret, never in the static website or repository.
+Push is optional per **device** and per **signed-in member**; the user must tap `开启通知` while signed into the installed web app. The subscription endpoint and encryption keys are stored at `households/{householdId}/notificationDevices/{uid}/{deviceId}`, with membership-aware Firebase rules granting read/write only to that UID. The private VAPID key and Firebase service account are kept as Cloudflare Worker secrets, never in the static website or repository.
 
-Cloud Functions (`functions/index.js`):
+Cloudflare Worker (`workers/push/src/index.mjs`, configured by `workers/push/wrangler.toml`):
 
-1. `onMealPlanChanged`: on selected-recipe changes, notify other registered household devices, not the initiating authenticated member. Sends a generic count, not a copied private recipe catalog.
-2. `onNotebookUrgentChanged`: on new urgent/next-day task visibility, notify other registered household devices.
-3. `eveningHouseholdReminder`: at **7 PM America/New_York**, notify subscribed devices of active notebook items due tomorrow. The task's existing `dueDate`/recurrence cursor remains authoritative; no garbage-day schedule is hard-coded.
+1. `POST /notify` (`event: "meal"`): after a meal selection write succeeds, the client sends the member's Firebase ID token to the Worker. The Worker verifies the Google ID token and `members/{uid}` membership, reads `households/{householdId}/state/currentMeal` directly from RTDB (ignoring client-supplied content), and notifies other registered household devices with the dish count.
+2. `POST /notify` (`event: "notebook"`): after a notebook write involving an urgent or dated item succeeds, the Worker verifies the token and membership, reads `households/{householdId}/notebook/items` from RTDB, and notifies other registered household devices of newly urgent items or items newly due tomorrow after 7 PM `America/New_York`.
+3. `scheduled` Cron Trigger (`0 23 * * *` and `0 0 * * *` UTC, gated on hour 19 in `America/New_York` for DST): at **7 PM America/New_York**, notifies all subscribed devices of active notebook items due tomorrow. The task's existing `dueDate`/recurrence cursor remains authoritative; no garbage-day schedule is hard-coded.
 
-The functions write a server-only `notificationDispatch` ledger to suppress duplicated event retries. No client can read or write that ledger under database rules. Cloud Functions require Firebase project privileges and generally the Blaze billing plan; GitHub Pages alone cannot send push after the site is closed.
+The Worker authenticates to RTDB REST using a Firebase service account secret, writes a server-only `notificationDispatch` ledger with ETag compare-and-swap to suppress duplicate notifications, and deletes subscriptions that return HTTP 404 or 410. No client can read or write `notificationDispatch` under `database.rules.json`. Everything stays within Cloudflare Workers free tier and Firebase Spark; GitHub Pages alone cannot send push after the site is closed.
 
 ## Deployment prerequisites (manual authorization required)
 
-1. Confirm the Realtime Database's region in Firebase Console. Configure the Cloud Functions deployment region to match using `FAMILYHUB_FUNCTIONS_REGION` (defaults to `us-central1`). Do not guess the production region.
-2. Enable Cloud Functions and Cloud Scheduler in the existing Firebase project. Confirm any billing implications first.
-3. Generate a VAPID key pair with a trusted `web-push` tool, e.g. `cd functions && npm install && npx web-push generate-vapid-keys --json`. Do **not** commit the private key.
-4. Set private key using `firebase functions:secrets:set WEB_PUSH_PRIVATE_KEY`. Put the matching public key in the local Functions environment as `WEB_PUSH_PUBLIC_KEY`. Configure `FAMILYHUB_HOUSEHOLD_ID` and `FAMILYHUB_SITE_URL` if they differ from the existing project.
-5. Configure GitHub Actions variable `PUBLIC_WEB_PUSH_VAPID_PUBLIC_KEY` to the **same** public key. The website's deploy workflow injects it when building the static artifact.
-6. Deploy the updated `database.rules.json` and Functions from a trusted, Firebase-authenticated environment using `firebase deploy --only database,functions`. The existing GitHub Pages workflow does **not** deploy Functions.
-7. Rebuild/redeploy GitHub Pages; install FamilyHub from Safari onto each iPhone Home Screen, open it as an installed web app, sign in, and tap `开启通知` separately on each device. Confirm one phone's meal update reaches the other phone and that next-day reminders arrive once. Verify the push click opens `/today/`.
+1. Generate a VAPID key pair (e.g. `npx web-push generate-vapid-keys --json`) and keep the private key out of Git.
+2. Have a Firebase service account JSON for the existing Realtime Database project (never commit it to Git).
+3. Authenticate Wrangler (`npx wrangler login`) and deploy the Worker:
+   `npx wrangler deploy --config workers/push/wrangler.toml`
+4. Set Worker secrets (`--config workers/push/wrangler.toml`):
+   - `FIREBASE_SERVICE_ACCOUNT` (full service account JSON)
+   - `FIREBASE_DATABASE_URL` (RTDB URL)
+   - `WEB_PUSH_PUBLIC_KEY` (VAPID public key)
+   - `WEB_PUSH_PRIVATE_KEY` (VAPID private key)
+   Override `FAMILYHUB_HOUSEHOLD_ID` or `FAMILYHUB_SITE_URL` in `workers/push/wrangler.toml` only if they differ from the defaults.
+5. Configure GitHub Actions repository variables:
+   - `PUBLIC_WEB_PUSH_VAPID_PUBLIC_KEY` = the **same** VAPID public key
+   - `PUBLIC_PUSH_WORKER_URL` = the deployed Worker `https://...workers.dev` URL
+   The website's deploy workflow injects both when building the static artifact and deploys `database.rules.json`.
+6. Rebuild/redeploy GitHub Pages; install FamilyHub from Safari onto each iPhone Home Screen, open it as an installed web app, sign in, and tap `开启通知` separately on each device. Confirm one phone's meal update reaches the other phone and that next-day reminders arrive once. Verify the push click opens `/today/`.
 
-**Security:** Never add the VAPID private key, private subscription endpoints, UIDs, Gmail addresses or live household snapshots to Git. Add Functions `.env*` files to `.gitignore`. If remote setup is incomplete, the Today page still works and states that push is not configured.
+**Security:** Never add the VAPID private key, Firebase service account, private subscription endpoints, UIDs, Gmail addresses or live household snapshots to Git. Keep `workers/push/.dev.vars*` and `.wrangler/` in `.gitignore`. If remote setup is incomplete, the Today page still works and states that push is not configured.
 
 ## Verification
 
