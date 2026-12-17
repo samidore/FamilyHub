@@ -333,3 +333,79 @@ test('three flexible candidates stay pinned in fixed index order when feasible',
   const selectedAddons = ['broccoli', 'fresh-shiitake'].map((ingredientId) => ({ mainRecipeId: stir.id, addonType: nonproteinGroup.id, ingredientId }));
   assert.deepEqual(aggregateMeal([stir], { selectedAddons, optionalGroups: data.optionalGroups, ingredients: data.ingredients }), { protein: 1, vegetable: 2, staple: 0, childProtein: false, childVegetable: false });
 });
+
+test('selected hard/one_of counted bindings deduct 1 unit from candidate availability and release on unselect', () => {
+  const tofuA = recipe('r1', { protein: 1, vegetable: 0, staple: 0 }, { protein: false, vegetable: false }, [{ anyOf: ['tofu'], role: 'main-protein' }]);
+  const tofuB = { ...recipe('r2', { protein: 1, vegetable: 0, staple: 0 }, { protein: false, vegetable: false }, [{ anyOf: ['tofu'], role: 'main-protein' }]), fitScore: 5 };
+  const chicken = { ...recipe('r3', { protein: 1, vegetable: 0, staple: 0 }, { protein: false, vegetable: false }, [{ anyOf: ['chicken'], role: 'main-protein' }]), fitScore: 1 };
+  const ingredients = [
+    { id: 'tofu', inventoryTracking: 'counted' },
+    { id: 'chicken', inventoryTracking: 'counted' },
+  ];
+  const base = {
+    ...defaultMealState(),
+    proteinTarget: 3,
+    stapleRequired: false,
+    childMode: false,
+    availableIngredientIds: ['tofu', 'chicken'],
+    availableIngredientQuantities: { tofu: 1, chicken: 1 },
+  };
+  const selectedOne = { ...base, selectedRecipeIds: ['r1'], recipeIngredientBindings: { r1: ['tofu'] } };
+  assert.deepEqual(rankCandidates([tofuA, tofuB, chicken], selectedOne, ingredients).map((item) => item.id), ['r3']);
+
+  // Unselecting immediately releases tofu occupancy.
+  assert.deepEqual(rankCandidates([tofuA, tofuB, chicken], base, ingredients).map((item) => item.id), ['r2', 'r1', 'r3']);
+
+  // With 2 units snapshotted, the second tofu dish remains available but still demotes behind non-reusing dishes.
+  const twoUnits = { ...selectedOne, availableIngredientQuantities: { tofu: 2, chicken: 1 } };
+  assert.deepEqual(rankCandidates([tofuA, tofuB, chicken], twoUnits, ingredients).map((item) => item.id), ['r3', 'r2']);
+});
+
+test('occupied counted ingredient causes one_of candidates to rebind to another remaining option', () => {
+  const tofuOnly = recipe('r1', { protein: 1, vegetable: 0, staple: 0 }, { protein: false, vegetable: false }, [{ anyOf: ['tofu'], role: 'main-protein' }]);
+  const oneOf = recipe('r2', { protein: 1, vegetable: 0, staple: 0 }, { protein: false, vegetable: false }, [{ anyOf: ['tofu', 'chicken'], role: 'main-protein' }]);
+  const ingredients = [
+    { id: 'tofu', inventoryTracking: 'counted' },
+    { id: 'chicken', inventoryTracking: 'counted' },
+  ];
+  const state = {
+    ...defaultMealState(),
+    proteinTarget: 2,
+    stapleRequired: false,
+    childMode: false,
+    availableIngredientIds: ['tofu', 'chicken'],
+    availableIngredientQuantities: { tofu: 1, chicken: 1 },
+    selectedRecipeIds: ['r1'],
+    recipeIngredientBindings: { r1: ['tofu'] },
+  };
+  const draftBindings = { r2: ['tofu'] };
+  const ranked = rankCandidates([tofuOnly, oneOf], state, ingredients, draftBindings);
+  assert.deepEqual(ranked.map((item) => item.id), ['r2']);
+  assert.deepEqual(draftBindings.r2, ['chicken']);
+});
+
+test('presence-only bindings and selected optional add-ons do not deduct candidate availability', () => {
+  const pantryA = recipe('r1', { protein: 1, vegetable: 0, staple: 0 }, { protein: false, vegetable: false }, [{ anyOf: ['eggs'], role: 'main-protein' }]);
+  const pantryB = recipe('r2', { protein: 1, vegetable: 0, staple: 0 }, { protein: false, vegetable: false }, [{ anyOf: ['eggs'], role: 'main-protein' }]);
+  const tofuDish = recipe('r3', { protein: 1, vegetable: 0, staple: 0 }, { protein: false, vegetable: false }, [{ anyOf: ['tofu'], role: 'main-protein' }]);
+  const groups = [{ id: 'mix', labelZh: '加料', ingredients: [{ ingredientId: 'tofu', contribution: { protein: 0.5, vegetable: 0, staple: 0 }, checkoutUnits: 1 }] }];
+  const ingredients = [
+    { id: 'eggs', inventoryTracking: 'presence-only' },
+    { id: 'tofu', inventoryTracking: 'counted' },
+  ];
+  const state = {
+    ...defaultMealState(),
+    proteinTarget: 3,
+    stapleRequired: false,
+    childMode: false,
+    availableIngredientIds: ['eggs', 'tofu'],
+    availableIngredientQuantities: { tofu: 1 },
+    selectedRecipeIds: ['r1'],
+    recipeIngredientBindings: { r1: ['eggs'] },
+    selectedAddons: [{ mainRecipeId: 'r1', addonType: 'mix', ingredientId: 'tofu' }],
+  };
+  assert.deepEqual(
+    rankCandidates([{ ...pantryA, optionalGroupIds: ['mix'] }, pantryB, tofuDish], state, ingredients, {}, [], '2026-12-10', groups).map((item) => item.id),
+    ['r3', 'r2'],
+  );
+});

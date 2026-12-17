@@ -92,6 +92,10 @@ test('shared step, freshness snapshot, exclusions, and checkout drafts accept on
   await assertFails(alice.ref(`${household}/state/currentMeal/checkoutRecipeDrafts/r1`).set({ ...recipeDraft, consumption: { pork: 0.25 } }));
   await assertSucceeds(alice.ref(`${household}/state/currentMeal/ingredientFreshnessDates`).set({ pork: '2026-08-17' }));
   await assertFails(alice.ref(`${household}/state/currentMeal/ingredientFreshnessDates`).set({ pork: '08/17/2026' }));
+  await assertSucceeds(alice.ref(`${household}/state/currentMeal/availableIngredientQuantities`).set({ pork: 1.5 }));
+  await assertFails(alice.ref(`${household}/state/currentMeal/availableIngredientQuantities`).set({ pork: 0 }));
+  await assertFails(alice.ref(`${household}/state/currentMeal/availableIngredientQuantities`).set({ pork: 0.25 }));
+  await assertFails(alice.ref(`${household}/state/currentMeal/availableIngredientQuantities`).set({ pork: true }));
 });
 
 

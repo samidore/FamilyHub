@@ -332,3 +332,38 @@ test('ChatGPT Issue import acknowledgements normalize only positive numeric keys
   const normalized = normalizeHouseholdState({ chatImportedIssueIds: { '123': true, '124': false, '-1': true, foo: true, '0': true } });
   assert.deepEqual(normalized.chatImportedIssueIds, { '123': true });
 });
+
+test('current-meal snapshot records post-reservation counted quantities and backfills legacy state safely', () => {
+  const meal = createCurrentMealFromInventory({ pork: 2, tofu: 1.5, eggs: true }, { mealId: 'snap-1' }, ingredients);
+  assert.deepEqual(meal.availableIngredientQuantities, { pork: 2, tofu: 1.5 });
+
+  const queuedState = queueCurrentMealForCheckout(
+    {
+      inventory: { pork: 2, tofu: 1, eggs: true },
+      inventoryBatches: {},
+      freezerInventory: {},
+      thawingItems: {},
+      discardedStock: {},
+      currentMeal: { ...meal, status: 'cooking', selectedRecipeIds: ['r1'], recipeIngredientBindings: { r1: ['pork', 'tofu', 'eggs'] } },
+      pendingCheckoutMeals: [],
+      activeStep: 'cook',
+      recentMeals: [],
+    },
+    ingredients,
+    { nextMealId: 'snap-2', queuedAt: 10 },
+  );
+  assert.deepEqual(queuedState.currentMeal?.availableIngredientIds, ['eggs', 'pork']);
+  assert.deepEqual(queuedState.currentMeal?.availableIngredientQuantities, { pork: 1 });
+
+  const legacyMeal = { ...meal };
+  delete legacyMeal.availableIngredientQuantities;
+  const backfilled = normalizeHouseholdState({
+    inventory: { pork: 3, tofu: 1, eggs: true },
+    currentMeal: legacyMeal,
+    pendingCheckoutMeals: [{ ...meal, mealId: 'q-1', status: 'cooking', queuedAt: 1, selectedRecipeIds: ['r1'], recipeIngredientBindings: { r1: ['pork'] } }],
+  }, ingredients);
+  assert.deepEqual(backfilled.currentMeal?.availableIngredientQuantities, { pork: 2, tofu: 1 });
+
+  const preserved = normalizeHouseholdState({ inventory: { pork: 5, tofu: 5 }, currentMeal: meal }, ingredients);
+  assert.deepEqual(preserved.currentMeal?.availableIngredientQuantities, { pork: 2, tofu: 1.5 });
+});

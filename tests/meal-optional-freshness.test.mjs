@@ -20,6 +20,6 @@ test('Recipe freshness scope includes available optional members without selecti
 test('freshness badges use the same Recipe scope as ranking', async () => {
   const enhancement = await readFile('src/components/MealBuilderFreshnessEnhancements.astro', 'utf8');
   assert.match(enhancement, /const optionalGroups = payload\.optionalGroups \?\? \[\]/);
-  assert.match(enhancement, /freshnessIngredientIdsForRecipe\(recipe, binding, meal\.availableIngredientIds, optionalGroups\)/);
-  assert.match(enhancement, /signalsForRecipe\(recipe, candidateBinding\(recipe, meal, card\), meal\)/);
+  assert.match(enhancement, /freshnessIngredientIdsForRecipe\(recipe, binding, availableIds, optionalGroups\)/);
+  assert.match(enhancement, /signalsForRecipe\(recipe, candidateBinding\(recipe, meal, card, candidateAvailable\), meal, candidateAvailable\)/);
 });

@@ -21,6 +21,7 @@ export interface CurrentMeal {
   note: string;
   status: CurrentMealStatus;
   availableIngredientIds: string[];
+  availableIngredientQuantities: Record<string, number>;
   ingredientFreshnessDates: Record<string, string>;
   proteinTarget: number;
   vegetableTarget: number;
@@ -167,6 +168,16 @@ function normalizeDateMap(value: unknown, known?: Set<string>) {
   if (!isRecord(value)) return {};
   return Object.fromEntries(Object.entries(value).filter(([id, date]) => (!known || known.has(id)) && typeof date === 'string' && DATE_KEY_PATTERN.test(date)) as [string, string][]);
 }
+function normalizeQuantityMap(value: unknown, known?: Set<string>, ingredients?: MealIngredient[] | Record<string, MealIngredient>): Record<string, number> {
+  if (!isRecord(value)) return {};
+  const result: Record<string, number> = {};
+  for (const [id, quantity] of Object.entries(value)) {
+    if (known && !known.has(id)) continue;
+    if (trackingForIngredient(id, ingredients) === 'presence-only') continue;
+    if (typeof quantity === 'number' && isPositiveCountedInventoryValue(quantity)) result[id] = roundCountedInventoryValue(quantity);
+  }
+  return result;
+}
 function normalizeBatchRecord(value: unknown) {
   if (!isRecord(value)) return {};
   return Object.fromEntries(Object.entries(value).filter(([date, quantity]) => DATE_KEY_PATTERN.test(date) && typeof quantity === 'number' && isPositiveCountedInventoryValue(quantity)).map(([date, quantity]) => [date, roundCountedInventoryValue(quantity as number)] as const).sort(([left], [right]) => left.localeCompare(right)));
@@ -223,6 +234,15 @@ export function freshnessDatesForInventory(inventoryBatches: InventoryBatches, a
   for (const id of available) { if (!isFifoIngredient(id, ingredients)) continue; const dates = Object.keys(inventoryBatches[id] ?? {}).filter((date) => DATE_KEY_PATTERN.test(date)).sort(); if (dates[0]) result[id] = dates[0]; }
   return result;
 }
+export function availableIngredientQuantitiesForInventory(inventory: Inventory, availableIds: string[] | Set<string> | undefined, ingredients?: MealIngredient[] | Record<string, MealIngredient>): Record<string, number> {
+  const available = availableIds instanceof Set ? availableIds : new Set(availableIds ?? Object.keys(inventory)); const result: Record<string, number> = {};
+  for (const id of available) {
+    if (trackingForIngredient(id, ingredients) === 'presence-only') continue;
+    const value = inventory[id];
+    if (typeof value === 'number' && isPositiveCountedInventoryValue(value)) result[id] = roundCountedInventoryValue(value);
+  }
+  return result;
+}
 
 export function normalizeCheckoutConsumption(value: unknown, ingredients?: MealIngredient[] | Record<string, MealIngredient>): CheckoutConsumption {
   if (!isRecord(value)) return {};
@@ -255,8 +275,8 @@ export function normalizeCurrentMeal(value: unknown, ingredients?: MealIngredien
   const createdAt = typeof value.createdAt === 'number' && Number.isFinite(value.createdAt) ? value.createdAt : undefined; const known = ingredients ? new Set(Array.isArray(ingredients) ? ingredients.map((item) => item.id) : Object.keys(ingredients)) : undefined;
   const recipeFinishSelections = isRecord(value.recipeFinishSelections) ? Object.fromEntries(Object.entries(value.recipeFinishSelections).filter(([, finishId]) => typeof finishId === 'string' && /^[a-z0-9-]+$/.test(finishId))) as Record<string, string> : {};
   const recipeServingSelections = isRecord(value.recipeServingSelections) ? Object.fromEntries(Object.entries(value.recipeServingSelections).filter(([, serving]) => serving === 'rice' || serving === 'noodles')) as Record<string, ServingIngredientId> : {};
-  const excludedIngredientIds = uniqueStrings(value.excludedIngredientIds).filter((id) => !known || known.has(id)); const checkoutDraft = normalizeCheckoutConsumption(value.checkoutDraft, ingredients); const checkoutRecipeDrafts = normalizeCheckoutRecipeDrafts(value.checkoutRecipeDrafts, ingredients); const ingredientFreshnessDates = normalizeDateMap(value.ingredientFreshnessDates, known);
-  return { mealId: value.mealId, note: normalizeMealNote(value.note), status, availableIngredientIds: uniqueStrings(value.availableIngredientIds), ingredientFreshnessDates, proteinTarget, vegetableTarget, stapleRequired: typeof value.stapleRequired === 'boolean' ? value.stapleRequired : defaults.stapleRequired, childMode: typeof value.childMode === 'boolean' ? value.childMode : defaults.childMode, timePreference, selectedRecipeIds: uniqueStrings(value.selectedRecipeIds), recipeIngredientBindings, selectedAddons, recipeFinishSelections, recipeServingSelections, excludedIngredientIds, checkoutDraft, checkoutRecipeDrafts, ...(createdAt === undefined ? {} : { createdAt }) };
+  const excludedIngredientIds = uniqueStrings(value.excludedIngredientIds).filter((id) => !known || known.has(id)); const checkoutDraft = normalizeCheckoutConsumption(value.checkoutDraft, ingredients); const checkoutRecipeDrafts = normalizeCheckoutRecipeDrafts(value.checkoutRecipeDrafts, ingredients); const ingredientFreshnessDates = normalizeDateMap(value.ingredientFreshnessDates, known); const availableIngredientQuantities = normalizeQuantityMap(value.availableIngredientQuantities, known, ingredients);
+  return { mealId: value.mealId, note: normalizeMealNote(value.note), status, availableIngredientIds: uniqueStrings(value.availableIngredientIds), availableIngredientQuantities, ingredientFreshnessDates, proteinTarget, vegetableTarget, stapleRequired: typeof value.stapleRequired === 'boolean' ? value.stapleRequired : defaults.stapleRequired, childMode: typeof value.childMode === 'boolean' ? value.childMode : defaults.childMode, timePreference, selectedRecipeIds: uniqueStrings(value.selectedRecipeIds), recipeIngredientBindings, selectedAddons, recipeFinishSelections, recipeServingSelections, excludedIngredientIds, checkoutDraft, checkoutRecipeDrafts, ...(createdAt === undefined ? {} : { createdAt }) };
 }
 function normalizePendingCheckoutMeal(value: unknown, ingredients?: MealIngredient[] | Record<string, MealIngredient>): PendingCheckoutMeal | null {
   const meal = normalizeCurrentMeal(value, ingredients); if (!meal || !isRecord(value)) return null;
@@ -264,9 +284,11 @@ function normalizePendingCheckoutMeal(value: unknown, ingredients?: MealIngredie
   return { ...meal, status: 'cooking', queuedAt };
 }
 export function normalizeHouseholdState(value: unknown, ingredients?: MealIngredient[] | Record<string, MealIngredient>): HouseholdState {
-  const record = isRecord(value) ? value : {}; const inventory = normalizeInventory(record.inventory, ingredients); const freezerInventory = normalizeFreezerInventory(record.freezerInventory, ingredients); const thawingItems = normalizeThawingItems(record.thawingItems, ingredients); const discardedStock = normalizeDiscardedStock(record.discardedStock); const inventoryBatches = normalizeInventoryBatches(record.inventoryBatches, inventory, ingredients); let currentMeal = normalizeCurrentMeal(record.currentMeal, ingredients);
-  if (currentMeal && (!isRecord(record.currentMeal) || !('ingredientFreshnessDates' in record.currentMeal))) currentMeal = { ...currentMeal, ingredientFreshnessDates: freshnessDatesForInventory(inventoryBatches, currentMeal.availableIngredientIds, ingredients) };
+  const record = isRecord(value) ? value : {}; const inventory = normalizeInventory(record.inventory, ingredients); const freezerInventory = normalizeFreezerInventory(record.freezerInventory, ingredients); const thawingItems = normalizeThawingItems(record.thawingItems, ingredients); const discardedStock = normalizeDiscardedStock(record.discardedStock); const inventoryBatches = normalizeInventoryBatches(record.inventoryBatches, inventory, ingredients);
   const pendingCheckoutMeals = Array.isArray(record.pendingCheckoutMeals) ? record.pendingCheckoutMeals.map((entry) => normalizePendingCheckoutMeal(entry, ingredients)).filter((entry): entry is PendingCheckoutMeal => Boolean(entry)).filter((entry, index, all) => all.findIndex((candidate) => candidate.mealId === entry.mealId) === index) : [];
+  let currentMeal = normalizeCurrentMeal(record.currentMeal, ingredients);
+  if (currentMeal && (!isRecord(record.currentMeal) || !('ingredientFreshnessDates' in record.currentMeal))) currentMeal = { ...currentMeal, ingredientFreshnessDates: freshnessDatesForInventory(inventoryBatches, currentMeal.availableIngredientIds, ingredients) };
+  if (currentMeal && (!isRecord(record.currentMeal) || !('availableIngredientQuantities' in record.currentMeal))) currentMeal = { ...currentMeal, availableIngredientQuantities: availableIngredientQuantitiesForInventory(inventoryAfterQueuedReservations({ inventory, pendingCheckoutMeals }, ingredients), currentMeal.availableIngredientIds, ingredients) };
   const recentMeals = Array.isArray(record.recentMeals) ? record.recentMeals.flatMap((entry) => { if (!isRecord(entry) || typeof entry.mealId !== 'string' || !entry.mealId.trim() || typeof entry.completedAt !== 'number' || !Number.isFinite(entry.completedAt)) return []; const recipeIds = uniqueStrings(entry.recipeIds); return recipeIds.length ? [{ mealId: entry.mealId, completedAt: entry.completedAt, recipeIds }] : []; }).slice(0, RECENT_MEAL_LIMIT) : [];
   const chatImportedIssueIds: Record<string, true> = {};
   if (isRecord(record.chatImportedIssueIds)) {
@@ -358,7 +380,7 @@ export function inventoryBatchesAfterQueuedReservations(state: Pick<HouseholdSta
 
 export function createCurrentMealFromInventory(inventory: Inventory, options: Partial<MealState> & { mealId?: string; createdAt?: number } = {}, ingredients?: MealIngredient[] | Record<string, MealIngredient>, inventoryBatches: InventoryBatches = {}): CurrentMeal {
   const base = defaultMealState(); const available = availableIngredientIds(inventory, ingredients);
-  return { mealId: options.mealId ?? createMealId(), note: '', status: 'selecting', availableIngredientIds: available, ingredientFreshnessDates: options.ingredientFreshnessDates ?? freshnessDatesForInventory(inventoryBatches, available, ingredients), proteinTarget: options.proteinTarget ?? base.proteinTarget, vegetableTarget: options.vegetableTarget ?? base.vegetableTarget, stapleRequired: options.stapleRequired ?? base.stapleRequired, childMode: options.childMode ?? base.childMode, timePreference: options.timePreference ?? base.timePreference, selectedRecipeIds: [], recipeIngredientBindings: {}, selectedAddons: [], recipeFinishSelections: {}, recipeServingSelections: {}, excludedIngredientIds: [], checkoutDraft: {}, checkoutRecipeDrafts: {}, createdAt: options.createdAt ?? Date.now() };
+  return { mealId: options.mealId ?? createMealId(), note: '', status: 'selecting', availableIngredientIds: available, availableIngredientQuantities: options.availableIngredientQuantities ?? availableIngredientQuantitiesForInventory(inventory, available, ingredients), ingredientFreshnessDates: options.ingredientFreshnessDates ?? freshnessDatesForInventory(inventoryBatches, available, ingredients), proteinTarget: options.proteinTarget ?? base.proteinTarget, vegetableTarget: options.vegetableTarget ?? base.vegetableTarget, stapleRequired: options.stapleRequired ?? base.stapleRequired, childMode: options.childMode ?? base.childMode, timePreference: options.timePreference ?? base.timePreference, selectedRecipeIds: [], recipeIngredientBindings: {}, selectedAddons: [], recipeFinishSelections: {}, recipeServingSelections: {}, excludedIngredientIds: [], checkoutDraft: {}, checkoutRecipeDrafts: {}, createdAt: options.createdAt ?? Date.now() };
 }
 export function createCurrentMealAfterReservations(state: Pick<HouseholdState, 'inventory' | 'inventoryBatches' | 'pendingCheckoutMeals'>, options: Partial<MealState> & { mealId?: string; createdAt?: number } = {}, ingredients?: MealIngredient[] | Record<string, MealIngredient>) {
   return createCurrentMealFromInventory(inventoryAfterQueuedReservations(state, ingredients), options, ingredients, inventoryBatchesAfterQueuedReservations(state, ingredients));
@@ -371,8 +393,8 @@ export function queueCurrentMealForCheckout(state: HouseholdState, ingredients?:
   return { ...base, currentMeal: createCurrentMealAfterReservations(base, { mealId: options.nextMealId, createdAt: queuedAt }, ingredients), activeStep: 'recipes' };
 }
 
-export function mealToEngineState(meal: CurrentMeal): MealState { return { availableIngredientIds: [...meal.availableIngredientIds], ingredientFreshnessDates: { ...meal.ingredientFreshnessDates }, proteinTarget: meal.proteinTarget, vegetableTarget: meal.vegetableTarget, stapleRequired: meal.stapleRequired, childMode: meal.childMode, timePreference: meal.timePreference, selectedRecipeIds: [...meal.selectedRecipeIds], recipeIngredientBindings: { ...meal.recipeIngredientBindings }, selectedAddons: [...meal.selectedAddons], recipeFinishSelections: { ...meal.recipeFinishSelections }, recipeServingSelections: { ...meal.recipeServingSelections } }; }
-export function engineStateToMeal(meal: CurrentMeal, state: MealState): CurrentMeal { return { ...meal, availableIngredientIds: [...state.availableIngredientIds], ingredientFreshnessDates: { ...(state.ingredientFreshnessDates ?? meal.ingredientFreshnessDates) }, proteinTarget: state.proteinTarget, vegetableTarget: state.vegetableTarget, stapleRequired: state.stapleRequired, childMode: state.childMode, timePreference: state.timePreference, selectedRecipeIds: [...state.selectedRecipeIds], recipeIngredientBindings: { ...state.recipeIngredientBindings }, selectedAddons: [...(state.selectedAddons ?? [])], recipeFinishSelections: { ...state.recipeFinishSelections }, recipeServingSelections: { ...state.recipeServingSelections } }; }
+export function mealToEngineState(meal: CurrentMeal): MealState { return { availableIngredientIds: [...meal.availableIngredientIds], availableIngredientQuantities: { ...meal.availableIngredientQuantities }, ingredientFreshnessDates: { ...meal.ingredientFreshnessDates }, proteinTarget: meal.proteinTarget, vegetableTarget: meal.vegetableTarget, stapleRequired: meal.stapleRequired, childMode: meal.childMode, timePreference: meal.timePreference, selectedRecipeIds: [...meal.selectedRecipeIds], recipeIngredientBindings: { ...meal.recipeIngredientBindings }, selectedAddons: [...meal.selectedAddons], recipeFinishSelections: { ...meal.recipeFinishSelections }, recipeServingSelections: { ...meal.recipeServingSelections } }; }
+export function engineStateToMeal(meal: CurrentMeal, state: MealState): CurrentMeal { return { ...meal, availableIngredientIds: [...state.availableIngredientIds], availableIngredientQuantities: { ...(state.availableIngredientQuantities ?? meal.availableIngredientQuantities) }, ingredientFreshnessDates: { ...(state.ingredientFreshnessDates ?? meal.ingredientFreshnessDates) }, proteinTarget: state.proteinTarget, vegetableTarget: state.vegetableTarget, stapleRequired: state.stapleRequired, childMode: state.childMode, timePreference: state.timePreference, selectedRecipeIds: [...state.selectedRecipeIds], recipeIngredientBindings: { ...state.recipeIngredientBindings }, selectedAddons: [...(state.selectedAddons ?? [])], recipeFinishSelections: { ...state.recipeFinishSelections }, recipeServingSelections: { ...state.recipeServingSelections } }; }
 export function validOptionalAddons(meal: CurrentMeal, recipes: MealRecipe[], optionalGroups: MealOptionalGroup[]) {
   const selected = new Set(meal.selectedRecipeIds); const recipeMap = new Map(recipes.map((recipe) => [recipe.id, recipe])); const seen = new Set<string>();
   return meal.selectedAddons.filter((addon) => { const recipe = recipeMap.get(addon.mainRecipeId); if (!recipe || !selected.has(recipe.id) || !optionalIngredientForRecipe(recipe, addon.addonType, addon.ingredientId, optionalGroups)) return false; if ((meal.recipeIngredientBindings[recipe.id] ?? []).includes(addon.ingredientId)) return false; const key = `${addon.mainRecipeId}\u0000${addon.addonType}\u0000${addon.ingredientId}`; if (seen.has(key)) return false; seen.add(key); return true; });

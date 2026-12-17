@@ -93,7 +93,8 @@
             "recipeFinishSelections": { "$recipeId": { ".validate": "newData.isString() && newData.val().length > 0" } },
             "recipeServingSelections": { "$recipeId": { ".validate": "newData.isString() && (newData.val() == 'rice' || newData.val() == 'noodles')" } },
             "excludedIngredientIds": { "$index": { ".validate": "newData.isString() && newData.val().length > 0" } },
-            "ingredientFreshnessDates": { "$ingredientId": { ".validate": "newData.isString() && newData.val().matches(/^[0-9]{4}-[0-9]{2}-[0-9]{2}$/)" } }
+            "ingredientFreshnessDates": { "$ingredientId": { ".validate": "newData.isString() && newData.val().matches(/^[0-9]{4}-[0-9]{2}-[0-9]{2}$/)" } },
+            "availableIngredientQuantities": { "$ingredientId": { ".validate": "newData.isNumber() && newData.val() > 0 && newData.val() % 0.5 == 0" } }
           },
           "activeStep": { ".validate": "newData.isString() && (newData.val() == 'inventory' || newData.val() == 'recipes' || newData.val() == 'cook' || newData.val() == 'checkout')" }
         },

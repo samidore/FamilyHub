@@ -216,9 +216,9 @@ const contributionText = (recipe: (typeof recipes)[number]) => [
   <script id="meal-firebase-config" type="application/json" is:inline set:html={clientFirebaseConfig}></script>
   <script>
     import { mealGoalLabel } from '../lib/mealCandidateUi';
-    import { aggregateSelection, bindRecipeIngredients, calendarDateKey, defaultMealState, freshnessAgeDays, freshnessPriorityAgeDays, rankCandidates, reconcileMealState, resolveRecipeChildCoverage, timeFit, unmetCompletionRequirements } from '../lib/mealEngine';
+    import { aggregateSelection, bindRecipeIngredients, calendarDateKey, candidateAvailableIngredientIds, defaultMealState, freshnessAgeDays, freshnessPriorityAgeDays, rankCandidates, reconcileMealState, resolveRecipeChildCoverage, timeFit, unmetCompletionRequirements } from '../lib/mealEngine';
     import type { MealIngredient, MealRecipe, MealState, TimePreference } from '../lib/mealEngine';
-    import { addStock, adjustFrozenAggregate, adjustInventoryBatch, adjustReadyAggregate, advanceMealToCooking, cancelThaw, cleanupDiscardedStock, completeThaw, createCurrentMealFromInventory, discardStock, freshnessDatesForInventory, reconcileCurrentMeal, reconcileDueThawing, resetRecipeSelection, setCurrentMealStatus, startThaw, toggleInventoryItem, undoDiscard, type CurrentMeal, type HouseholdState } from '../lib/household';
+    import { addStock, adjustFrozenAggregate, adjustInventoryBatch, adjustReadyAggregate, advanceMealToCooking, availableIngredientQuantitiesForInventory, cancelThaw, cleanupDiscardedStock, completeThaw, createCurrentMealFromInventory, discardStock, freshnessDatesForInventory, inventoryAfterQueuedReservations, inventoryBatchesAfterQueuedReservations, reconcileCurrentMeal, reconcileDueThawing, resetRecipeSelection, setCurrentMealStatus, startThaw, toggleInventoryItem, undoDiscard, type CurrentMeal, type HouseholdState } from '../lib/household';
     import { createHouseholdRepository, type RepositoryStatus } from '../lib/householdRepository';
     type View = 'build' | 'complete' | 'cook';
     type Payload = { version: string; starterSections: { id: string; labelZh: string }[]; optionalGroups: import('../lib/mealEngine').MealOptionalGroup[]; ingredients: (MealIngredient & { visible?: boolean; section?: string })[]; recipes: MealRecipe[] };
@@ -247,7 +247,7 @@ const contributionText = (recipe: (typeof recipes)[number]) => [
     state = reconcileMealState({ ...state, availableIngredientIds: state.availableIngredientIds.filter((id) => ingredientById.has(id)) }, recipes, ingredients, optionalGroups);
 
     function mealStateFromCurrentMeal(meal: CurrentMeal): MealState {
-      return { availableIngredientIds: [...meal.availableIngredientIds], ingredientFreshnessDates: { ...meal.ingredientFreshnessDates }, proteinTarget: meal.proteinTarget, vegetableTarget: meal.vegetableTarget, stapleRequired: meal.stapleRequired, childMode: meal.childMode, timePreference: meal.timePreference, selectedRecipeIds: [...meal.selectedRecipeIds], recipeIngredientBindings: { ...meal.recipeIngredientBindings }, selectedAddons: [...meal.selectedAddons], recipeFinishSelections: { ...meal.recipeFinishSelections }, recipeServingSelections: { ...meal.recipeServingSelections } };
+      return { availableIngredientIds: [...meal.availableIngredientIds], availableIngredientQuantities: { ...meal.availableIngredientQuantities }, ingredientFreshnessDates: { ...meal.ingredientFreshnessDates }, proteinTarget: meal.proteinTarget, vegetableTarget: meal.vegetableTarget, stapleRequired: meal.stapleRequired, childMode: meal.childMode, timePreference: meal.timePreference, selectedRecipeIds: [...meal.selectedRecipeIds], recipeIngredientBindings: { ...meal.recipeIngredientBindings }, selectedAddons: [...meal.selectedAddons], recipeFinishSelections: { ...meal.recipeFinishSelections }, recipeServingSelections: { ...meal.recipeServingSelections } };
     }
 
     const app = document.querySelector<HTMLElement>('.meal-builder-app')!; app.dataset.enhanced = 'true';
@@ -277,7 +277,9 @@ const contributionText = (recipe: (typeof recipes)[number]) => [
         const next = await repository.transaction((current) => {
           if (step === 'inventory') return { ...current, activeStep: 'inventory' };
           if (step === 'recipes') {
-            const existing = current.currentMeal ? resnapshotMeal(current.currentMeal, current.inventory, current.inventoryBatches) : createCurrentMealFromInventory(current.inventory, {}, ingredients, current.inventoryBatches);
+            const planning = inventoryAfterQueuedReservations(current, ingredients);
+            const batches = inventoryBatchesAfterQueuedReservations(current, ingredients);
+            const existing = current.currentMeal ? resnapshotMeal(current.currentMeal, planning, batches) : createCurrentMealFromInventory(planning, {}, ingredients, batches);
             const meal = mutator ? mutator(existing) : { ...existing, status: 'selecting' as const };
             return { ...current, activeStep: 'recipes', currentMeal: meal };
           }
@@ -303,7 +305,13 @@ const contributionText = (recipe: (typeof recipes)[number]) => [
       const excluded = meal.excludedIngredientIds.filter((id) => stocked.has(id));
       const availableIngredientIds = [...stocked].filter((id) => !excluded.includes(id));
       const ingredientFreshnessDates = inventoryBatches ? freshnessDatesForInventory(inventoryBatches, availableIngredientIds, ingredients) : meal.ingredientFreshnessDates;
-      return reconcileCurrentMeal({ ...meal, availableIngredientIds, ingredientFreshnessDates, excludedIngredientIds: excluded }, recipes, ingredients, optionalGroups);
+      const availableIngredientQuantities = inventoryBatches
+        ? availableIngredientQuantitiesForInventory(inventory, availableIngredientIds, ingredients)
+        : Object.fromEntries(availableIngredientIds.flatMap((id) => {
+            const quantity = meal.availableIngredientQuantities[id] ?? availableIngredientQuantitiesForInventory(inventoryAfterQueuedReservations(household, ingredients), [id], ingredients)[id];
+            return typeof quantity === 'number' ? [[id, quantity] as const] : [];
+          }));
+      return reconcileCurrentMeal({ ...meal, availableIngredientIds, availableIngredientQuantities, ingredientFreshnessDates, excludedIngredientIds: excluded }, recipes, ingredients, optionalGroups);
     };
     const setView = (next: View) => { view = next; builder.hidden = next !== 'build'; complete.hidden = next !== 'complete'; cook.hidden = next !== 'cook'; save(); window.scrollTo({ top: 0 }); };
     const bindingIsExpiring = (binding: (string | null | undefined)[]) => freshnessPriorityAgeDays(binding, state.ingredientFreshnessDates, ingredients) > 0;
@@ -486,11 +494,12 @@ const contributionText = (recipe: (typeof recipes)[number]) => [
         const freshnessBadge = document.querySelector<HTMLElement>(`[data-selected-freshness-badge="${CSS.escape(recipe.id)}"]`);
         if (freshnessBadge) freshnessBadge.hidden = !bindingIsExpiring(binding);
       });
+      const candidateAvailable = new Set(candidateAvailableIngredientIds(recipes, state, ingredients));
       const candidates = rankCandidates(recipes, state, ingredients, draftBindings, household.recentMeals.map((meal) => meal.recipeIds), calendarDateKey(), optionalGroups); const candidateIds = new Set(candidates.map((recipe) => recipe.id));
       document.querySelectorAll<HTMLElement>('[data-meal-recipe]').forEach((card) => { card.hidden = !candidateIds.has(card.dataset.mealRecipe!); });
       candidates.forEach((recipe) => {
         const card = document.querySelector<HTMLElement>(`[data-meal-recipe="${CSS.escape(recipe.id)}"]`)!;
-        const binding = renderRecipeBindings(recipe, card, available);
+        const binding = renderRecipeBindings(recipe, card, candidateAvailable);
         card.querySelector<HTMLElement>('[data-candidate-freshness-badge]')!.hidden = !bindingIsExpiring(binding);
         const badge = card.querySelector<HTMLElement>('[data-time-badge]')!; const fit = timeFit(recipe, state.timePreference); badge.hidden = !fit.label; badge.textContent = fit.label; recipeGrid.append(card);
       });

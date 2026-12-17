@@ -2,13 +2,14 @@
   import {
     bindRecipeIngredients,
     calendarDateKey,
+    candidateAvailableIngredientIds,
     freshnessAgeDays,
     freshnessIngredientIdsForRecipe,
     type MealIngredient,
     type MealOptionalGroup,
     type MealRecipe,
   } from '../lib/mealEngine';
-  import type { CurrentMeal, HouseholdState } from '../lib/household';
+  import { mealToEngineState, type CurrentMeal, type HouseholdState } from '../lib/household';
   import { createHouseholdRepository } from '../lib/householdRepository';
 
   type Payload = { ingredients: MealIngredient[]; optionalGroups: MealOptionalGroup[]; recipes: MealRecipe[] };
@@ -53,9 +54,9 @@
     return signals.sort((left, right) => right.ageDays - left.ageDays || left.label.localeCompare(right.label, 'zh-CN'));
   }
 
-  function candidateBinding(recipe: MealRecipe, meal: CurrentMeal, card: HTMLElement) {
+  function candidateBinding(recipe: MealRecipe, meal: CurrentMeal, card: HTMLElement, availableIds: string[]) {
     const existing = meal.recipeIngredientBindings[recipe.id] ?? [];
-    const binding = bindRecipeIngredients(recipe, meal.availableIngredientIds, existing, meal.ingredientFreshnessDates);
+    const binding = bindRecipeIngredients(recipe, availableIds, existing, meal.ingredientFreshnessDates);
     card.querySelectorAll<HTMLSelectElement>('[data-binding-recipe]').forEach((select) => {
       if (select.dataset.bindingRecipe !== recipe.id) return;
       const index = Number(select.dataset.bindingIndex);
@@ -64,8 +65,8 @@
     return binding;
   }
 
-  function signalsForRecipe(recipe: MealRecipe, binding: (string | null | undefined)[], meal: CurrentMeal) {
-    return freshnessSignals(freshnessIngredientIdsForRecipe(recipe, binding, meal.availableIngredientIds, optionalGroups), meal);
+  function signalsForRecipe(recipe: MealRecipe, binding: (string | null | undefined)[], meal: CurrentMeal, availableIds = meal.availableIngredientIds) {
+    return freshnessSignals(freshnessIngredientIdsForRecipe(recipe, binding, availableIds, optionalGroups), meal);
   }
 
   function hourglass() {
@@ -109,6 +110,7 @@
     if (!meal) { hideAll(); return; }
 
     const selected = new Set(meal.selectedRecipeIds);
+    const candidateAvailable = candidateAvailableIngredientIds(recipes, mealToEngineState(meal), ingredients);
     for (const recipe of recipes) {
       const selectedHost = document.querySelector<HTMLElement>(`[data-selected-freshness-badge="${CSS.escape(recipe.id)}"]`);
       if (selected.has(recipe.id)) {
@@ -118,7 +120,7 @@
 
       const card = document.querySelector<HTMLElement>(`[data-meal-recipe="${CSS.escape(recipe.id)}"]`);
       if (!card) continue;
-      renderBadge(card.querySelector<HTMLElement>('[data-candidate-freshness-badge]'), signalsForRecipe(recipe, candidateBinding(recipe, meal, card), meal));
+      renderBadge(card.querySelector<HTMLElement>('[data-candidate-freshness-badge]'), signalsForRecipe(recipe, candidateBinding(recipe, meal, card, candidateAvailable), meal, candidateAvailable));
     }
   }
 

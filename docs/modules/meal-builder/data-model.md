@@ -124,13 +124,14 @@ inventoryBatches/{ingredientId}/{YYYY-MM-DD} = positive half-unit number
 
 Same-day additions merge under the same date key; different dates remain separate. The sum of a FIFO Ingredient's dated batches must equal its aggregate counted inventory quantity. Aggregate decreases and checkout consume oldest date keys first. Presence-only and non-FIFO Ingredients never require batch metadata.
 
-A current meal stores only the oldest date needed for its ranking snapshot:
+A current meal stores the counted quantities and oldest FIFO dates needed for its candidate availability and ranking snapshot:
 
 ```text
+currentMeal/availableIngredientQuantities/{ingredientId} = positive half-unit number
 currentMeal/ingredientFreshnessDates/{ingredientId} = YYYY-MM-DD
 ```
 
-This is deliberately not a copy of full batch quantities or static threshold data. Entering/resnapshotting Recipes refreshes the availability and oldest-date snapshot; later inventory edits do not rewrite a meal already being planned. Candidate ranking and the freshness badge combine that frozen date with the current canonical Ingredient's `freshness_priority_days`. Checkout still validates against live aggregate inventory and live FIFO batches atomically.
+This is deliberately not a copy of full batch quantities or static threshold data. Entering/resnapshotting Recipes refreshes the availability, post-reservation counted quantities, and oldest-date snapshot; later inventory edits do not rewrite a meal already being planned. Candidate availability deducts 1 unit per selected Recipe hard/`one_of` counted binding from `availableIngredientQuantities` (leaving presence-only and optional Ingredients unallocated), and candidate ranking and the freshness badge combine the frozen date with the current canonical Ingredient's `freshness_priority_days`. Checkout still validates against live aggregate inventory and live FIFO batches atomically.
 
 Pre-existing aggregate FIFO stock that has no batch metadata is migrated once to `2026-08-18`. The migration date is intentionally coarse: it provides deterministic ordering for stock known to predate the feature without claiming a historical purchase date that was never recorded.
 

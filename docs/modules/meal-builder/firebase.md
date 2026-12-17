@@ -84,13 +84,14 @@ The runtime keeps the sum of dated batches equal to the aggregate counted quanti
 
 Content version 1.24 has one explicit Ingredient-ID migration: legacy `boneless-skinless-chicken-thighs` and `bone-in-chicken-thighs` both canonicalize to `chicken-thighs`. Canonicalization occurs before normal unknown-ID filtering. If more than one of those keys exists, aggregate quantities are added; FIFO quantities are merged by date; the oldest freshness-snapshot date wins; and current-meal availability, bindings, exclusions, legacy flat checkout draft, and Recipe-scoped Checkout Actual Ingredient IDs are rewritten to the canonical ID. On the first connected read that still contains either legacy ID, the Firebase repository commits the canonicalized state with a Realtime Database transaction. Subsequent reads contain only `chicken-thighs`.
 
-Current-meal ranking stores only the oldest-date snapshot it needs:
+Current-meal candidate availability and ranking store the post-reservation counted-quantity and oldest-date snapshots:
 
 ```text
+households/{householdId}/state/currentMeal/availableIngredientQuantities/{ingredientId} = positive half-unit number
 households/{householdId}/state/currentMeal/ingredientFreshnessDates/{ingredientId} = YYYY-MM-DD
 ```
 
-Entering/resnapshotting Recipes refreshes this map from live batch state. Inventory edits afterward do not rewrite that current-meal snapshot. Checkout still reads the latest live inventory and FIFO batches and commits all deductions atomically.
+Entering/resnapshotting Recipes refreshes these maps from live inventory/batch state after queued reservations. Inventory edits afterward do not rewrite that current-meal snapshot. Checkout still reads the latest live inventory and FIFO batches and commits all deductions atomically.
 
 A whole-meal note is stored as `currentMeal/note` (optional free text, up to 1000 characters). It remains independent of Recipe composition, persists across devices, and follows a meal into `pendingCheckoutMeals` until checkout; the next meal starts without the previous note. It is not written to the short `recentMeals` history.
 

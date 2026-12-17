@@ -12,6 +12,7 @@
     COUNTED_INVENTORY_STEP,
     applyQueuedCheckoutComposition,
     availableIngredientIds,
+    availableIngredientQuantitiesForInventory,
     checkoutRecipeDraftsForMeal,
     createCurrentMealFromInventory,
     createMealId,
@@ -135,7 +136,7 @@
     const planning = inventoryAfterQueuedReservations(state, ingredients); const batches = inventoryBatchesAfterQueuedReservations(state, ingredients);
     if (!state.currentMeal) return { ...state, currentMeal: createCurrentMealFromInventory(planning, {}, ingredients, batches), activeStep: 'recipes' as const };
     const stocked = new Set(availableIngredientIds(planning, ingredients)); const excluded = state.currentMeal.excludedIngredientIds.filter((id) => stocked.has(id)); const available = [...stocked].filter((id) => !excluded.includes(id));
-    const meal = reconcileCurrentMeal({ ...state.currentMeal, status: 'selecting', availableIngredientIds: available, ingredientFreshnessDates: freshnessDatesForInventory(batches, available, ingredients), excludedIngredientIds: excluded, checkoutDraft: {}, checkoutRecipeDrafts: {} }, recipes, ingredients, optionalGroups);
+    const meal = reconcileCurrentMeal({ ...state.currentMeal, status: 'selecting', availableIngredientIds: available, availableIngredientQuantities: availableIngredientQuantitiesForInventory(planning, available, ingredients), ingredientFreshnessDates: freshnessDatesForInventory(batches, available, ingredients), excludedIngredientIds: excluded, checkoutDraft: {}, checkoutRecipeDrafts: {} }, recipes, ingredients, optionalGroups);
     return { ...state, currentMeal: meal, activeStep: 'recipes' as const };
   }
 

@@ -2,6 +2,7 @@
   import {
     bindRecipeIngredients,
     calendarDateKey,
+    candidateAvailableIngredientIds,
     defaultFinishId,
     finishForRecipe,
     finishOptionsForRecipe,
@@ -74,10 +75,11 @@
     requestAnimationFrame(() => { live.textContent = text; });
   };
 
-  function selectableIngredientIds(state: HouseholdState, meal: CurrentMeal) {
+  function selectableIngredientIds(state: HouseholdState, meal: CurrentMeal, excludeRecipeId?: string) {
     const liveIds = new Set(availableIngredientIds(state.inventory, ingredients));
     const excluded = new Set(meal.excludedIngredientIds ?? []);
-    return new Set(meal.availableIngredientIds.filter((id) => liveIds.has(id) && !excluded.has(id)));
+    const remainingIds = candidateAvailableIngredientIds(recipes, mealToEngineState(meal), ingredients, excludeRecipeId);
+    return new Set(remainingIds.filter((id) => liveIds.has(id) && !excluded.has(id)));
   }
 
   function persistedOptional(meal: CurrentMeal, recipeId: string, groupId: string, ingredientId: string) {
@@ -290,7 +292,7 @@
 
   function renderDraftEditor(recipe: MealRecipe, draft: PlanDraft) {
     const meal = household.currentMeal;
-    const selectable = meal ? selectableIngredientIds(household, meal) : new Set<string>();
+    const selectable = meal ? selectableIngredientIds(household, meal, draft.mode === 'edit' ? draft.recipeId : undefined) : new Set<string>();
     const editor = document.createElement('section');
     editor.className = 'meal-recipe-plan-draft';
     editor.dataset.recipePlanDraft = recipe.id;
@@ -408,7 +410,7 @@
     const requirement = recipe?.requirements[index];
     const meal = household.currentMeal;
     if (!recipe || !requirement || !requirement.anyOf.includes(ingredientId) || !meal) return;
-    const selectable = selectableIngredientIds(household, meal);
+    const selectable = selectableIngredientIds(household, meal, planDraft.mode === 'edit' ? planDraft.recipeId : undefined);
     if (!selectable.has(ingredientId) && planDraft.bindings[index] !== ingredientId) {
       announce(`库存里现在没有${nameFor(ingredientId)}，不能选。`);
       return;
@@ -427,7 +429,7 @@
     if (!recipe || !meal || !entry || planDraft.bindings.includes(ingredientId)) return;
 
     const existing = planDraft.optionalAddons.some((addon) => addon.addonType === groupId && addon.ingredientId === ingredientId);
-    if (!existing && !selectableIngredientIds(household, meal).has(ingredientId)) {
+    if (!existing && !selectableIngredientIds(household, meal, planDraft.mode === 'edit' ? planDraft.recipeId : undefined).has(ingredientId)) {
       announce(`库存里现在没有${nameFor(ingredientId)}，不能选。`);
       return;
     }
@@ -456,7 +458,7 @@
       return;
     }
     const serving = value as ServingIngredientId;
-    if (!servingOptionsForRecipe(recipe, selectableIngredientIds(household, meal), planDraft.servingIngredientId).includes(serving)) {
+    if (!servingOptionsForRecipe(recipe, selectableIngredientIds(household, meal, planDraft.mode === 'edit' ? planDraft.recipeId : undefined), planDraft.servingIngredientId).includes(serving)) {
       announce('库存里当前没有这份主食。');
       return;
     }
@@ -481,7 +483,7 @@
         const alreadySelected = meal.selectedRecipeIds.includes(recipe.id);
         if ((draft.mode === 'new' && alreadySelected) || (draft.mode === 'edit' && !alreadySelected)) return state;
 
-        const selectable = selectableIngredientIds(state, meal);
+        const selectable = selectableIngredientIds(state, meal, draft.mode === 'edit' ? recipe.id : undefined);
         const priorBinding = meal.recipeIngredientBindings[recipe.id] ?? [];
         const bindings = recipe.requirements.map((requirement, index) => {
           const id = draft.bindings[index];
