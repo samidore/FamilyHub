@@ -26,6 +26,7 @@ import {
 } from './householdSession.ts';
 import { onValue, ref, runTransaction, type DatabaseReference, type DataSnapshot } from 'firebase/database';
 import { createMockHousehold, mockName } from '../dev/householdMock.ts';
+import { mealSelectionChanged, notifyPushWorker } from './pushNotify.ts';
 
 export type { FirebaseConfig } from './householdSession.ts';
 export { firebaseConfigKeys, googleIdentity, hasAnyFirebaseConfig, hasCompleteFirebaseConfig, shouldUseRedirectFallback } from './householdSession.ts';
@@ -187,6 +188,7 @@ export class FirebaseHouseholdRepository implements HouseholdRepository {
   readonly ready: Promise<void>;
   private readonly session: FirebaseHouseholdSession;
   private readonly stateRef: DatabaseReference;
+  private readonly pushWorkerUrl?: string;
   private readonly ingredients?: MealIngredient[] | Record<string, MealIngredient>;
   private readonly recipes?: MealRecipe[];
   private readonly listeners = new Set<StateListener>();
@@ -200,6 +202,7 @@ export class FirebaseHouseholdRepository implements HouseholdRepository {
 
   constructor(config: FirebaseConfig, options: FirebaseRepositoryOptions = {}) {
     this.householdId = config.householdId;
+    this.pushWorkerUrl = config.pushWorkerUrl;
     this.ingredients = options.ingredients;
     this.recipes = options.recipes;
     this.session = new FirebaseHouseholdSession(config);
@@ -298,8 +301,13 @@ export class FirebaseHouseholdRepository implements HouseholdRepository {
   }
 
   private async remoteTransaction(mutator: (state: HouseholdState) => HouseholdState) {
+    const before = this.getSnapshot();
     const transaction = await runTransaction(this.stateRef, (value) => householdTransactionStep(value, mutator, this.ingredients));
-    return normalizePersistedState(transaction.snapshot.val(), this.ingredients);
+    const next = normalizePersistedState(transaction.snapshot.val(), this.ingredients);
+    if (transaction.committed && mealSelectionChanged(before, next)) {
+      void notifyPushWorker(this.session, this.pushWorkerUrl, 'meal');
+    }
+    return next;
   }
   private assertReady() { if (this.status.connection !== 'connected') throw new Error(this.status.error ?? '家庭连接尚未准备好'); }
   private setStateFromSnapshot(snapshot: DataSnapshot) { this.setState(normalizePersistedState(snapshot.val(), this.ingredients)); }

@@ -13,6 +13,7 @@ import {
 import { get, onValue, ref, runTransaction, type DatabaseReference, type DataSnapshot } from 'firebase/database';
 import type { User } from 'firebase/auth';
 import { createMockNotebook, mockName } from '../dev/householdMock.ts';
+import { notebookNotificationRelevant, notifyPushWorker } from './pushNotify.ts';
 
 export type NotebookRepositoryConnection = 'local' | 'signed-out' | 'connecting' | 'pending' | 'connected' | 'error';
 export interface NotebookRepositoryStatus {
@@ -92,6 +93,7 @@ export class FirebaseNotebookRepository implements NotebookRepository {
   readonly ready: Promise<void>;
   private readonly session: FirebaseHouseholdSession;
   private readonly notebookRef: DatabaseReference;
+  private readonly pushWorkerUrl?: string;
   private readonly listeners = new Set<NotebookStateListener>();
   private state: NotebookState = defaultNotebookState();
   private status: NotebookRepositoryStatus = { connection: 'connecting', label: '正在恢复登录状态…' };
@@ -102,6 +104,7 @@ export class FirebaseNotebookRepository implements NotebookRepository {
 
   constructor(config: FirebaseConfig) {
     this.householdId = config.householdId;
+    this.pushWorkerUrl = config.pushWorkerUrl;
     this.session = new FirebaseHouseholdSession(config);
     this.notebookRef = ref(this.session.database, `households/${config.householdId}/notebook`);
     this.ready = this.initialize();
@@ -115,8 +118,13 @@ export class FirebaseNotebookRepository implements NotebookRepository {
   async transaction(mutator: (current: NotebookState) => NotebookState) {
     await this.ready.catch(() => undefined);
     this.assertReady();
+    const before = this.getSnapshot();
     const transaction = await runTransaction(this.notebookRef, (value) => notebookTransactionStep(value, mutator, () => this.getCurrentMemberDisplayName()));
+    const next = normalizeNotebookState(transaction.snapshot.val());
     this.setStateFromSnapshot(transaction.snapshot);
+    if (transaction.committed && notebookNotificationRelevant(before, next)) {
+      void notifyPushWorker(this.session, this.pushWorkerUrl, 'notebook');
+    }
     return this.getSnapshot();
   }
   signInWithGoogle() { return this.session.signInWithGoogle(); }
