@@ -17,16 +17,17 @@ main_protein_category: lamb
 main_protein_ingredient_ids:
   - lamb-shanks
 supporting_protein_ingredient_ids: []
-vegetable_ingredient_ids:
-  - carrot
-  - onion
+optional_groups:
+  - add-carrot
+  - add-onion
+vegetable_ingredient_ids: []
 meal_contribution:
   protein: 1
-  vegetable: 1
+  vegetable: 0
   staple: 0
 child_coverage:
   protein: true
-  vegetable: true
+  vegetable: false
 integral_staple_ingredient_ids: []
 recommended_staple_ingredient_ids:
   - potato
@@ -49,10 +50,6 @@ detail_level: cookable
 ingredients:
   - ingredient_id: lamb-shanks
     role: main-protein
-  - ingredient_id: carrot
-    role: vegetable
-  - ingredient_id: onion
-    role: vegetable
 steps:
   - 羊腱擦干，用盐和黑胡椒均匀调味；洋葱、胡萝卜和西芹切细丁。Instant Pot Sauté 加油将羊腱各面煎褐后盛出。
   - 炒洋葱、蒜至香，再加入胡萝卜、西芹炒软；加入红酒、鸡汤、碎番茄、番茄膏、百里香和月桂叶搅匀，充分刮净锅底。
@@ -65,5 +62,5 @@ adult_finish: 孩子份盛出后，成人可按菜式另加辣椒油、辣椒粉
 substitutions: []
 cook_ingredients:
   - 羊腱：2只，每只约350–400 g
-  - 洋葱：1/2个细丁；胡萝卜1/2 cup细丁；西芹1/2 cup细丁
+  - 洋葱：1/2个细丁（可选）；胡萝卜1/2 cup细丁（可选）；西芹1/2 cup细丁（可选）
   - 压力红酒炖汁：盐1/2 tsp；黑胡椒1/2 tsp；橄榄油1–1.5 Tbsp；蒜末1–2瓣；干红酒1 1/4 cups；罐装碎番茄400 g；番茄膏1 Tbsp；低盐鸡汤1 cup；百里香2–3枝或干1 tsp；月桂叶1片；压力阶段总薄液体不足时补水至1.5 cups

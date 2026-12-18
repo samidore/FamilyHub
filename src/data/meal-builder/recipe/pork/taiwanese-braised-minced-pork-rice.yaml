@@ -18,9 +18,9 @@ main_protein_ingredient_ids:
   - ground-pork
 supporting_protein_ingredient_ids: []
 optional_groups:
+  - add-fresh-shiitake
   - one-pot-mix
-vegetable_ingredient_ids:
-  - fresh-shiitake
+vegetable_ingredient_ids: []
 meal_contribution:
   protein: 0.5
   vegetable: 0
@@ -50,8 +50,6 @@ detail_level: cookable
 ingredients:
   - ingredient_id: ground-pork
     role: main-protein
-  - ingredient_id: fresh-shiitake
-    role: vegetable
   - ingredient_id: rice
     role: integral-staple
 steps:
@@ -67,7 +65,7 @@ adult_finish: 孩子份盛出后，成人可按菜式另加辣椒油、辣椒粉
 substitutions: []
 cook_ingredients:
   - 猪绞肉：450 g
-  - 鲜香菇：150 g，切小丁
+  - 鲜香菇：150 g，切小丁（可选）
   - 米饭：3碗熟饭
   - 肉燥卤汁：绍兴酒 3 Tbsp；糖 1 Tbsp；生抽 2 Tbsp；老抽 1 Tbsp；蚝油 1 Tbsp；白胡椒 1/2 tsp；五香粉 1/4 tsp；水 2 cups
   - 肉燥卤汁水 1 1/2 cups 用于压力阶段；预留其余卤汁供泄压后调浓淡。

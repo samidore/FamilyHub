@@ -16,6 +16,7 @@ import {
   defaultCheckoutConsumption,
   normalizeHouseholdState,
   queueCurrentMealForCheckout,
+  reconcileCurrentMeal,
   resetRecipeSelection,
   setCurrentMealStatus,
   startThaw,
@@ -366,4 +367,29 @@ test('current-meal snapshot records post-reservation counted quantities and back
 
   const preserved = normalizeHouseholdState({ inventory: { pork: 5, tofu: 5 }, currentMeal: meal }, ingredients);
   assert.deepEqual(preserved.currentMeal?.availableIngredientQuantities, { pork: 2, tofu: 1.5 });
+});
+
+test('reconcileCurrentMeal and checkoutRecipeDraftsForMeal discard stale removed hard-ingredient bindings', () => {
+  const staleMeal = {
+    ...createCurrentMealFromInventory({ pork: 2, tofu: 2 }, { mealId: 'stale-veg' }, ingredients),
+    status: 'cooking',
+    selectedRecipeIds: ['compose'],
+    recipeIngredientBindings: { compose: ['pork', 'tofu'] },
+    checkoutRecipeDrafts: {
+      compose: { bindings: ['pork', 'tofu'], optionalAddons: [], consumption: { pork: 1, tofu: 1 } },
+    },
+  };
+  const reconciled = reconcileCurrentMeal(staleMeal, [compositionRecipe], ingredients, optionalGroups);
+  assert.deepEqual(reconciled.recipeIngredientBindings, { compose: ['pork'] });
+  const drafts = checkoutRecipeDraftsForMeal(reconciled, { pork: 2, tofu: 2 }, ingredients, [compositionRecipe], optionalGroups);
+  assert.deepEqual(drafts.compose.bindings, ['pork']);
+  assert.deepEqual(drafts.compose.consumption, { pork: 1 });
+  const result = applyCheckoutComposition(
+    { inventory: { pork: 2, tofu: 2 }, inventoryBatches: { tofu: { '2026-08-20': 2 } }, currentMeal: reconciled, activeStep: 'checkout', recentMeals: [] },
+    reconciled.mealId,
+    drafts,
+    ingredients,
+    { recipes: [compositionRecipe], optionalGroups, nextMealId: 'next', completedAt: 4 },
+  );
+  assert.equal(result.committed, true);
 });

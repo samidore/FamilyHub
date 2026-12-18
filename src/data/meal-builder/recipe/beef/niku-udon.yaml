@@ -15,11 +15,12 @@ main_protein_category: beef
 main_protein_ingredient_ids:
   - hot-pot-beef-slices
 supporting_protein_ingredient_ids: []
-vegetable_ingredient_ids:
-  - onion
+optional_groups:
+  - add-onion
+vegetable_ingredient_ids: []
 meal_contribution:
   protein: 1
-  vegetable: 0.5
+  vegetable: 0
   staple: 1
 child_coverage:
   protein: false
@@ -47,8 +48,6 @@ detail_level: cookable
 ingredients:
   - ingredient_id: hot-pot-beef-slices
     role: main-protein
-  - ingredient_id: onion
-    role: vegetable
   - ingredient_id: noodles
     role: integral-staple
 steps:
@@ -65,7 +64,7 @@ adult_finish: 孩子份盛出后，成人可按菜式另加辣椒油、辣椒粉
 substitutions: []
 cook_ingredients:
   - 火锅牛肉片：340 g
-  - 洋葱：150 g，薄切
+  - 洋葱：150 g，薄切（可选）
   - 乌冬面：3人份，约600 g熟面
   - 乌冬汤：日式高汤 5 cups；生抽 3 Tbsp；味醂 2 Tbsp；盐 1/4 tsp起
   - 牛肉甜咸汁：糖 1 tsp；味醂 1 Tbsp；生抽 1 Tbsp

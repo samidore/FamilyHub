@@ -19,17 +19,17 @@ main_protein_ingredient_ids:
   - cross-cut-beef-short-ribs
 supporting_protein_ingredient_ids: []
 optional_groups:
+  - add-carrot
+  - add-daikon
   - one-pot-mix
-vegetable_ingredient_ids:
-  - carrot
-  - daikon
+vegetable_ingredient_ids: []
 meal_contribution:
   protein: 1
-  vegetable: 1
+  vegetable: 0
   staple: 0
 child_coverage:
   protein: true
-  vegetable: true
+  vegetable: false
 integral_staple_ingredient_ids: []
 recommended_staple_ingredient_ids:
   - rice
@@ -51,10 +51,6 @@ detail_level: cookable
 ingredients:
   - ingredient_id: cross-cut-beef-short-ribs
     role: main-protein
-  - ingredient_id: carrot
-    role: vegetable
-  - ingredient_id: daikon
-    role: vegetable
 steps:
   - 牛小排冷水浸20–30分钟换水一次，冲净骨屑；萝卜和胡萝卜切大块、边角略削圆。
   - 牛小排冷水下锅煮3分钟后冲净；Instant Pot 加入牛小排、生抽1/3 cup、水或低盐高汤1.5 cups、梨/苹果泥、糖、蒜、姜和芝麻油。
@@ -68,6 +64,6 @@ adult_finish: 孩子份盛出后，成人可按菜式另加辣椒油、辣椒粉
 substitutions: []
 cook_ingredients:
   - 横切牛小排：900 g
-  - 白萝卜：350 g，切大块
-  - 胡萝卜：250 g，切大块
+  - 白萝卜：350 g，切大块（可选）
+  - 胡萝卜：250 g，切大块（可选）
   - 压力煮汁：生抽 1/3 cup；水或低盐高汤 1.5 cups；梨/苹果泥 1/2 cup；糖 2 Tbsp；蒜末 1 Tbsp；姜末 1 tsp；芝麻油 1 tsp；泄压后再按需补少量压力汁

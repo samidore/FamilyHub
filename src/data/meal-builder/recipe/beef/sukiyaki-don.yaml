@@ -17,16 +17,16 @@ main_protein_ingredient_ids:
   - hot-pot-beef-slices
 supporting_protein_ingredient_ids: []
 optional_groups:
+  - add-onion
   - one-pot-mix
-vegetable_ingredient_ids:
-  - onion
+vegetable_ingredient_ids: []
 meal_contribution:
   protein: 1
-  vegetable: 0.5
+  vegetable: 0
   staple: 1
 child_coverage:
   protein: false
-  vegetable: true
+  vegetable: false
 integral_staple_ingredient_ids:
   - rice
 recommended_staple_ingredient_ids: []
@@ -49,8 +49,6 @@ detail_level: cookable
 ingredients:
   - ingredient_id: hot-pot-beef-slices
     role: main-protein
-  - ingredient_id: onion
-    role: vegetable
   - ingredient_id: rice
     role: integral-staple
 steps:
@@ -65,6 +63,6 @@ adult_finish: 孩子份盛出后，成人可按菜式另加辣椒油、辣椒粉
 substitutions: []
 cook_ingredients:
   - 火锅牛肉片：340 g
-  - 洋葱：200 g，薄切
+  - 洋葱：200 g，薄切（可选）
   - 米饭：3碗熟饭，另行烹好
   - 压力寿喜烧汁：生抽3 Tbsp；味醂3 Tbsp；清酒2 Tbsp；糖1.5 Tbsp；水或日式高汤1/2 cup

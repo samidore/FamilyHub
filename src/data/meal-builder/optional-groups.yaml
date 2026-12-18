@@ -49,6 +49,48 @@ optional_groups:
         meal_contribution: { protein: 0, vegetable: 1, staple: 0 }
         checkout_units: 1
 
+  - id: add-carrot
+    label_zh: 加胡萝卜
+    ingredients:
+      - ingredient_id: carrot
+        meal_contribution: { protein: 0, vegetable: 1, staple: 0 }
+        checkout_units: 1
+
+  - id: add-daikon
+    label_zh: 加白萝卜
+    ingredients:
+      - ingredient_id: daikon
+        meal_contribution: { protein: 0, vegetable: 1, staple: 0 }
+        checkout_units: 1
+
+  - id: add-onion
+    label_zh: 加洋葱
+    ingredients:
+      - ingredient_id: onion
+        meal_contribution: { protein: 0, vegetable: 1, staple: 0 }
+        checkout_units: 1
+
+  - id: add-cucumber
+    label_zh: 加黄瓜
+    ingredients:
+      - ingredient_id: cucumber
+        meal_contribution: { protein: 0, vegetable: 1, staple: 0 }
+        checkout_units: 1
+
+  - id: add-bell-pepper
+    label_zh: 加甜椒
+    ingredients:
+      - ingredient_id: bell-pepper
+        meal_contribution: { protein: 0, vegetable: 1, staple: 0 }
+        checkout_units: 1
+
+  - id: add-fresh-shiitake
+    label_zh: 加鲜香菇
+    ingredients:
+      - ingredient_id: fresh-shiitake
+        meal_contribution: { protein: 0, vegetable: 1, staple: 0 }
+        checkout_units: 1
+
   - id: one-pot-mix
     label_zh: 顺手焖
     ingredients:

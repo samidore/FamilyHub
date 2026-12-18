@@ -17,11 +17,12 @@ main_protein_category: chicken
 main_protein_ingredient_ids:
   - whole-chicken
 supporting_protein_ingredient_ids: []
-vegetable_ingredient_ids:
-  - cucumber
+optional_groups:
+  - add-cucumber
+vegetable_ingredient_ids: []
 meal_contribution:
   protein: 1
-  vegetable: 0.5
+  vegetable: 0
   staple: 1
 child_coverage:
   protein: true
@@ -51,8 +52,6 @@ ingredients:
     role: main-protein
   - ingredient_id: rice
     role: integral-staple
-  - ingredient_id: cucumber
-    role: vegetable
 steps:
   - 准备：鸡擦干并用1 Tbsp盐轻擦鸡皮；保留腹腔取下的鸡油。Jasmine rice 淘洗沥干；姜蒜汁和甜老抽汁材料分别量好。
   - 整鸡放入 Instant Pot，加入1.5 cups水、姜4–5片和葱2根；锁盖 High Pressure 18分钟，自然泄压15分钟后快速泄压。

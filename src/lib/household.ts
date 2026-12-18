@@ -440,7 +440,19 @@ export function defaultCheckoutRecipeDrafts(meal: CurrentMeal, inventory: Invent
   }
   return result;
 }
-export function checkoutRecipeDraftsForMeal(meal: CurrentMeal, inventory: Inventory, ingredients: MealIngredient[] | Record<string, MealIngredient>, recipes: MealRecipe[], optionalGroups: MealOptionalGroup[]): CheckoutRecipeDrafts { const defaults = defaultCheckoutRecipeDrafts(meal, inventory, ingredients, recipes, optionalGroups); const saved = normalizeCheckoutRecipeDrafts(meal.checkoutRecipeDrafts, ingredients); const result: CheckoutRecipeDrafts = {}; for (const [recipeId, fallback] of Object.entries(defaults)) result[recipeId] = saved[recipeId] ?? fallback; return result; }
+export function checkoutRecipeDraftsForMeal(meal: CurrentMeal, inventory: Inventory, ingredients: MealIngredient[] | Record<string, MealIngredient>, recipes: MealRecipe[], optionalGroups: MealOptionalGroup[]): CheckoutRecipeDrafts {
+  const defaults = defaultCheckoutRecipeDrafts(meal, inventory, ingredients, recipes, optionalGroups);
+  const saved = normalizeCheckoutRecipeDrafts(meal.checkoutRecipeDrafts, ingredients);
+  const recipeMap = new Map(recipes.map((recipe) => [recipe.id, recipe]));
+  const result: CheckoutRecipeDrafts = {};
+  for (const [recipeId, fallback] of Object.entries(defaults)) {
+    const draft = saved[recipeId];
+    const recipe = recipeMap.get(recipeId);
+    const bindingsValid = Boolean(draft && recipe && draft.bindings.length === recipe.requirements.length && recipe.requirements.every((requirement, index) => requirement.anyOf.includes(draft.bindings[index])));
+    result[recipeId] = bindingsValid ? draft : fallback;
+  }
+  return result;
+}
 export function updateCheckoutRecipeDrafts(meal: CurrentMeal, drafts: CheckoutRecipeDrafts, ingredients?: MealIngredient[] | Record<string, MealIngredient>): CurrentMeal { return { ...meal, checkoutRecipeDrafts: normalizeCheckoutRecipeDrafts(drafts, ingredients) }; }
 function validateCheckoutRecipeDrafts(meal: CurrentMeal, drafts: CheckoutRecipeDrafts, recipes: MealRecipe[], optionalGroups: MealOptionalGroup[], inventory: Inventory, ingredients?: MealIngredient[] | Record<string, MealIngredient>) {
   const recipeMap = new Map(recipes.map((recipe) => [recipe.id, recipe])); const totals: CheckoutConsumption = {};

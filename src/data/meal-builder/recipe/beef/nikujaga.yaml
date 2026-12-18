@@ -19,13 +19,13 @@ main_protein_ingredient_ids:
   - hot-pot-beef-slices
 supporting_protein_ingredient_ids: []
 optional_groups:
+  - add-carrot
   - one-pot-mix
 vegetable_ingredient_ids:
   - onion
-  - carrot
 meal_contribution:
   protein: 0.5
-  vegetable: 1
+  vegetable: 0.5
   staple: 1
 child_coverage:
   protein: true
@@ -55,8 +55,6 @@ ingredients:
     role: integral-staple
   - ingredient_id: onion
     role: vegetable
-  - ingredient_id: carrot
-    role: vegetable
 steps:
   - 土豆切4–5 cm块并冲掉表面淀粉；胡萝卜与洋葱切块，牛肉片解开。
   - Instant Pot Sauté 加1 Tbsp油，将洋葱略炒软；加入火锅牛肉快速翻至大部分变色。加入约1 cup日式高汤并刮净锅底。
@@ -71,6 +69,6 @@ substitutions: []
 cook_ingredients:
   - 火锅牛肉片：225 g
   - 土豆：550 g，切大块
-  - 胡萝卜：125 g，滚刀块
+  - 胡萝卜：125 g，滚刀块（可选）
   - 洋葱：250 g，粗切
   - 压力煮汁：日式高汤 2 cups；味醂 4 Tbsp；生抽 4 Tbsp；清酒 2 Tbsp；糖 1 Tbsp

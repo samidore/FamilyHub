@@ -16,16 +16,17 @@ main_protein_category: none
 main_protein_ingredient_ids: []
 supporting_protein_ingredient_ids:
   - chinese-sausage
-vegetable_ingredient_ids:
-  - fresh-shiitake
-  - carrot
+optional_groups:
+  - add-fresh-shiitake
+  - add-carrot
+vegetable_ingredient_ids: []
 meal_contribution:
   protein: 0
-  vegetable: 0.5
+  vegetable: 0
   staple: 1
 child_coverage:
   protein: false
-  vegetable: true
+  vegetable: false
 integral_staple_ingredient_ids:
   - taro
   - rice
@@ -51,10 +52,6 @@ ingredients:
     role: supporting-protein
   - ingredient_id: taro
     role: integral-staple
-  - ingredient_id: fresh-shiitake
-    role: vegetable
-  - ingredient_id: carrot
-    role: vegetable
   - ingredient_id: rice
     role: integral-staple
 steps:
@@ -74,6 +71,6 @@ cook_ingredients:
   - 米：1.5 cups
   - 芋头：350 g，切2 cm丁
   - 中式香肠：1根，约80–100 g，薄切
-  - 鲜香菇：120 g，切片
-  - 胡萝卜：100 g，切丁
+  - 鲜香菇：120 g，切片（可选）
+  - 胡萝卜：100 g，切丁（可选）
   - 焖饭调味：生抽 1 Tbsp；蚝油 1 Tbsp；绍兴酒 1 Tbsp；糖 1/2 tsp；白胡椒 1小撮

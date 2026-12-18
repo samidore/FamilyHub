@@ -2,7 +2,7 @@ import assert from 'node:assert/strict';
 import test from 'node:test';
 import { loadMealData, readMealFiles } from '../scripts/load-meal-data.mjs';
 import { parseMealFiles } from '../src/data/mealParser.mjs';
-import { aggregateMeal, bindRecipeIngredients, defaultMealState, isFeasible, isMealComplete, optionalIngredientChildCoverage, rankCandidates, recentRecipePenalty, resolveRecipeChildCoverage, timeFit, unmetCompletionRequirements } from '../src/lib/mealEngine.ts';
+import { aggregateMeal, bindRecipeIngredients, defaultMealState, isFeasible, isMealComplete, optionalGroupsForRecipe, optionalIngredientChildCoverage, rankCandidates, recentRecipePenalty, resolveRecipeChildCoverage, timeFit, unmetCompletionRequirements } from '../src/lib/mealEngine.ts';
 
 const recipe = (id, contribution, childCoverage = { protein: false, vegetable: false }, requirements = []) => ({ id, order: Number(id.replace(/\D/g, '')) || 0, fitScore: 4, contribution, childCoverage, requirements, mealWindowMinutes: '30–45', elapsedMinutes: '30–45', advanceStartRequired: false });
 
@@ -185,7 +185,24 @@ test('structured data keeps key Ingredient, Recipe, and unified optional-group r
   const wholeBrisketRecipeIds = new Set(kb.recipes.filter((item) => item.requirements.some((requirement) => requirement.anyOf.includes('whole-beef-brisket'))).map((item) => item.id));
   assert.equal(wholeBrisketRecipeIds.has('chinese-red-braised-beef'), true, 'chinese-red-braised-beef must support whole-beef-brisket');
 
-  assert.deepEqual(kb.optionalGroups.map((group) => group.id), ['add-some-richness', 'change-it-up', 'one-pot-mix', 'soup-addons', 'flexible-proteins', 'flexible-nonproteins']);
+  assert.deepEqual(kb.optionalGroups.map((group) => group.id), [
+    'add-some-richness',
+    'change-it-up',
+    'add-carrot',
+    'add-daikon',
+    'add-onion',
+    'add-cucumber',
+    'add-bell-pepper',
+    'add-fresh-shiitake',
+    'one-pot-mix',
+    'soup-addons',
+    'flexible-proteins',
+    'flexible-nonproteins',
+  ]);
+  const hainanese = kb.recipes.find((item) => item.id === 'hainanese-chicken-rice');
+  assert.deepEqual(hainanese?.requirements.map((req) => req.anyOf), [['whole-chicken'], ['rice']]);
+  assert.deepEqual(hainanese?.contribution, { protein: 1, vegetable: 0, staple: 1 });
+  assert.deepEqual(optionalGroupsForRecipe(hainanese, kb.optionalGroups).map((group) => group.labelZh), ['加黄瓜']);
   assert.equal(kb.optionalGroups.find((group) => group.id === 'add-some-richness')?.ingredients.some((entry) => entry.ingredientId === 'ground-pork' && entry.contribution.protein === .5), true);
   assert.equal(kb.optionalGroups.find((group) => group.id === 'change-it-up')?.ingredients.some((entry) => entry.ingredientId === 'tomato' && entry.contribution.vegetable === 1), true);
   const onePotIngredientIds = new Set(kb.optionalGroups.find((group) => group.id === 'one-pot-mix')?.ingredients.map((entry) => entry.ingredientId) ?? []);
