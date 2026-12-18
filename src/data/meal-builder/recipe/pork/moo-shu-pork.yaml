@@ -18,12 +18,13 @@ main_protein_ingredient_ids:
   - whole-pork-tenderloin
 supporting_protein_ingredient_ids:
   - eggs
+optional_groups:
+  - add-cucumber
 vegetable_ingredient_ids:
-  - cucumber
   - fresh-wood-ear-mushrooms
 meal_contribution:
   protein: 1
-  vegetable: 1
+  vegetable: 0.5
   staple: 0
 child_coverage:
   protein: true
@@ -52,8 +53,6 @@ ingredients:
     role: main-protein
   - ingredient_id: eggs
     role: supporting-protein
-  - ingredient_id: cucumber
-    role: vegetable
   - ingredient_id: fresh-wood-ear-mushrooms
     role: vegetable
 steps:
@@ -71,7 +70,7 @@ substitutions: []
 cook_ingredients:
   - 猪里脊：225 g，切细丝
   - 鸡蛋：3个
-  - 黄瓜：1根，约200 g，切片/条
+  - 黄瓜：1根，约200 g，切片/条（可选）
   - 新鲜黑木耳：150 g，洗净切小片
   - 肉丝腌料：生抽 2 tsp；绍兴酒 1 tsp；玉米淀粉 2 tsp；芝麻油 1/2 tsp；姜末 1 tsp
   - 木须汁：绍兴酒 1 Tbsp；生抽 1 Tbsp；蚝油 1 tsp；水 2 Tbsp；糖 1/4 tsp

@@ -16,12 +16,13 @@ main_protein_category: lamb
 main_protein_ingredient_ids:
   - lamb-shoulder-chunks
 supporting_protein_ingredient_ids: []
+optional_groups:
+  - add-onion
 vegetable_ingredient_ids:
   - carrot
-  - onion
 meal_contribution:
   protein: 1
-  vegetable: 1
+  vegetable: 0.5
   staple: 1
 child_coverage:
   protein: true
@@ -49,8 +50,6 @@ ingredients:
     role: main-protein
   - ingredient_id: carrot
     role: vegetable
-  - ingredient_id: onion
-    role: vegetable
   - ingredient_id: rice
     role: integral-staple
 steps:
@@ -67,5 +66,5 @@ cook_ingredients:
   - 米：1 cup
   - 羊肩肉块：450 g，切2.5 cm块
   - 胡萝卜：225 g，粗丝/条
-  - 洋葱：1/2个，约100 g，切丝
+  - 洋葱：1/2个，约100 g，切丝（可选）
   - 抓饭调味：水或低盐高汤总量2 cups；盐1 tsp；生抽1 tsp；孜然粉1/2 tsp；中性油1.5 Tbsp；先以1 cup液体压力煮羊肉，余量供米饭阶段

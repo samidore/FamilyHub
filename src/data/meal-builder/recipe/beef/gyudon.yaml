@@ -15,10 +15,10 @@ primary_role: mixed
 main_protein_category: beef
 main_protein_ingredient_ids: [ hot-pot-beef-slices, sliced-beef-brisket ]
 supporting_protein_ingredient_ids: []
-optional_groups: [ one-pot-mix ]
-vegetable_ingredient_ids: [ onion ]
-meal_contribution: { protein: 1, vegetable: 0.5, staple: 1 }
-child_coverage: { protein: true, vegetable: true }
+optional_groups: [ add-onion, one-pot-mix ]
+vegetable_ingredient_ids: []
+meal_contribution: { protein: 1, vegetable: 0, staple: 1 }
+child_coverage: { protein: true, vegetable: false }
 integral_staple_ingredient_ids: [ rice ]
 recommended_staple_ingredient_ids: []
 active_minutes: 15–25
@@ -40,8 +40,6 @@ detail_level: cookable
 ingredients:
   - one_of: [ hot-pot-beef-slices, sliced-beef-brisket ]
     role: main-protein
-  - ingredient_id: onion
-    role: vegetable
   - ingredient_id: rice
     role: integral-staple
 steps:
@@ -56,6 +54,6 @@ adult_finish: 孩子份盛出后，成人可另加七味粉或更重调味。
 substitutions: []
 cook_ingredients:
   - 火锅牛肉片或牛胸肉薄片：340 g
-  - 洋葱：约170 g，薄切
+  - 洋葱：约170 g，薄切（可选）
   - 米饭：3碗熟饭，另行烹好
   - 压力丼汁：日式高汤 3/4 cup；清酒 3 Tbsp；味醂 3 Tbsp；生抽 4.5 Tbsp；糖 1.5 Tbsp
