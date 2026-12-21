@@ -5,7 +5,7 @@ export const categoryDefinitions = [
   { id: 'games', title: '游戏', description: '查游戏机制，试配队组合。', accent: 'lake', order: 4 },
 ] as const;
 
-export const peijiangViews = ['武将', '特技', '配队'] as const;
+export const peijiangViews = ['挑特技', '武将', '特技', '配队'] as const;
 
 export type CategoryId = (typeof categoryDefinitions)[number]['id'];
 export type ModuleId = 'day-trips' | 'daycare' | 'library-activities' | 'pediatric-dentists' | 'adult-dermatologists' | 'colonoscopy-specialists' | 'ob-gyn' | 'breast-surgeons' | 'meal-builder' | 'restaurants' | 'sami-notebook' | 'peijiang';
