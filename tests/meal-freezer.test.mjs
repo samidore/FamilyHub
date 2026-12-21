@@ -88,7 +88,7 @@ test('freezer reserve starts a half-unit thaw atomically and completes once', ()
 });
 
 test('due thaw reconciliation is idempotent and uses readyAt for FIFO date', () => {
-  const startedAt = Date.UTC(2026, 7, 20); const readyAt = startedAt + THAW_DURATION_MS;
+  const startedAt = Date.UTC(2026, 7, 20, 12); const readyAt = startedAt + THAW_DURATION_MS;
   const state = normalizeHouseholdState({ thawingItems: { job: { ingredientId: 'chicken-thighs', quantity: 1, startedAt, readyAt } } }, ingredients);
   const promoted = reconcileDueThawing(state, Date.UTC(2026, 7, 25), ingredients);
   assert.equal(promoted.inventory['chicken-thighs'], 1);

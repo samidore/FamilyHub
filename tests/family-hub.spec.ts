@@ -73,7 +73,13 @@ test('home groups and searches the active modules', async ({ page }) => {
   await page.goto('./');
   await expect(page.locator('[data-module]')).toHaveCount(moduleRegistry.length);
   const sections = page.locator('[data-category-section]');
-  await expect(sections).toHaveCount(3);
+  await expect(sections).toHaveCount(4);
+  const games = sections.nth(3);
+  await expect(games).toHaveAttribute('data-category-section', 'games');
+  await expect(games.getByRole('heading', { name: '游戏' })).toBeVisible();
+  await games.getByRole('link', { name: /配将录/ }).click();
+  await expect(page.locator('h1')).toHaveText('关羽');
+  await page.getByRole('link', { name: /Family Hub/ }).click();
   await expect(sections.nth(0)).toHaveAttribute('data-category-section', 'food-home');
   await expect(sections.nth(0).locator('.category-index')).toHaveText('01');
   await expect(sections.nth(0).locator('[data-module]').first()).toHaveAttribute('href', /\/meal-builder\/$/);

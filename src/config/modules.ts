@@ -2,10 +2,13 @@ export const categoryDefinitions = [
   { id: 'food-home', title: '饮食与家庭', description: '根据现有食材和家庭目标，减少每天组餐时的重复判断。', accent: 'berry', order: 1 },
   { id: 'explore-play', title: '出行与玩乐', description: '找一个适合今天的去处、活动或轻松安排。', accent: 'evergreen', order: 2 },
   { id: 'health-care', title: '健康与照护', description: '把公开资料、家庭判断和需要确认的事项分开比较。', accent: 'ochre', order: 3 },
+  { id: 'games', title: '游戏', description: '查游戏机制，试配队组合。', accent: 'lake', order: 4 },
 ] as const;
 
+export const peijiangViews = ['武将', '特技', '配队'] as const;
+
 export type CategoryId = (typeof categoryDefinitions)[number]['id'];
-export type ModuleId = 'day-trips' | 'daycare' | 'library-activities' | 'pediatric-dentists' | 'adult-dermatologists' | 'colonoscopy-specialists' | 'ob-gyn' | 'breast-surgeons' | 'meal-builder' | 'restaurants' | 'sami-notebook';
+export type ModuleId = 'day-trips' | 'daycare' | 'library-activities' | 'pediatric-dentists' | 'adult-dermatologists' | 'colonoscopy-specialists' | 'ob-gyn' | 'breast-surgeons' | 'meal-builder' | 'restaurants' | 'sami-notebook' | 'peijiang';
 export type ModuleAccent = 'evergreen' | 'lake' | 'ochre' | 'berry';
 export type ModuleIcon = 'compass' | 'calendar' | 'care' | 'meal' | 'notebook';
 export type ModulePrivacyClass = 'public-reference' | 'authenticated-household';
@@ -166,6 +169,19 @@ export const moduleRegistry = [
     accent: 'berry',
     icon: 'notebook',
     privacyClass: 'authenticated-household',
+    status: 'active',
+  },
+  {
+    id: 'peijiang',
+    route: '/peijiang/',
+    categoryId: 'games',
+    title: '三国志 11 · 配将录',
+    summary: '群雄不灭 · 黄金时代。查武将和特技，比较进修条件，预览主副将搭配。',
+    keywords: ['游戏', '三国志11', '配将', '配队', '特技', 'san11'],
+    itemLabel: '个视图',
+    accent: 'lake',
+    icon: 'compass',
+    privacyClass: 'public-reference',
     status: 'active',
   },
 ] as const satisfies readonly ModuleDefinition[];

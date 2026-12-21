@@ -23,7 +23,7 @@ import type { AdultDermatologist, ColonoscopySpecialist, DayTrip, DayTripLocatio
 import type { ObGynProvider } from './obGynTypes';
 import type { BreastSurgeon } from './breastSurgeonTypes';
 import type { Restaurant } from './restaurantTypes';
-import type { ModuleId } from '../config/modules';
+import { peijiangViews, type ModuleId } from '../config/modules';
 
 type DayTripSource = Omit<DayTrip, 'locations'> & { locations: Omit<DayTripLocation, 'bikeExposure'>[] };
 const parsedDayTrips = parseDayTrips(rawDayTrips) as DayTripSource[];
@@ -49,6 +49,7 @@ export const breastSurgeons = parseBreastSurgeons(rawBreastSurgeons) as BreastSu
 export const obGynProviders = parseObGynProviders(rawObGynProviders) as ObGynProvider[];
 
 export const moduleRecords: Partial<Record<ModuleId, readonly unknown[]>> = {
+  peijiang: peijiangViews,
   'day-trips': dayTrips,
   'daycare': daycares,
   'library-activities': libraryEvents,

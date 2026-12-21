@@ -1,5 +1,5 @@
 import { readFile, readdir } from 'node:fs/promises';
-import { moduleRegistry } from '../src/config/modules.ts';
+import { moduleRegistry, peijiangViews } from '../src/config/modules.ts';
 import { parseDaycares } from '../src/data/daycareSchema.mjs';
 import { parseDayTrips } from '../src/data/dayTripSchema.mjs';
 import { parseAdultDermatologists, parseColonoscopySpecialists, parseLibraryEvents, parsePediatricDentists } from '../src/data/schemas.mjs';
@@ -68,6 +68,11 @@ for (const module of moduleRegistry) {
   moduleOutputs.push(output);
   assert(output.includes('id="main-content"'), `${module.id} is missing the main-content target`);
   if (module.privacyClass === 'public-reference') {
+    if (module.id === 'peijiang') {
+      const views = Array.from(output.matchAll(/<button data-tab="([^"]+)"/g), (match) => match[1]);
+      assert(JSON.stringify(views) === JSON.stringify(peijiangViews), '配将录 views do not match the directory');
+      continue;
+    }
     const recordSet = records[module.id];
     const cardAttribute = cardAttributes[module.id];
     assert(Array.isArray(recordSet) && typeof cardAttribute === 'string', `${module.id} is missing public-reference audit metadata`);
@@ -125,6 +130,12 @@ assert(!/(memberId|groupNumber|insuranceId|insuranceCard|pathologyReport|imaging
 const expectedOptionalGroups = [
   ['add-some-richness', '加点油水'],
   ['change-it-up', '加番茄'],
+  ['add-carrot', '加胡萝卜'],
+  ['add-daikon', '加白萝卜'],
+  ['add-onion', '加洋葱'],
+  ['add-cucumber', '加黄瓜'],
+  ['add-bell-pepper', '加甜椒'],
+  ['add-fresh-shiitake', '加鲜香菇'],
   ['one-pot-mix', '顺手焖'],
   ['soup-addons', '汤里加'],
   ['flexible-proteins', '蛋白质（多选）'],
