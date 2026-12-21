@@ -39,7 +39,7 @@ body{overflow-wrap:anywhere}button,select,input,summary,.refs a{min-height:48px}
 .choice,.match,.bar{display:flex;align-items:center;gap:8px;border-top:1px solid #edf0ea}
 .choice[hidden]{display:none}.choice{align-items:flex-start}.choice details,.match>div,.bar span{flex:1}
 .choice label{display:grid;place-items:center;width:48px;height:48px;cursor:pointer}
-.choice input{width:23px;height:23px;min-height:0;accent-color:#14594f}
+.choice input{width:48px;height:48px;margin:0;accent-color:#14594f}
 .choice:has(:checked){background:#eef6ef}.choice summary small{margin-left:auto}
 .match{padding:10px 0}.match button{flex:none}
 .owned{color:#14594f}.learn{color:#985325}.picker .line{flex-wrap:nowrap}
@@ -219,7 +219,7 @@ function merged(members){
 const picked=new Set()
 function picker(){
     $('main').className='picker'
-    $('main').innerHTML=teamForm()+`
+    $('main').innerHTML='<h1>挑特技</h1>'+teamForm()+`
         <div class="bar"><span></span><button id="search">搜索</button></div>
         <div id="catalog">
         <div class="line"><input type="search" id="find" placeholder="筛选特技名">

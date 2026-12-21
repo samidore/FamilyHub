@@ -78,7 +78,7 @@ test('home groups and searches the active modules', async ({ page }) => {
   await expect(games).toHaveAttribute('data-category-section', 'games');
   await expect(games.getByRole('heading', { name: '游戏' })).toBeVisible();
   await games.getByRole('link', { name: /配将录/ }).click();
-  await expect(page.locator('h1')).toHaveText('关羽');
+  await expect(page.locator('h1')).toHaveText('挑特技');
   await page.getByRole('link', { name: /Family Hub/ }).click();
   await expect(sections.nth(0)).toHaveAttribute('data-category-section', 'food-home');
   await expect(sections.nth(0).locator('.category-index')).toHaveText('01');
