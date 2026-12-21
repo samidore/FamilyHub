@@ -26,12 +26,26 @@ body{overflow-wrap:anywhere}button,select,input,summary,.refs a{min-height:48px}
 #common{max-width:1300px;margin:0 auto;padding:0 16px;background:white}
 #common p{white-space:pre-line}.refs{display:flex;flex-wrap:wrap;gap:0 14px}
 .refs a{display:flex;align-items:center;color:#006859}header a{color:white;padding:10px 0}
-@media(max-width:760px){.team .line,.team .tiles{display:grid;grid-template-columns:1fr}
+@media(max-width:760px){.team .tiles{display:grid;grid-template-columns:1fr}
 .team .tile{display:grid;grid-template-columns:3em 3em 1fr;text-align:left;align-items:center}
 .team .tile small{font-size:15px}nav button{padding:7px 4px}main{display:block;padding:0 10px;margin:10px auto}aside{position:static;height:auto}#list{max-height:155px}section{padding:13px}.tile{min-width:60px}header{padding:12px}nav{width:100%}nav button{flex:1}}
+.picker{display:block;max-width:960px}
+.slots{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(255px,100%),1fr));gap:10px}
+.slots .line label{min-width:3em;flex:none}.slots button{flex:none}
+.slots>div,.choice details,.match>div{min-width:0}
+.slots details,.choice details{border:0;padding:0}
+.bar{position:sticky;top:0;background:#f5f3ed;padding:8px 0;z-index:1}
+.bar button,.match button{background:#14594f;color:white;border:0;font-weight:bold}
+.choice,.match,.bar{display:flex;align-items:center;gap:8px;border-top:1px solid #edf0ea}
+.choice[hidden]{display:none}.choice{align-items:flex-start}.choice details,.match>div,.bar span{flex:1}
+.choice label{display:grid;place-items:center;width:48px;height:48px;cursor:pointer}
+.choice input{width:23px;height:23px;min-height:0;accent-color:#14594f}
+.choice:has(:checked){background:#eef6ef}.choice summary small{margin-left:auto}
+.match{padding:10px 0}.match button{flex:none}
+.owned{color:#14594f}.learn{color:#985325}.picker .line{flex-wrap:nowrap}
 </style>
 <header><div><strong>配将录</strong> <small>群雄不灭 · 黄金时代</small></div>
-<nav><button data-tab="武将">武将</button><button data-tab="特技">特技</button><button data-tab="配队">配队</button></nav></header>
+<nav><button data-tab="挑特技">挑特技</button><button data-tab="武将">武将</button><button data-tab="特技">特技</button><button data-tab="配队">配队</button></nav></header>
 <details id="common"><summary>通用公式</summary></details>
 <noscript>查看武将、特技和配队结果需要开启 JavaScript。</noscript>
 <main id="main-content"></main>
@@ -55,13 +69,14 @@ const tile=(k,v,src='',style='')=>`<div class="tile ${style}">${k}<em>${v}</em><
 const group=(h,body,open=false)=>`<details ${open?'open':''}><summary>${h}</summary>${body}</details>`
 const types=unique(skills.map(i=>S[i].类型))
 const note='按个人基础值、无迷雾预览，可覆盖旧栏。资源、登场与行动资格另计。'
-let tab,selected,team=['98','',''],force=''
+let tab,selected,team=['','',''],force=''
 function show(view,id){
     $('#common').open=false
     tab=view
     document.querySelectorAll('nav button').forEach(el=>el.classList.toggle('active',el.dataset.tab===tab))
     $('main').className=tab==='配队'?'team':''
     window.scrollTo(0,0)
+    if(tab==='挑特技') return picker()
     if(tab==='配队') return renderTeam()
     $('main').innerHTML='<aside></aside><article></article>'
     const person=tab==='武将'
@@ -140,11 +155,12 @@ function officer(i){
         ${join(p.持宝||[],b=>`<div>持宝　${b.名称} ${b.特技<0?'':link(b.特技)+join(S[b.特技].展开,x=>link(x))}</div>`)}
         </section>`+section('机制卡',join(p.已有,j=>card(j)))+section('进修',`<p class="note">${note}</p>`+candidates(i))
 }
+const requirement=s=>s.条件?entries(s.条件).map(([k,v])=>k==='性别'?'女性':k==='迷雾'?'需迷雾':k+' ≥ '+(arms.includes(k)?L[v]:v)).join('　')||'无要求':'不在进修池'
 function skillView(i){
     const s=S[i], j=Number(i)
     const have=people.filter(x=>P[x].已有.includes(j)),now=people.filter(x=>G[x].现在可学.includes(j))
     const near=people.filter(x=>i in G[x].差一点).sort((a,b)=>distance(G[a].差一点[i])-distance(G[b].差一点[i]))
-    const req=s.条件?entries(s.条件).map(([k,v])=>k==='性别'?'女性':k==='迷雾'?'需迷雾':k+' ≥ '+(arms.includes(k)?L[v]:v)).join('　')||'无要求':'不在进修池'
+    const req=requirement(s)
     return `<section><small>${s.类型} · 等级 ${s.等级} · #${i}</small><h1>${s.名称}</h1><p>${esc(s.说明)}</p>`+
         (s.展开.length?tags(s.展开):'')+card(i,true)+join(s.展开,x=>card(x))+'</section>'+
         section('进修条件',req+join(s.费用,(_,n)=>`<div>第${n+1}栏　${fee(i,n)}</div>`)+`<small>${note}</small>`)+
@@ -200,27 +216,116 @@ function merged(members){
         section('冲突与互动', (effects||'现有卡片未列出匹配项')+
             `<p class="note">已覆盖 ${ids.filter(i=>C[i]).length} / ${ids.length} 项，缺卡时无法排除冲突。</p>`)
 }
+const picked=new Set()
+function picker(){
+    $('main').className='picker'
+    $('main').innerHTML=teamForm()+`
+        <div class="bar"><span></span><button id="search">搜索</button></div>
+        <div id="catalog">
+        <div class="line"><input type="search" id="find" placeholder="筛选特技名">
+        <select id="kind" aria-label="特技类型">${options(types,'全部类型')}</select></div>
+        <p class="note">勾选特技，点名称查看说明和进修条件。现有或能进修均算满足，逐项判断，不核对空栏。</p>
+        ${join(types,t=>section(t,join(skills.filter(i=>S[i].类型===t),i=>
+            `<div class="choice"><label><input type="checkbox" value="${i}" aria-label="${esc(S[i].名称)}" ${picked.has(+i)?'checked':''}></label>
+            <details><summary>${S[i].名称}<small></small></summary>
+            <p>${esc(S[i].说明)}</p><p>进修条件 · ${requirement(S[i])}</p>${C[i]?card(i,true):''}</details></div>`)))}</div>
+        <section id="results" hidden></section>`
+    bindTeam()
+    $('#catalog').onchange=e=>{
+        if(e.target.type!=='checkbox') return
+        const j=+e.target.value
+        if(e.target.checked) picked.add(j)
+        else picked.delete(j)
+        refreshPicker()
+    }
+    $('#find').oninput=$('#kind').onchange=()=>{
+        const q=$('#find').value.trim(),t=$('#kind').value
+        document.querySelectorAll('#catalog section').forEach(sec=>{
+            sec.querySelectorAll('input').forEach(el=>el.closest('.choice').hidden=!S[el.value].名称.includes(q))
+            sec.hidden=(t&&sec.querySelector('h2').textContent!==t)||!sec.querySelector('.choice:not([hidden])')
+        })
+    }
+    $('#search').onclick=()=>{
+        $('#catalog').hidden=!$('#catalog').hidden
+        $('#results').hidden=!$('#catalog').hidden
+        refreshPicker()
+        $('.bar').scrollIntoView()
+    }
+    $('#results').onclick=e=>{
+        const i=e.target.dataset.add
+        if(!i) return
+        const input=$('[data-pos="'+team.indexOf('')+'"]')
+        input.value=label(i)
+        input.oninput()
+        window.scrollTo(0,0)
+    }
+}
+function coverage(ids){
+    const names=a=>a.map(j=>S[j].名称).join('、')||'无'
+    return `<div class="owned">现有 · ${names(ids.已有)}</div><div class="learn">能进修 · ${names(ids.现在可学)}</div>`
+}
+function refreshPicker(){
+    const ids=team.filter(Boolean),used=ids.map(i=>P[i].ID)
+    const missing=[...picked].filter(j=>!ids.some(i=>G[i].已有.includes(j)||G[i].现在可学.includes(j)))
+    $('.bar span').textContent=`已选 ${picked.size} · 待补 ${missing.length}`
+    const results=$('#results')
+    $('#search').textContent=results.hidden?'搜索':'返回勾选'
+    document.querySelectorAll('.choice input').forEach(el=>{
+        el.closest('.choice').querySelector('small').textContent=el.checked&&!missing.includes(+el.value)?'已满足':''
+    })
+    if(results.hidden) return
+    const msg=$('#warn').textContent||(!picked.size?'请先勾选特技':!missing.length?'已全部满足':
+        ids.length===3?'三将已满，请先移除一人':'')
+    if(msg){results.textContent=msg;return}
+    const rows=[]
+    for(const i of people){
+        if(used.includes(P[i].ID)) continue
+        const 已有=missing.filter(j=>G[i].已有.includes(j))
+        const 现在可学=missing.filter(j=>G[i].现在可学.includes(j))
+        const count=已有.length+现在可学.length
+        if(count) rows.push({i,已有,现在可学,count})
+    }
+    rows.sort((a,b)=>b.count-a.count||b.已有.length-a.已有.length)
+    results.innerHTML=`<h2>候选武将 · ${rows.length}</h2><p class="note">${note}</p>`+join(rows,r=>
+        `<div class="match"><div><strong>${P[r.i].姓名}</strong> <small>${P[r.i].势力||P[r.i].身份} · 覆盖 ${r.count}</small>
+        ${coverage(r)}</div><button data-add="${r.i}">入队</button></div>`)
+}
+function teamForm(){
+    return section('三将组合',`<div class="slots">${join(['主将','副将一','副将二'],(title,n)=>
+        `<div><div class="line"><label for="slot${n}">${title}</label><input type="search" id="slot${n}" data-pos="${n}" list="names" placeholder="输入武将名" value="${team[n]?label(team[n]):''}">
+        <button data-remove="${n}" aria-label="移除${title}">移除</button></div><div id="info${n}"></div></div>`)}</div>
+        <datalist id="names">${join(people,i=>`<option value="${label(i)}"></option>`)}</datalist><b id="warn"></b>`)
+}
 function renderTeam(){
-    const main=$('main')
-    main.innerHTML=section('选择武将',`<div class="line">${join(['主将','副将一','副将二'],(title,n)=>
-        `<label>${title}<input type="search" data-pos="${n}" list="names" placeholder="输入武将名" value="${team[n]?label(team[n]):''}"></label>`)}</div>
-        <datalist id="names">${join(people,i=>`<option value="${label(i)}"></option>`)}</datalist><b id="warn"></b>`)+
-        '<article></article>'
-    main.querySelectorAll('input').forEach(el=>{
+    $('main').innerHTML=teamForm()+'<article></article>'
+    bindTeam()
+}
+function bindTeam(){
+    document.querySelectorAll('[data-pos]').forEach(el=>{
+        const n=el.dataset.pos
         el.onfocus=()=>el.select()
         el.oninput=()=>{
             const v=el.value.trim(),found=people.filter(i=>label(i)===v||P[i].姓名===v)
-            team[el.dataset.pos]=found.length===1?found[0]:''
+            team[n]=found.length===1?found[0]:''
             update()
+        }
+        $('[data-remove="'+n+'"]').onclick=()=>{
+            el.value=''
+            el.oninput()
         }
     })
     update()
 }
 function update(){
     const ids=team.filter(Boolean),members=ids.map(i=>P[i])
-    const warn=!team[0]?'请选择主将':unique(members.map(p=>p.ID)).length!==ids.length?'同一武将只能上阵一次':
-        team.some((i,n)=>!i&&$('[data-pos="'+n+'"]').value)?'请从列表选择武将':''
+    const warn=unique(members.map(p=>p.ID)).length!==ids.length?'同一武将只能上阵一次':
+        team.some((i,n)=>!i&&$('[data-pos="'+n+'"]').value)?'请从列表选择武将':
+        tab==='配队'&&!team[0]?'请选择主将':''
     $('#warn').textContent=warn
+    team.forEach((i,n)=>{
+        $('#info'+n).innerHTML=i?group('特技 · 现有 '+G[i].已有.length+' / 能进修 '+G[i].现在可学.length,coverage(G[i])):''
+    })
+    if(tab==='挑特技') return refreshPicker()
     if(warn){$('article').innerHTML='';return}
     const slots=join(ids,i=>join(P[i].特技栏,(j,n)=>j<0?group(`${P[i].姓名} · 第${n+1}栏`,candidates(i,n)):''))
     $('article').innerHTML=unit(members)+support(members)+merged(members)+section('空栏进修',`<p class="note">${note}</p>`+(slots||'没有空栏'))
@@ -261,6 +366,6 @@ $('#common').insertAdjacentHTML('beforeend',join(entries(F),([k,x])=>
     `<details id="formula-${esc(k)}"><summary>${esc(x.title)}</summary><p>${esc(x.body)}</p>
     ${join(x.sources,src=>`<div><small>${esc(src)}</small></div>`)}</details>`))
 $('#close').onclick=()=>$('dialog').close()
-show('武将')
+show('挑特技')
 
 </script></html>
