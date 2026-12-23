@@ -40,6 +40,7 @@ When an otherwise ambiguous raw receipt label is explicitly resolved by the user
 | `KYL PORK SAUSAGE` | `white-oil-sausage` |
 | `KING OYSTER MUSHROOM [SLICED]` | `king-oyster-mushrooms` |
 | `ANTLER MUSHROOM [200G]` | `fresh-mixed-mushrooms` |
+| `WHITE SHIMEJI MUSHROOM` | `fresh-mixed-mushrooms` |
 | `CHINESE LO BOK` | `daikon` |
 | `TAIWAN SPINACH` | `spinach` |
 | `A CHOY [TAIWAN LETTUCE]` | `youmai-cai` |

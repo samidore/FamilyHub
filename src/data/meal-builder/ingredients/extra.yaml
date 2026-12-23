@@ -59,3 +59,15 @@ ingredients:
       section: extra
       order: 50
     tags: []
+  - id: xiaolongbao
+    type: ingredient
+    inventory_tracking: presence-only
+    freezer_behavior: direct
+    status: candidate
+    name_zh: 小笼包
+    name_en: Xiao Long Bao (Soup Dumplings)
+    starter:
+      visible: true
+      section: extra
+      order: 60
+    tags: []
