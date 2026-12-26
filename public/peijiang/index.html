@@ -1,78 +1,82 @@
 <!doctype html>
 <html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>黄金时代 · 配将录</title>
+<script>document.documentElement.dataset.theme=localStorage.getItem('peijiang-theme')||'dark'</script>
 <style>
-:root{color-scheme:dark}
-*{box-sizing:border-box;scrollbar-color:#354944 #141d1b}
-body{margin:0;background:#101716;color:#e6eeea;font:18px/1.65 "Microsoft YaHei",sans-serif;overflow-wrap:anywhere}
+:root{color-scheme:dark;--bg:#000;--raised:#121212;--control:#1c1c1c;--sel:#1e2229;--line:#262626;
+--fg:#e0e0e0;--muted:#94928d;--accent:#7d9fcc;--act:#4b6587;--on-act:#fff;--warm:#d9a866;--warm-bg:#1f1a12;--miss:#e8826c}
+:root[data-theme=light]{color-scheme:light;--bg:#f1e7cf;--raised:#f8f0dc;--control:#eadfc3;--sel:#dfd0ab;--line:#d3c4a0;
+--fg:#3a3125;--muted:#6b5d47;--accent:#2a5674;--act:#2f5f7d;--on-act:#fdf6e6;--warm:#85500f;--warm-bg:#f0dcb4;--miss:#a83420}
+*{box-sizing:border-box;scrollbar-color:var(--line) var(--bg)}
+body{margin:0;background:var(--bg);color:var(--fg);font:18px/1.65 "Microsoft YaHei",sans-serif;overflow-wrap:anywhere}
 header,nav,.line,.tiles,.tags,summary,.headbar,.stats{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
-header{background:#0f2b27;color:#eef4f1;padding:14px max(4vw,20px);justify-content:space-between;border-bottom:3px solid #c29452}
-strong,h1,h2{font-family:SimSun,serif}strong{font-size:25px;letter-spacing:3px}header small{color:#e5ca9e;letter-spacing:2px}
-button,select,input{font:inherit;min-width:0;padding:6px 10px;border:1px solid #354944;border-radius:6px;color:#e6eeea;background:#1f2d2a}
-select option{background:#1f2d2a;color:#e6eeea}
+header{background:var(--bg);color:var(--fg);padding:14px max(4vw,20px);justify-content:space-between;border-bottom:1px solid var(--line)}
+strong,h1,h2{font-family:SimSun,serif}strong{font-size:25px;letter-spacing:3px}header small{color:var(--muted);letter-spacing:2px}
+button,select,input{font:inherit;min-width:0;padding:6px 10px;border:1px solid var(--line);border-radius:6px;color:var(--fg);background:var(--control)}
+select option{background:var(--control);color:var(--fg)}
 button,summary{cursor:pointer}
 button,select,input,summary,.refs a,header a{min-height:48px}
-nav button{background:transparent;border:none;padding:7px 19px;color:#dce7e2}
-nav button.active,nav button:hover{background:#d4b072;color:#111a18;font-weight:bold}
-#back{background:#1b3833;color:#e5ca9e;border-color:#4c6e65;padding:6px 14px;font-weight:bold}
+nav button{background:transparent;border:none;padding:7px 19px;color:var(--fg)}
+nav button.active,nav button:hover{background:var(--sel);color:var(--accent);font-weight:bold}
+#back{background:var(--control);color:var(--accent);border-color:var(--line);padding:6px 14px;font-weight:bold}
 #back[hidden]{display:none}
-#back:hover{background:#254b44;color:#f7e2bc}
+#back:hover{background:var(--sel);color:var(--accent)}
 main{max-width:1340px;margin:22px auto;padding:0 20px;display:grid;grid-template-columns:285px minmax(0,1fr);gap:22px}
 main.team,main.finder{display:block}
-aside,section{background:#182220;border:1px solid #2a3a36;border-radius:12px;padding:19px;margin-bottom:15px}
+aside,section{background:var(--raised);border:1px solid var(--line);border-radius:12px;padding:19px;margin-bottom:15px}
 aside{height:calc(100vh - 130px);display:flex;flex-direction:column;gap:9px;padding:14px}
 input,select{max-width:100%}.line>*{flex:1}.line label{min-width:150px}label input{width:100%}
 #list,.scroll{overflow:auto;max-height:370px}#list{max-height:none}
-#list button{width:100%;text-align:left;display:flex;justify-content:space-between;border:0;border-bottom:1px solid #273632;background:transparent;padding:9px;border-radius:0}
-button:hover,#list button.active{background:#24433c;color:#b8f2e4}
-h1,h2,p{margin:0 0 8px}h1{font-size:30px}h2{font-size:20px;color:#7fd1be;margin-top:6px}
-small,.note{color:#9fb3ac;font-size:13px}b{color:#f0b36a}
-.tiles{margin:12px 0}.tile{background:#1f2c29;padding:8px;flex:1;text-align:center;border-radius:7px;border:1px solid #2a3a36}
-.tile em{font:600 24px Georgia;color:#7fd1be;display:block}.tile small{display:block}.tags{margin:7px 0}
-.tags button,.chip{font-size:17px;color:#8ad8c6;padding:3px 9px;background:#1c2e2a;border-color:#34564e}
-details,.row{border-top:1px solid #273632;padding:9px 0}
-summary{color:#8ad8c6;font-weight:bold}summary:before{content:"＋"}details[open]>summary:before{content:"－"}
+#list button{width:100%;text-align:left;display:flex;justify-content:space-between;border:0;border-bottom:1px solid var(--line);background:transparent;padding:9px;border-radius:0}
+button:hover,#list button.active{background:var(--sel);color:var(--accent)}
+h1,h2,p{margin:0 0 8px}h1{font-size:30px}h2{font-size:20px;color:var(--accent);margin-top:6px}
+small,.note{color:var(--muted);font-size:13px}b{color:var(--warm)}
+.tiles{margin:12px 0}.tile{background:var(--control);padding:8px 4px;flex:1;text-align:center;border-radius:7px;border:1px solid var(--line)}
+.tile em{white-space:nowrap;font:600 24px Georgia;color:var(--accent);display:block}.tile small{display:block}.tags{margin:7px 0}
+.tags button,.chip{font-size:17px;color:var(--accent);padding:3px 9px;background:var(--control);border-color:var(--line)}
+details,.row{border-top:1px solid var(--line);padding:9px 0}
+summary{color:var(--accent);font-weight:bold}summary:before{content:"＋"}details[open]>summary:before{content:"－"}
 details small{overflow-wrap:anywhere}.row button{margin-right:7px}
-dialog{width:min(620px,95vw);border:1px solid #354944;border-radius:12px;background:#182220;color:#e6eeea}
+dialog{width:min(620px,95vw);border:1px solid var(--line);border-radius:12px;background:var(--raised);color:var(--fg)}
 dialog::backdrop{background:rgba(0,0,0,.72)}
 #close{float:right}label{font-weight:bold}
-.warm{background:#2d241b;border-color:#4d3c2b}.warm em{color:#f0b36a}
-#common{max-width:1300px;margin:0 auto;padding:0 16px;background:#141d1b;border-top:0;border-bottom:1px solid #273632}
+.warm{background:var(--warm-bg);border-color:var(--line)}.warm em{color:var(--warm)}
+#common{max-width:1300px;margin:0 auto;padding:0 16px;background:var(--bg);border-top:0;border-bottom:1px solid var(--line)}
 #common p{white-space:pre-line}.refs{display:flex;flex-wrap:wrap;gap:0 14px}
-.refs a{display:flex;align-items:center;color:#7fd1be}
-header a{display:inline-flex;align-items:center;color:#e5ca9e;text-decoration:none;padding:6px 4px}
+.refs a{display:flex;align-items:center;color:var(--accent)}
+header a{display:inline-flex;align-items:center;color:var(--accent);text-decoration:none;padding:6px 4px}
 .picker{display:block;max-width:960px}
 .finder{max-width:960px}
 .slots{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(255px,100%),1fr));gap:10px}
 .slots .line label{min-width:3em;flex:none}.slots button{flex:none}
 .slots>div,.choice details,.match>div{min-width:0}
 .slots details,.choice details{border:0;padding:0}
-.bar{position:sticky;top:0;background:#101716;padding:8px 0;z-index:1}
-.bar button,.match button,.act{background:#1f6b5f;color:#f4faf8;border:0;font-weight:bold}
-.bar button:hover,.match button:hover,.act:hover{background:#298576;color:#fff}
-.choice,.match,.bar{display:flex;align-items:center;gap:8px;border-top:1px solid #273632}
+.bar{position:sticky;top:0;background:var(--bg);padding:8px 0;z-index:1}
+.bar button,.match button,.act{background:var(--act);color:var(--on-act);border:0;font-weight:bold}
+.bar button:hover,.match button:hover,.act:hover{background:var(--act);color:var(--on-act);filter:brightness(1.15)}
+.choice,.match,.bar{display:flex;align-items:center;gap:8px;border-top:1px solid var(--line)}
 .choice[hidden]{display:none}.choice{align-items:flex-start}.choice details,.match>div,.bar span{flex:1}
 .choice label{display:grid;place-items:center;width:48px;height:48px;cursor:pointer}
-.choice input{width:48px;height:48px;margin:0;accent-color:#3da894}
-.choice:has(:checked){background:#1b312b}.choice summary small{margin-left:auto}
+.choice input{width:48px;height:48px;margin:0;accent-color:var(--act)}
+.choice:has(:checked){background:var(--sel)}.choice summary small{margin-left:auto}
 .match{padding:10px 0}.match button{flex:none}
-.owned{color:#7fd1be}.learn{color:#f0b36a}.miss{color:#ff8e72;font-weight:bold}.cant{color:#9fb3ac}
+.owned{color:var(--accent)}.learn{color:var(--warm)}.miss{color:var(--miss);font-weight:bold}.cant{color:var(--muted)}
 .picker .line{flex-wrap:nowrap}
 .fgrid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;margin:10px 0}
 .agrid{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px;margin:10px 0}
-.fgrid label,.agrid label{display:flex;flex-direction:column;gap:4px;font-size:14px;color:#b8ccc5}
+.fgrid>div,.agrid label{display:flex;flex-direction:column;gap:4px;font-size:14px;font-weight:bold;color:var(--muted)}
 .fgrid input,.agrid select{width:100%;padding:6px;text-align:center}
-.stats{gap:6px 10px;font-size:15px;margin:4px 0;color:#c9d8d3}
+.stats{gap:6px 10px;font-size:15px;margin:4px 0;color:var(--fg)}
 .stats span{white-space:nowrap}
-.badge{font-size:14px;padding:2px 8px;border-radius:999px;background:#1f2d2a;border:1px solid #354944}
+.badge{font-size:14px;padding:2px 8px;border-radius:999px;background:var(--control);border:1px solid var(--line)}
 @media(max-width:760px){.team .tiles{display:grid;grid-template-columns:1fr}
 .team .tile{display:grid;grid-template-columns:3em 3em 1fr;text-align:left;align-items:center}
 .team .tile small{font-size:15px}nav button{padding:7px 4px}main{display:block;padding:0 10px;margin:10px auto}
 aside{position:static;height:auto}#list{max-height:155px}section{padding:13px}.tile{min-width:60px}
-header{padding:12px}nav{width:100%}nav button{flex:1}
+header{padding:12px}header small{display:none}nav{width:100%}nav button{flex:1}
 .agrid{grid-template-columns:repeat(3,minmax(0,1fr))}}
 </style>
-<header><div class="headbar"><button id="back" hidden>← 返回</button><div><strong>配将录</strong> <small>群雄不灭 · 黄金时代</small></div></div>
+<header><div class="headbar"><button id="back" hidden>← 返回</button><div><strong>配将录</strong> <small>群雄不灭 · 黄金时代</small></div><button id="theme"></button></div>
 <nav><button data-tab="挑特技">挑特技</button><button data-tab="武将">武将</button><button data-tab="特技">特技</button><button data-tab="配队">配队</button></nav></header>
 <details id="common"><summary>通用公式</summary></details>
 <noscript>查看武将、特技和配队结果需要开启 JavaScript。</noscript>
@@ -116,6 +120,11 @@ function restoreFilters(filters){
     document.querySelectorAll('main [data-f]').forEach(el=>{
         if(el.dataset.f in filters) el.value=filters[el.dataset.f]
     })
+}
+const root=document.documentElement
+function showTheme(name){
+    root.dataset.theme=name
+    $('#theme').textContent=name==='light'?'深色':'浅色'
 }
 const updateBack=()=>{ $('#back').hidden=!(cur&&cur.depth>0) }
 function navigate(next){
@@ -241,8 +250,9 @@ function finder(state){
     const id=selected, s=S[id], req=s.条件
     const statInputs=req?`<div class="fgrid">${join(stats,k=>{
         const v=k in req?Math.max(0,req[k]-5):''
-        return `<label>${k}<input type="number" inputmode="numeric" min="0" max="255" placeholder="不限" data-f="s_${k}" value="${v}"></label>`
-    })}</div><div class="agrid">${join(arms,k=>{
+        const input=(f,name,v)=>`<input type="number" inputmode="numeric" min="0" max="255" placeholder="${name}" aria-label="${k}${name}" data-f="${f}_${k}" value="${v}">`
+        return `<div>${k}${input('s','下限',v)}${input('m','上限','')}</div>`
+    })}</div><p class="note">留空不限。上限对已有该特技的武将也生效。</p><div class="agrid">${join(arms,k=>{
         const v=k in req?String(Math.max(0,req[k]-1)):''
         return `<label>${k}<select data-f="a_${k}" aria-label="${k}最低适性">${armOptions(v)}</select></label>`
     })}</div>`:'<p class="note">不在进修池，不能进修，以下仅列出已有该特技的武将。</p>'
@@ -260,12 +270,14 @@ function renderFinder(){
     const id=selected, sid=Number(id), req=S[id].条件
     const gender=$('[data-f="gender"]').value, fForce=$('[data-f="force"]').value
     const minStats=req?stats.map(k=>[k,$('[data-f="s_'+k+'"]').value.trim()]):[]
+    const maxStats=req?stats.map(k=>[k,$('[data-f="m_'+k+'"]').value.trim()]):[]
     const minArms=req?arms.map(k=>[k,$('[data-f="a_'+k+'"]').value]):[]
     const rows=[]
     for(const i of people){
         const p=P[i], g=G[i]
         if(fForce&&p.势力!==fForce) continue
         if(gender&&p.性别!==gender) continue
+        if(maxStats.some(([k,v])=>v!==''&&p.五维[k]>Number(v))) continue
         const has=g.已有.includes(sid)
         if(!has){
             if(!req) continue
@@ -484,6 +496,12 @@ document.addEventListener('click',e=>{
     const btn=e.target.closest('button')
     if(!btn) return
     if(btn.id==='back'){history.back();return}
+    if(btn.id==='theme'){
+        const next=root.dataset.theme==='light'?'dark':'light'
+        localStorage.setItem('peijiang-theme',next)
+        showTheme(next)
+        return
+    }
     const {tab:view,row,p,s,path,find}=btn.dataset
     if(view&&view!==tab) navigate({view})
     if(row&&row!==selected){
@@ -526,6 +544,7 @@ $('#close').onclick=()=>$('dialog').close()
 $('dialog').addEventListener('close',()=>{
     if(cur?.dialog) history.back()
 })
+showTheme(root.dataset.theme)
 cur={depth:0,view:'挑特技',id:'',filters:null,open:false,scroll:0,listScroll:0,dialog:null}
 history.replaceState(cur,'')
 apply(cur)
