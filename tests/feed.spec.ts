@@ -201,7 +201,25 @@ test('colors follow the system setting', async ({ page }) => {
   await page.goto('feed/');
   const background = () => page.evaluate(() => getComputedStyle(document.body).backgroundColor);
   await page.emulateMedia({ colorScheme: 'light' });
-  expect(await background()).toBe('rgb(219, 227, 222)');
+  expect(await background()).toBe('rgb(234, 223, 196)');
   await page.emulateMedia({ colorScheme: 'dark' });
-  expect(await background()).toBe('rgb(16, 23, 25)');
+  await expect.poll(background).toBe('rgb(16, 23, 25)');
+});
+
+test('the chosen theme overrides the system and survives a reload', async ({ page }) => {
+  await page.emulateMedia({ colorScheme: 'dark' });
+  await mountFeed(page);
+  await publish(page);
+  const theme = () => page.evaluate(() => document.documentElement.dataset.theme);
+  expect(await theme()).toBe('dark');
+  await page.locator('#feed [data-theme-toggle]').tap();
+  expect(await theme()).toBe('light');
+  await page.reload();
+  expect(await theme()).toBe('light');
+
+  await mountFeed(page);
+  await publish(page);
+  await page.locator('.card.long').tap();
+  await page.locator('#bar [data-theme-toggle]').tap();
+  expect(await theme()).toBe('dark');
 });

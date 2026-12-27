@@ -5,7 +5,7 @@ These rules apply to every public page. A page may have its own information arch
 ## Layout and interaction
 
 - Start with a narrow phone viewport and one-handed use. Verify at 375, 768, 1024, and 1440 CSS pixels.
-- Keep body text at least 18px, controls at least 17px, card titles in the 28–32px range, and interactive targets at least 48px. The feed page (`/feed/`) keeps its own reading layout with 17px body text.
+- Keep body text at least 18px, controls at least 17px, card titles in the 28–32px range, and interactive targets at least 48px. The feed page (`/feed/`) keeps its own reading layout with 20px body text.
 - Keep the home page a directory of working tools, not a dashboard. Use the shared header, back link, filter shell, result count, empty state, source link, and trust-note patterns.
 - Keep filters discoverable and collapsible where appropriate. Query state should be bookmarkable, clearing filters should recover an empty state, and list sorting must have a deterministic default.
 - Avoid horizontal overflow, hover-only actions, sticky filter panels, decorative animation, and color-only status. Use text labels, icons with accessible names where needed, and sufficient contrast.
