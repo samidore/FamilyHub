@@ -2,7 +2,8 @@
 import { expect, test } from '@playwright/test';
 import { moduleRegistry } from '../src/config/modules';
 
-const routes = ['./', ...moduleRegistry.map((module) => module.route.slice(1)),
+// 配将录是独立静态页，不用共享 hero
+const routes = ['./', ...moduleRegistry.filter((module) => module.id !== 'peijiang').map((module) => module.route.slice(1)),
   'today/', 'sami-notebook/developer/'];
 
 for (const width of [390, 1280]) {
