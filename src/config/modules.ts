@@ -3,12 +3,13 @@ export const categoryDefinitions = [
   { id: 'explore-play', title: '出行与玩乐', description: '找一个适合今天的去处、活动或轻松安排。', accent: 'evergreen', order: 2 },
   { id: 'health-care', title: '健康与照护', description: '把公开资料、家庭判断和需要确认的事项分开比较。', accent: 'ochre', order: 3 },
   { id: 'games', title: '游戏', description: '查游戏机制，按特技找武将。', accent: 'lake', order: 4 },
+  { id: 'reading', title: '阅读', description: '每天一小批值得读的，刷完就没了。', accent: 'evergreen', order: 5 },
 ] as const;
 
 export const peijiangViews = ['找将', '武将', '特技'] as const;
 
 export type CategoryId = (typeof categoryDefinitions)[number]['id'];
-export type ModuleId = 'day-trips' | 'daycare' | 'library-activities' | 'pediatric-dentists' | 'adult-dermatologists' | 'colonoscopy-specialists' | 'ob-gyn' | 'breast-surgeons' | 'meal-builder' | 'restaurants' | 'sami-notebook' | 'peijiang';
+export type ModuleId = 'day-trips' | 'daycare' | 'library-activities' | 'pediatric-dentists' | 'adult-dermatologists' | 'colonoscopy-specialists' | 'ob-gyn' | 'breast-surgeons' | 'meal-builder' | 'restaurants' | 'sami-notebook' | 'peijiang' | 'feed';
 export type ModuleAccent = 'evergreen' | 'lake' | 'ochre' | 'berry';
 export type ModuleIcon = 'compass' | 'calendar' | 'care' | 'meal' | 'notebook';
 export type ModulePrivacyClass = 'public-reference' | 'authenticated-household';
@@ -182,6 +183,19 @@ export const moduleRegistry = [
     accent: 'lake',
     icon: 'compass',
     privacyClass: 'public-reference',
+    status: 'active',
+  },
+  {
+    id: 'feed',
+    route: '/feed/',
+    categoryId: 'reading',
+    title: '专属知乎',
+    summary: '短帖、长文和题，一批十来条；看完点一下反馈，下一批照着改。',
+    keywords: ['阅读', '文章', '知乎', '短帖', '长文', '题', 'feed', 'reading'],
+    itemLabel: '条内容',
+    accent: 'evergreen',
+    icon: 'notebook',
+    privacyClass: 'authenticated-household',
     status: 'active',
   },
 ] as const satisfies readonly ModuleDefinition[];

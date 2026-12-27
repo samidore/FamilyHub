@@ -73,7 +73,7 @@ test('home groups and searches the active modules', async ({ page }) => {
   await page.goto('./');
   await expect(page.locator('[data-module]')).toHaveCount(moduleRegistry.length);
   const sections = page.locator('[data-category-section]');
-  await expect(sections).toHaveCount(4);
+  await expect(sections).toHaveCount(5);
   const games = sections.nth(3);
   await expect(games).toHaveAttribute('data-category-section', 'games');
   await expect(games.getByRole('heading', { name: '游戏' })).toBeVisible();
@@ -215,7 +215,8 @@ for (const width of [375, 768, 1024, 1440]) {
       await page.goto(route);
       const overflow = await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);
       expect(overflow).toBeLessThanOrEqual(1);
-      expect(await page.locator('body').evaluate((body) => parseFloat(getComputedStyle(body).fontSize))).toBeGreaterThanOrEqual(18);
+      // 专属知乎沿用自己的阅读版式，正文 17px
+      expect(await page.locator('body').evaluate((body) => parseFloat(getComputedStyle(body).fontSize))).toBeGreaterThanOrEqual(route === 'feed/' ? 17 : 18);
       const controlHeights = await page.locator('button:visible, input:visible, select:visible, summary:visible').evaluateAll((controls) =>
         controls.map((control) => control.getBoundingClientRect().height),
       );

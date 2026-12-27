@@ -106,6 +106,28 @@
           ".read": "auth != null && auth.token.firebase.sign_in_provider == 'google.com' && auth.token.email_verified == true && root.child('households').child($householdId).child('members').child(auth.uid).child('email').val() == auth.token.email",
           ".write": false
         },
+        "feed": {
+          "batch": {
+            ".read": "auth != null && auth.token.firebase.sign_in_provider == 'google.com' && auth.token.email_verified == true && root.child('households').child($householdId).child('members').child(auth.uid).child('email').val() == auth.token.email",
+            ".write": false
+          },
+          "feedback": {
+            "$uid": {
+              ".read": "auth != null && auth.uid == $uid && auth.token.firebase.sign_in_provider == 'google.com' && auth.token.email_verified == true && root.child('households').child($householdId).child('members').child(auth.uid).child('email').val() == auth.token.email",
+              "$date": {
+                ".validate": "$date.matches(/^[0-9]{4}-[0-9]{2}-[0-9]{2}$/)",
+                "$slug": {
+                  ".write": "auth != null && auth.uid == $uid && auth.token.firebase.sign_in_provider == 'google.com' && auth.token.email_verified == true && root.child('households').child($householdId).child('members').child(auth.uid).child('email').val() == auth.token.email",
+                  ".validate": "$slug.matches(/^[a-z0-9-]+$/) && $slug.length <= 80 && newData.hasChildren(['at']) && (newData.hasChild('pick') || newData.hasChild('note'))",
+                  "pick": { ".validate": "newData.isString() && (newData.val() == '想看深的' || newData.val() == '早知道了' || newData.val() == '没意思')" },
+                  "note": { ".validate": "newData.isString() && newData.val().length > 0 && newData.val().length <= 2000" },
+                  "at": { ".validate": "newData.isNumber() && newData.val() > 0" },
+                  "$other": { ".validate": false }
+                }
+              }
+            }
+          }
+        },
         "outlineSync": {
           ".read": "auth != null && auth.token.firebase.sign_in_provider == 'google.com' && auth.token.email_verified == true && root.child('households').child($householdId).child('members').child(auth.uid).child('email').val() == auth.token.email",
           "$slug": {
