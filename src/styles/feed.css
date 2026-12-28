@@ -51,6 +51,8 @@ a,button,summary{-webkit-tap-highlight-color:transparent}
   color:var(--ink);background:var(--surface);text-decoration:none;transition:transform .12s}
 .card:active{transform:scale(.985)}
 .card h2{font-size:25px;line-height:1.42;margin:6px 0 8px}
+.cover{display:block;width:calc(100% + 36px);max-height:300px;margin:-16px -18px 14px;object-fit:cover}
+.card.long .cover{margin-top:-20px}
 .hook{font-size:19px;line-height:1.7;color:var(--muted)}
 .meta{display:flex;flex-wrap:wrap;column-gap:10px;font-size:16px;line-height:1.7;color:var(--muted)}
 .meta b{color:var(--ink);font-weight:600}
@@ -83,7 +85,7 @@ article.long .meta{color:var(--long-muted)}
 article.puzzle header{background:var(--puzzle);color:var(--puzzle-ink)}
 article.puzzle .meta{color:var(--puzzle-muted)}
 article.puzzle .meta b{color:var(--puzzle-ink)}
-article.short header{padding-bottom:4px}
+article:is(.post,.local,.short) header{padding-bottom:4px}
 article .state{display:none}
 .body{padding:20px 20px 0}
 .body>*+*,.fold-body>*+*{margin-top:1.05em}
@@ -100,6 +102,7 @@ blockquote{margin:0;padding:14px 16px;border-radius:10px;background:var(--ground
 blockquote p+p{margin-top:.8em}
 figure{padding:8px 0;text-align:center}
 figure svg{display:block;margin:0 auto}
+figure img{display:block;max-width:100%;margin:0 auto;border-radius:10px}
 figure [stroke="#3b82c4"]{stroke:var(--blue)} figure [fill="#3b82c4"]{fill:var(--blue)}
 figure [stroke="#d9822b"]{stroke:var(--orange)} figure [fill="#d9822b"]{fill:var(--orange)}
 figcaption{font-size:17px;color:var(--muted);margin-top:4px}

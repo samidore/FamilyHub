@@ -10,7 +10,7 @@ export interface FeedBatch {
 
 export interface FeedItem {
   slug: string;
-  kind: 'short' | 'long' | 'puzzle';
+  kind: 'post' | 'local' | 'short' | 'long' | 'puzzle';
   topic: string;
   minutes: number;
   explore: boolean;

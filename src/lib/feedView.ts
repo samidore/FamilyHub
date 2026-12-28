@@ -1,7 +1,7 @@
 /** Builds the feed page's cards and reading pages from a published batch. */
 import { FEED_NOTE_MAX, FEED_PICKS, type FeedBatch, type FeedItem } from './feedSchema.ts';
 
-const kinds = { short: '短帖', long: '长文', puzzle: '题' };
+const kinds = { post: '帖子', local: '本地', short: '短帖', long: '长文', puzzle: '题' };
 const escapeHtml = (text: string) => text.replace(/[&<>"]/g, (char) => `&#${char.charCodeAt(0)};`);
 
 function meta(item: FeedItem) {
@@ -15,19 +15,30 @@ export function titleHtml(words: string[]) {
   return (text.match(/[^，：]+[，：]?/g) ?? []).map((clause) => `<span>${clause}</span>`).join('');
 }
 
-function sections(html: string) {
+function parse(html: string) {
   const template = document.createElement('template');
   template.innerHTML = html;
-  return [...template.content.querySelectorAll('h2')].map((heading) => heading.innerHTML);
+  return template.content;
+}
+
+const sections = (html: string) => [...parse(html).querySelectorAll('h2')].map((heading) => heading.innerHTML);
+
+/** 正文第一张图同时当卡片封面。 */
+function cover(html: string) {
+  const image = parse(html).querySelector('img');
+  return image ? `<img class="cover" alt="" src="${escapeHtml(image.src)}">` : '';
 }
 
 function card(item: FeedItem) {
+  const none = () => '';
   const extra = {
-    short: () => '',
+    post: none,
+    local: none,
+    short: none,
     long: () => `<ol class="outline">${sections(item.html).map((title) => `<li>${title}</li>`).join('')}</ol>`,
     puzzle: () => '<div class="tabs" aria-hidden="true"><span>提示</span><span>答案</span></div>',
   }[item.kind]();
-  return `<a class="card ${item.kind}" href="#${item.slug}" data-slug="${item.slug}">${meta(item)}`
+  return `<a class="card ${item.kind}" href="#${item.slug}" data-slug="${item.slug}">${cover(item.html)}${meta(item)}`
     + `<h2>${titleHtml(item.title)}</h2><p class="hook">${escapeHtml(item.hook)}</p>${extra}</a>`;
 }
 

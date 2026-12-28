@@ -108,6 +108,24 @@ test('the feed shows the batch, and each kind of item opens its reading page', a
   await expect(page.locator('.card.puzzle .state')).toHaveText('看过');
 });
 
+test('a post shows its first photo on the card and fits photos to the reading page', async ({ page }) => {
+  await mountFeed(page);
+  const batch = await sample();
+  const photo = "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='1000' height='700'/%3E";
+  await page.evaluate((next) => (window as any).feed.publish(next), {
+    ...batch,
+    items: [{ slug: 'sample-post', kind: 'post', topic: '样例', minutes: 1, explore: false, title: ['编造', '的', '帖子'], hook: '帖子引子',
+      html: `<figure><img alt="样例图" src="${photo}"><figcaption>样例图注</figcaption></figure>` }, ...batch.items],
+  });
+  await expect(page.locator('.cover')).toHaveCount(1);
+  await expect(page.locator('.card.post .meta b')).toHaveText('帖子');
+  const [card, cover] = await Promise.all(['.card.post', '.cover'].map((selector) => page.locator(selector).boundingBox()));
+  expect(cover!.width).toBeCloseTo(card!.width, 0);
+  await page.locator('.card.post').tap();
+  await expect(article(page).getByAltText('样例图')).toBeVisible();
+  expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
+});
+
 test('back returns to the same place and a long article resumes', async ({ page }) => {
   await mountFeed(page);
   await publish(page);
