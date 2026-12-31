@@ -10,7 +10,7 @@ const base = import.meta.env.BASE_URL;
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-    <meta name="description" content="家庭成员登录后阅读的每日一批内容。" />
+    <meta name="description" content="家庭成员登录后阅读的专属内容。" />
     <meta name="theme-color" content="#eadfc4" />
     <script is:inline>
       // 放在 head 里，第一次绘制前就定好颜色。选过的存在 localStorage feed:theme，没选过跟随系统。
@@ -44,19 +44,24 @@ const base = import.meta.env.BASE_URL;
         <button id="feed-sign-out" type="button" hidden>退出登录</button>
       </section>
       <div id="feed" hidden>
-        <header class="day">
+        <header class="feed-top">
           <div class="top"><a class="home" href={base}>Family Hub</a><button type="button" class="home" data-theme-toggle></button></div>
-          <h1 id="feed-date"></h1>
-          <p>今天 <span data-feed-count></span> 条，刷完就没了。</p>
         </header>
         <div id="cards"></div>
-        <section class="end"><h2>今天没了</h2><p><span data-feed-count></span> 条都在上面。下一批写好之前，这里不会有新的。</p></section>
       </div>
       <div id="articles"></div>
     </main>
+    <nav id="tabs" aria-label="分类" hidden>
+      <div class="row" role="tablist">
+        <button type="button" role="tab" data-tab="short" aria-selected="true">短的 <span class="count">0</span></button>
+        <button type="button" role="tab" data-tab="long" aria-selected="false">长的 <span class="count">0</span></button>
+        <button type="button" role="tab" data-tab="history" aria-selected="false">看过</button>
+      </div>
+    </nav>
     <nav id="bar" aria-label="阅读" hidden><div id="progress"></div><div class="row">
       <button type="button" id="back">← 返回</button><button type="button" data-theme-toggle></button><button type="button" id="toc-open">目录</button>
     </div></nav>
+    <div id="toast" role="status" aria-live="polite" hidden>已标为不看<button type="button">撤销</button></div>
     <div id="resume" hidden>接着上次读<button type="button">从头看</button></div>
     <dialog id="toc" aria-label="目录"></dialog>
     <script>
