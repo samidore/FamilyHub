@@ -21,7 +21,6 @@ body{margin:0;color:var(--ink);background:var(--ground);line-break:strict;overfl
   font:20px/1.85 -apple-system,"PingFang SC","HarmonyOS Sans SC","MiSans","Noto Sans CJK SC","Microsoft YaHei",sans-serif}
 [hidden]{display:none!important}
 h1,h2,h3,p,ul,ol,figure{margin:0}
-p,li{text-wrap:pretty}
 h1,h2{font-family:var(--title);font-weight:400;text-wrap:balance}
 .card h2,article h1{word-break:keep-all}
 .card h2 span,article h1 span{display:inline-block;text-wrap:balance}
@@ -104,6 +103,7 @@ article.puzzle .meta b{color:var(--puzzle-ink)}
 article:is(.post,.local,.short) header{padding-bottom:4px}
 .body{padding:20px 20px 0}
 .body>*+*,.fold-body>*+*{margin-top:1.05em}
+.body>p,.body li,.fold-body>p{text-align:justify}
 .body h2{font-size:26px;line-height:1.4;margin-top:1.9em;scroll-margin-top:20px}
 .body strong{font-weight:650}
 .body a,.sources a{color:var(--accent);text-underline-offset:4px;text-decoration-thickness:1px}
