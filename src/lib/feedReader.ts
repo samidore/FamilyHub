@@ -8,6 +8,7 @@ interface LocalProgress { y: number; section?: number }
 export interface ReaderHooks {
   getCard: (id: string) => FeedCard | undefined;
   getTab: () => FeedTab;
+  getNext: (id: string) => FeedCard | undefined;
   loadBody: (id: string) => Promise<FeedBody | null>;
   onMarkRead: (id: string) => void;
   onBindFeedback: (article: HTMLElement, id: string, clearProgress: () => void) => () => void;
@@ -92,7 +93,10 @@ export function createReader(hooks: ReaderHooks) {
         bodySlot.innerHTML = articleMissingHtml();
         return;
       }
-      bodySlot.outerHTML = articleContentHtml(card, body);
+      const next = hooks.getNext(card.id);
+      bodySlot.outerHTML = articleContentHtml(card, body, next);
+      // Replacing the history entry keeps 返回 going straight back to the list.
+      article.querySelector('.next')?.addEventListener('click', () => { location.replace(`#${next!.id}`); });
       bodyLoaded = true;
       tocOpen.hidden = headings().length === 0;
       paintFeedback = hooks.onBindFeedback(article, card.id, () => clearProgress(card.id));

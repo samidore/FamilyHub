@@ -28,6 +28,8 @@ function createFeed(
   let fontSource = '';
   let toastTimer = 0;
   let undoId = '';
+  /** Unread ids in the order last listed, so 下一篇 follows what the reader saw. */
+  let queue: string[] = [];
   const bodyCache = new Map<string, FeedBody>();
 
   const toast = byId('toast');
@@ -53,6 +55,15 @@ function createFeed(
     toastTimer = window.setTimeout(hideToast, TOAST_MS);
   }
 
+  function nextUnread(id: string): FeedCard | undefined {
+    const long = isLong(cards[id]);
+    const candidates = visibleCards().filter((card) => card.id !== id && isLong(card) === long && isUnread(card));
+    const at = queue.indexOf(id);
+    const listed = at === -1 ? [] : [...queue.slice(at + 1), ...queue.slice(0, at)];
+    return listed.map((next) => candidates.find((card) => card.id === next)).find(Boolean)
+      ?? (long ? orderLongUnread(candidates, reader.inProgressIds()) : orderUnread(candidates))[0];
+  }
+
   function renderList() {
     if (!sync || !cardsLoaded) return;
     const all = visibleCards();
@@ -73,6 +84,7 @@ function createFeed(
         ? orderLongUnread(unreadLong, inProgress)
         : orderHistory(all, (id) => sync?.get(id));
 
+    queue = tab === 'history' ? [] : list.map((card) => card.id);
     cardsEl.innerHTML = cardsListHtml(tab, list, inProgress, (id) => sync?.get(id));
   }
 
@@ -82,6 +94,7 @@ function createFeed(
       return card && !isExpired(card) ? card : undefined;
     },
     getTab: () => tab,
+    getNext: nextUnread,
     async loadBody(id) {
       const cached = bodyCache.get(id);
       if (cached) return cached;

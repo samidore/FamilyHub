@@ -220,6 +220,26 @@ test('short marks read on open, puzzle marks read on answer, removed only on ret
   await expect(page.locator('[data-id="2026-01-02-puzzle-short"]')).toHaveCount(0);
 });
 
+test('next article follows the list order, skips read ones, and back returns to the list', async ({ page }) => {
+  await mountFeed(page);
+  const next = article(page).locator('.next');
+  const order = await page.locator('#cards [data-id]').evaluateAll((cards) => cards.map((card) => (card as HTMLElement).dataset.id));
+  // Start from the second card: the rest of the list comes first, then it wraps to the skipped one.
+  await page.locator(`[data-id="${order[1]}"] .card-link`).tap();
+  for (const id of [order[2], order[3], order[0]]) {
+    await next.tap();
+    await expect(page.locator(`#articles article[data-id="${id}"] .feedback`)).toBeVisible();
+    expect(await page.evaluate(() => scrollY)).toBe(0);
+    const answer = article(page).getByText('答案', { exact: true });
+    if (await answer.count()) await answer.tap();
+  }
+  await expect(next).toHaveCount(0);
+  await expect(article(page).locator('.next-none')).toHaveText('短的都看完了。');
+  await page.locator('#back').tap();
+  await expect(page.locator('#feed')).toBeVisible();
+  await expect(page.locator('#cards [data-id]')).toHaveCount(0);
+});
+
 test('long article pins as 接着读 while in progress, resumes, and marks read at bottom', async ({ page }) => {
   await mountFeed(page);
   await page.getByRole('tab', { name: /长的/ }).tap();

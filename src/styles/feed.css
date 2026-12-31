@@ -167,6 +167,12 @@ summary:focus-visible{outline-offset:-4px}
 textarea{display:block;width:100%;padding:12px 14px;border:1px solid var(--muted);border-radius:12px;resize:none;
   font:inherit;line-height:1.6;color:var(--ink);background:var(--surface)}
 textarea::placeholder{color:var(--muted);opacity:1}
+.next{display:block;width:calc(100% - 40px);margin:20px 20px 0;padding:14px 18px;border-radius:12px;text-align:left;
+  background:var(--ground);line-height:1.5;transition:transform .12s}
+.next:active{transform:scale(.98)}
+.next span{display:block;font-size:17px;color:var(--muted)}
+.next b{font-size:20px;font-weight:600}
+.next-none{margin:20px 20px 0;font-size:18px;color:var(--muted)}
 .note-actions{display:flex;justify-content:space-between;margin-top:8px}
 .note-actions button{min-height:48px;padding:0 20px;border-radius:12px}
 .drop{color:var(--muted)}

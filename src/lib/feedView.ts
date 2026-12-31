@@ -2,6 +2,7 @@
 import {
   FEED_NOTE_MAX,
   FEED_RATINGS,
+  isLong,
   HISTORY_LIMIT,
   RATING_LABELS,
   type FeedBody,
@@ -150,7 +151,7 @@ export function articleMissingHtml() {
   return '<div class="load-error" role="alert"><p>这篇文章不见了。</p></div>';
 }
 
-export function articleContentHtml(card: FeedCard, body: FeedBody) {
+export function articleContentHtml(card: FeedCard, body: FeedBody, next?: FeedCard) {
   const folds = card.kind === 'puzzle'
     ? fold('提示', body.hint) + fold('答案', body.answer, ' data-answer')
     : '';
@@ -169,5 +170,8 @@ export function articleContentHtml(card: FeedCard, body: FeedBody) {
     + `<p class="ack" role="status"></p>`
     + `<div class="note" hidden><textarea rows="3" maxlength="${FEED_NOTE_MAX}" aria-label="写一句话" placeholder="哪里好，哪里不对，想看什么"></textarea>`
     + `<div class="note-actions"><button type="button" class="drop">删掉</button><button type="button" class="done">写好了</button></div></div>`
-    + `</section>`;
+    + `</section>`
+    + (next
+      ? `<button type="button" class="next"><span>下一篇 · ${next.minutes} 分钟</span><b>${escapeHtml(next.title.join(''))}</b></button>`
+      : `<p class="next-none">${isLong(card) ? '长的' : '短的'}都看完了。</p>`);
 }
