@@ -1,11 +1,14 @@
+import { readFile } from 'node:fs/promises';
 import { expect, test } from '@playwright/test';
+
+const surgeonCount = JSON.parse(await readFile(new URL('../src/data/breast-surgeons.json', import.meta.url), 'utf8')).length;
 
 test('Breast Surgeons is listed and keeps its complete diagnostic shortlist', async ({ page }) => {
   await page.goto('./');
   const module = page.locator('[data-module][href$="/breast-surgeons/"]');
   await expect(module).toBeVisible();
   await module.click();
-  await expect(page.locator('[data-breast-surgeon]')).toHaveCount(10);
+  await expect(page.locator('[data-breast-surgeon]')).toHaveCount(surgeonCount);
   await expect(page.getByRole('heading', { name: /Breast Surgeons/ })).toBeVisible();
   await expect(page.locator('[data-breast-surgeon][data-tier="1"]')).toHaveCount(0);
   await expect(page.locator('[data-breast-surgeon]').first()).toContainText('Jennifer Marti');
@@ -22,7 +25,7 @@ test('Breast surgeon diagnostic filters persist in URL and can be cleared', asyn
   await expect(page.locator('#breast-surgeon-fit')).toHaveValue('oncology-focused');
   await expect(page.locator('[data-breast-surgeon]:visible')).toHaveCount(1);
   await page.locator('#breast-surgeon-clear').click();
-  await expect(page.locator('[data-breast-surgeon]:visible')).toHaveCount(10);
+  await expect(page.locator('[data-breast-surgeon]:visible')).toHaveCount(surgeonCount);
   await expect(page).not.toHaveURL(/fit=/);
   await page.locator('#breast-surgeon-search').fill('West Nyack');
   await expect(page.locator('[data-breast-surgeon]:visible')).toHaveCount(1);

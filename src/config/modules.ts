@@ -6,8 +6,6 @@ export const categoryDefinitions = [
   { id: 'reading', title: '阅读', description: '每天一小批值得读的，刷完就没了。', accent: 'evergreen', order: 5 },
 ] as const;
 
-export const peijiangViews = ['找将', '组队', '武将', '特技'] as const;
-
 export type CategoryId = (typeof categoryDefinitions)[number]['id'];
 export type ModuleId = 'day-trips' | 'daycare' | 'library-activities' | 'pediatric-dentists' | 'adult-dermatologists' | 'colonoscopy-specialists' | 'ob-gyn' | 'breast-surgeons' | 'meal-builder' | 'restaurants' | 'sami-notebook' | 'peijiang' | 'feed' | 'pokemon-battle';
 export type ModuleAccent = 'evergreen' | 'lake' | 'ochre' | 'berry';

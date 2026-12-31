@@ -57,7 +57,8 @@ input::placeholder{color:var(--muted);opacity:1}
 .t-pick-box{margin-bottom:10px}.t-pick-box label{display:block;margin-bottom:4px}
 .t-pair{display:inline-flex;align-items:center}.t-pair .chip{border-radius:6px 0 0 6px}
 .t-pair button:last-child{border-radius:0 6px 6px 0;min-width:48px}
-#t-filters{margin:10px 0 4px}#tresults details{padding:0}
+#t-filters{margin:10px 0 4px}#t-filters .t-toggle{flex-basis:100%;display:flex;align-items:center;gap:10px;min-height:48px;cursor:pointer}
+.t-toggle input{width:22px;height:22px;min-height:0;flex:none;accent-color:var(--accent)}#tresults details{padding:0}
 .t-card{border-top:1px solid var(--line);padding:6px 0;font-size:13px;line-height:1.4}
 .t-card p{margin:2px 0}.t-sum{gap:2px 6px}.t-sum b{font-size:16px}.t-sum .badge{font-size:13px;padding:0 6px}
 .t-member{position:relative;display:grid;grid-template-columns:90px minmax(0,1fr);gap:0 6px;align-items:start;background:var(--control);border:1px solid var(--line);border-radius:8px;padding:2px 6px;margin-top:4px}
@@ -116,7 +117,7 @@ if('scrollRestoration' in history) history.scrollRestoration='manual'
 
 function readFilters(){
     const filters={}
-    document.querySelectorAll('main [data-f]').forEach(el=>filters[el.dataset.f]=el.value)
+    document.querySelectorAll('main [data-f]').forEach(el=>filters[el.dataset.f]=el.type==='checkbox'?(el.checked?'1':''):el.value)
     return filters
 }
 function capture(){
@@ -131,7 +132,9 @@ function capture(){
 function restoreFilters(filters){
     if(!filters) return
     document.querySelectorAll('main [data-f]').forEach(el=>{
-        if(el.dataset.f in filters) el.value=filters[el.dataset.f]
+        if(!(el.dataset.f in filters)) return
+        if(el.type==='checkbox') el.checked=!!filters[el.dataset.f]
+        else el.value=filters[el.dataset.f]
     })
 }
 const root=document.documentElement
@@ -455,12 +458,16 @@ function tMergeGap(learnable,idxs){
     return merged
 }
 
-/** 进修 L 个时可用的栏：先用空栏，不够才盖旧，own 为没动的栏和持宝仍提供的特技。 */
-function tSlotOptions(p,tMask,slotMasks){
+/** 觉醒得来的特技在第几栏，没有为 -1。 */
+function tAwakenSlot(key){
+    return key.startsWith('A')?P[key].特技栏.findIndex(j=>j>=0&&!P[P[key].ID].特技栏.includes(j)):-1
+}
+/** 进修 L 个时可用的栏：先用空栏，不够才盖旧（locked 栏不许盖），own 为没动的栏和持宝仍提供的特技。 */
+function tSlotOptions(p,tMask,slotMasks,locked){
     const empty=[0,1,2].filter(i=>p.特技栏[i]<0), out=[[],[],[],[]]
     for(let sub=0;sub<8;sub++){
         const slots=[0,1,2].filter(i=>sub>>i&1), over=slots.filter(i=>p.特技栏[i]>=0)
-        if(over.length&&slots.length-over.length<empty.length) continue
+        if(over.includes(locked)||over.length&&slots.length-over.length<empty.length) continue
         let own=tMask, overLv=0
         for(let i=0;i<3;i++) if(!slots.includes(i)) own|=slotMasks[i]
         for(const i of over) overLv+=S[p.特技栏[i]].等级
@@ -501,8 +508,8 @@ function tFillBest(o,K,fullMask){
     return best
 }
 
-function tBuildOfficer(key,skillIds,fullMask){
-    const p=P[key], g=G[key], K=skillIds.length
+function tBuildOfficer(key,skillIds,fullMask,coverAwaken){
+    const p=P[key], g=G[key], K=skillIds.length, locked=coverAwaken?-1:tAwakenSlot(key)
     const sIdx=new Map(skillIds.map((id,b)=>[id,b]))
     const skillMask=sid=>{
         if(sid<0) return 0
@@ -528,6 +535,7 @@ function tBuildOfficer(key,skillIds,fullMask){
     }
     const raw=[]
     for(let sub=0;sub<(1<<occSlots.length);sub++){
+        if(locked>=0&&!(sub>>occSlots.indexOf(locked)&1)) continue
         let own=tMask, kept=0
         for(let j=0;j<occSlots.length;j++) if(sub&(1<<j)){ own|=slotMasks[occSlots[j]]; kept++ }
         raw.push([own,3-kept])
@@ -536,7 +544,7 @@ function tBuildOfficer(key,skillIds,fullMask){
         j!==i&&(a[0]&b[0])===a[0]&&a[1]<=b[1]&&(a[0]!==b[0]||a[1]<b[1]||j<i)))
     const stateKey=states.map(x=>x[0]+':'+x[1]).sort().join(',')
     const o={key,id:p.ID,t:p.五维.统率,w:p.五维.武力,z:p.五维.智力,
-        nowMask,feasMask,states,stateKey,tMask,slotMasks,slotOptions:tSlotOptions(p,tMask,slotMasks),learnable}
+        nowMask,feasMask,states,stateKey,tMask,slotMasks,slotOptions:tSlotOptions(p,tMask,slotMasks,locked),learnable}
     o.best=tFillBest(o,K,fullMask)
     return o
 }
@@ -602,14 +610,14 @@ function tCountTeams(users,pool,fullMask,mf,edges,adj){
     return total
 }
 
-function solveTeam(userKeys,skillIds,forceF,verF){
+function solveTeam(userKeys,skillIds,forceF,verF,coverAwaken){
     teamInit()
     const fullMask=(1<<skillIds.length)-1, userIDs=new Set(userKeys.map(k=>P[k].ID))
     const poolKeys=people.filter(k=>
         (!forceF||P[k].势力===forceF)&&(!verF||verF===(k.startsWith('A')?'觉醒':'开局'))&&
         !userIDs.has(P[k].ID)&&!userKeys.some(u=>tHates(u,k)))
-    const users=userKeys.map(k=>tBuildOfficer(k,skillIds,fullMask))
-    const pool=poolKeys.map(k=>tBuildOfficer(k,skillIds,fullMask))
+    const users=userKeys.map(k=>tBuildOfficer(k,skillIds,fullMask,coverAwaken))
+    const pool=poolKeys.map(k=>tBuildOfficer(k,skillIds,fullMask,coverAwaken))
     const byKey=new Map([...users,...pool].map(o=>[o.key,o]))
     const edges=[], adj=pool.map(()=>new Set())
     pool.forEach((o,i)=>o.idx=i)
@@ -867,7 +875,8 @@ function teamView(state){
         <div class="t-pick-box"><label for="t-find-s">特技（<span id="t-cnt-s">0</span>/9）</label>
         <input type="search" id="t-find-s" aria-label="搜索特技名"><div id="t-matches-s"></div><div id="t-picked-s" class="tags"></div></div>
         <div id="t-filters" class="line"><select data-f="force" aria-label="势力">${options(forces,'全部势力')}</select>
-        <select data-f="version" aria-label="版本">${options(['开局','觉醒'],'全部版本')}</select></div>
+        <select data-f="version" aria-label="版本">${options(['开局','觉醒'],'全部版本')}</select>
+        <label class="t-toggle"><input type="checkbox" data-f="coverAwaken">允许盖掉觉醒特技</label></div>
         <small class="note">筛选只限制搜出的人，不限制已填武将。</small></section><section id="tresults"></section>`
     restoreFilters(state.filters)
     $('#t-find-p').oninput=searchTeamOfficers
@@ -906,7 +915,7 @@ function renderTeam(){
         return
     }
     const f=readFilters(), skillIds=cur.teamSkills.map(Number), skillSet=new Set(skillIds)
-    const res=solveTeam(cur.teamOfficers,skillIds,f.force||'',f.version||'')
+    const res=solveTeam(cur.teamOfficers,skillIds,f.force||'',f.version||'',!!f.coverAwaken)
     if(res.zeroCnt+res.nearCnt===0){
         if(res.missingSkills.length)
             out.innerHTML=`<p class="miss">没有可凑齐的队伍：以下特技无人能提供 —— ${res.missingSkills.map(id=>S[id].名称).join('、')}。</p>`

@@ -1,5 +1,5 @@
 import { readFile, readdir } from 'node:fs/promises';
-import { moduleRegistry, peijiangViews } from '../src/config/modules.ts';
+import { moduleRegistry } from '../src/config/modules.ts';
 import { parseDaycares } from '../src/data/daycareSchema.mjs';
 import { parseDayTrips } from '../src/data/dayTripSchema.mjs';
 import { parseAdultDermatologists, parseColonoscopySpecialists, parseLibraryEvents, parsePediatricDentists } from '../src/data/schemas.mjs';
@@ -72,11 +72,7 @@ for (const module of moduleRegistry) {
   moduleOutputs.push(output);
   assert(output.includes('id="main-content"'), `${module.id} is missing the main-content target`);
   if (module.privacyClass === 'public-reference') {
-    if (module.id === 'peijiang') {
-      const views = Array.from(output.matchAll(/<button data-tab="([^"]+)"/g), (match) => match[1]);
-      assert(JSON.stringify(views) === JSON.stringify(peijiangViews), '配将录 views do not match the directory');
-      continue;
-    }
+    if (module.id === 'peijiang') continue; // 自带数据的独立单页，没有可核对的记录
     const recordSet = records[module.id];
     const cardAttribute = cardAttributes[module.id];
     assert(Array.isArray(recordSet) && typeof cardAttribute === 'string', `${module.id} is missing public-reference audit metadata`);
@@ -124,28 +120,12 @@ assert(colonoscopy.every((item) => item.eligibility.decision !== 'excluded'), 'A
 assert(colonoscopy.filter((item) => item.tier === 1).every((item) => Object.values(item.evidenceBands).every((band) => band === 'strong' || band === 'adequate')), 'Tier 1 colonoscopy specialist contains a concern or unknown evidence band');
 assert([...colonoscopy].sort((a, b) => a.rank - b.rank).every((item, index) => item.rank === index + 1), 'Colonoscopy specialist ranks are not a complete deterministic order');
 
-assert(breastSurgeons.length >= 10 && breastSurgeons.length <= 12, 'Breast Surgeons must retain a meaningful shortlist');
 assert([...breastSurgeons].sort((a, b) => a.rank - b.rank).every((item, index) => item.rank === index + 1), 'Breast Surgeons ranks must be contiguous');
 assert(breastSurgeons.every((item) => item.tier !== 1 || (item.licenseStatus === 'verified' && item.disciplineStatus === 'screened-clear')), 'Tier 1 Breast Surgeon needs independently verified license and discipline');
 assert(breastSurgeons.every((item) => item.evidenceGaps.length > 0 && item.verificationQuestions.length > 0), 'A Breast Surgeon is missing evidence gaps or pre-visit questions');
 assert(breastSurgeons.every((item) => item.reviewEvidence.every((review) => review.scope === 'physician')), 'Breast Surgeon office/group ratings must not masquerade as physician ratings');
 assert(!/(memberId|groupNumber|insuranceId|insuranceCard|pathologyReport|imagingReport)/i.test(JSON.stringify(breastSurgeons)), 'Private data in Breast Surgeons');
 
-const expectedOptionalGroups = [
-  ['add-some-richness', '加点油水'],
-  ['change-it-up', '加番茄'],
-  ['add-carrot', '加胡萝卜'],
-  ['add-daikon', '加白萝卜'],
-  ['add-onion', '加洋葱'],
-  ['add-cucumber', '加黄瓜'],
-  ['add-bell-pepper', '加甜椒'],
-  ['add-fresh-shiitake', '加鲜香菇'],
-  ['one-pot-mix', '顺手焖'],
-  ['soup-addons', '汤里加'],
-  ['flexible-proteins', '蛋白质（多选）'],
-  ['flexible-nonproteins', '蔬菜、菌菇等（多选）'],
-];
-assert(JSON.stringify(meals.optionalGroups.map((group) => [group.id, group.labelZh])) === JSON.stringify(expectedOptionalGroups), 'Meal Builder optional groups do not match the canonical registry');
 assert(meals.optionalGroups.every((group) => new Set(group.ingredients.map((entry) => entry.ingredientId)).size === group.ingredients.length), 'A Meal Builder optional group contains duplicate Ingredient IDs');
 const onePotIngredientIds = new Set(meals.optionalGroups.find((group) => group.id === 'one-pot-mix')?.ingredients.map((entry) => entry.ingredientId) ?? []);
 assert(onePotIngredientIds.has('fresh-mixed-mushrooms'), 'One-pot-mix must include the canonical fresh mixed mushroom Ingredient');

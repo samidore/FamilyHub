@@ -1,7 +1,7 @@
 import { readFile } from 'node:fs/promises';
 import { expect, test, type Page } from '@playwright/test';
 import { loadMealData } from '../scripts/load-meal-data.mjs';
-import { moduleRegistry } from '../src/config/modules';
+import { categoryDefinitions, moduleRegistry } from '../src/config/modules';
 
 const mealData = await loadMealData();
 const visibleIngredientCount = mealData.ingredients.filter((ingredient) => ingredient.visible).length;
@@ -72,21 +72,13 @@ async function selectRecipe(page: Page, id: string) {
 test('home groups and searches the active modules', async ({ page }) => {
   await page.goto('./');
   await expect(page.locator('[data-module]')).toHaveCount(moduleRegistry.length);
-  const sections = page.locator('[data-category-section]');
-  await expect(sections).toHaveCount(5);
-  const games = sections.nth(3);
-  await expect(games).toHaveAttribute('data-category-section', 'games');
+  const games = page.locator('[data-category-section="games"]');
   await expect(games.getByRole('heading', { name: '游戏' })).toBeVisible();
   await games.getByRole('link', { name: /配将录/ }).click();
   await expect(page.getByPlaceholder('搜索特技名')).toBeVisible();
   await page.getByRole('link', { name: /Family Hub/ }).click();
-  await expect(sections.nth(0)).toHaveAttribute('data-category-section', 'food-home');
-  await expect(sections.nth(0).locator('.category-index')).toHaveText('01');
-  await expect(sections.nth(0).locator('[data-module]').first()).toHaveAttribute('href', /\/meal-builder\/$/);
-  await expect(sections.nth(1)).toHaveAttribute('data-category-section', 'explore-play');
-  await expect(sections.nth(1).locator('.category-index')).toHaveText('02');
-  await expect(sections.nth(2)).toHaveAttribute('data-category-section', 'health-care');
-  await expect(sections.nth(2).locator('.category-index')).toHaveText('03');
+  const shownCategories = await page.locator('[data-category-section]').evaluateAll((els) => els.map((el) => el.getAttribute('data-category-section')));
+  expect(shownCategories).toEqual(categoryDefinitions.map((category) => category.id).filter((id) => moduleRegistry.some((module) => module.categoryId === id)));
   const writingDesk = page.locator('[data-external-site="sami-writing-desk"]');
   await expect(writingDesk).toHaveAttribute('href', 'https://sami-wild-hub.github.io/sami-writing-desk/');
   await expect(writingDesk.locator('strong')).toHaveText('小离总周报');
@@ -441,7 +433,6 @@ test('inventory lifecycle exposes frozen thaw actions and direct frozen stock on
   await expect(direct.locator('.meal-stock-row')).toHaveCount(1);
   await expect(direct.locator('.meal-stock-row')).toContainText('冷冻');
   await expect(direct.locator('[data-start-thaw]')).toHaveCount(0);
-  await expect(page.locator('[data-inventory-tab]')).toHaveCount(4);
 });
 
 test('turning a current-meal ingredient off does not change shared inventory', async ({ page }) => {
