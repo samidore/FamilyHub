@@ -32,7 +32,7 @@ export const LONG_MINUTES = 5;
 export const HISTORY_LIMIT = 50;
 export const FEED_NOTE_MAX = 2000;
 
-export const FEED_RATINGS = ['bad', 'good', 'great'] as const;
+export const FEED_RATINGS = ['good', 'great', 'bad'] as const;
 export type FeedRating = (typeof FEED_RATINGS)[number];
 export type FeedStatus = 'read' | 'dismissed';
 
