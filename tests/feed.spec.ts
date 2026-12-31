@@ -315,6 +315,11 @@ test('three icon-only rating buttons (select/change/undo) and note below them, s
 test('offline edits survive reload and sync on reconnect', async ({ page }) => {
   await mountFeed(page);
   await page.locator('[data-id="2026-01-02-short-a"] .card-link').tap();
+  // The theme button stays centred even when a short article hides the contents button.
+  await expect(page.locator('#bar')).toBeVisible();
+  const bar = (await page.locator('#bar .row').boundingBox())!;
+  const theme = (await page.locator('#bar [data-theme-toggle]').boundingBox())!;
+  expect(Math.abs(theme.x + theme.width / 2 - bar.x - bar.width / 2)).toBeLessThan(2);
   await page.evaluate(() => (window as any).feed.setStatus({ networkConnected: false }));
   await article(page).getByRole('button', { name: '很好', exact: true }).tap();
   await expect(article(page).locator('.ack')).toContainText('现在没联网');
