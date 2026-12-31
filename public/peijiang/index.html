@@ -83,6 +83,9 @@ input::placeholder{color:var(--muted);opacity:1}
 .t-member:has(.t-awake) .t-slots{min-height:96px}
 .t-awake{grid-column:1/-1;border:0}.t-awake summary{position:absolute;left:6px;top:50px;width:90px;gap:2px;justify-content:center}
 .t-member .tags{grid-column:1/-1;margin:4px 0}
+.t-swap{margin-top:4px}.t-swap .headbar{justify-content:space-between}.t-swap button{min-height:36px;padding:2px 8px;font-size:14px}
+.t-swaps{display:flex;flex-wrap:wrap;gap:4px;max-height:300px;overflow:auto;margin-top:4px}
+.t-swaps [aria-pressed=true]{background:var(--act);color:var(--on-act);border-color:var(--act);font-weight:bold}
 #filters{margin-top:10px;padding:0}#filters .line{margin-top:8px}
 #fresults details{padding:0}.awakening{font-size:15px;color:var(--warm);margin-top:6px}
 .owned{color:var(--accent)}.learn{color:var(--warm)}.miss{color:var(--miss);font-weight:bold}.cant{color:var(--muted)}
@@ -136,7 +139,7 @@ function capture(){
     return {depth:cur.depth,view:tab,id:selected||'',filters,picked:cur.picked,
         finderFilters:tab==='找将'?filters:cur.finderFilters,
         teamOfficers:cur.teamOfficers,teamSkills:cur.teamSkills,
-        teamFilters:tab==='组队'?filters:cur.teamFilters,
+        teamFilters:tab==='组队'?filters:cur.teamFilters,teamCards:cur.teamCards,
         details:[...document.querySelectorAll('main details')].map(el=>el.open),
         scroll:Math.round(window.scrollY),listScroll:$('#list')?.scrollTop||0,dialog:cur?.dialog||null}
 }
@@ -160,7 +163,7 @@ function navigate(next){
     cur={depth:prev.depth+1,view:next.view,id:String(next.id??''),
         picked:next.picked||prev.picked,finderFilters:prev.finderFilters,
         teamOfficers:next.teamOfficers||prev.teamOfficers,teamSkills:next.teamSkills||prev.teamSkills,
-        teamFilters:prev.teamFilters,
+        teamFilters:prev.teamFilters,teamCards:prev.teamCards,
         filters:next.view==='找将'?prev.finderFilters:next.view==='组队'?prev.teamFilters:next.view===tab?prev.filters:null,
         scroll:0,listScroll:next.listScroll||0,dialog:null}
     history.pushState(cur,'')
@@ -377,7 +380,7 @@ document.addEventListener('click',e=>{
         showTheme(next)
         return
     }
-    const {tab:view,row,p,s,path,find,add,remove,tAddP,tRemoveP,tAddS,tRemoveS}=btn.dataset
+    const {tab:view,row,p,s,path,find,add,remove,tAddP,tRemoveP,tAddS,tRemoveS,tSwap,tMore}=btn.dataset
     if(add||remove){
         cur.picked=add?[...cur.picked,add]:cur.picked.filter(j=>j!==remove)
         showPicked()
@@ -394,6 +397,7 @@ document.addEventListener('click',e=>{
         else if(tRemoveS) cur.teamSkills=cur.teamSkills.filter(j=>j!==tRemoveS)
         showTeamPicked()
     }
+    if(tSwap||tMore!==undefined) updateTeamCard(btn.closest('.t-card'),tSwap)
     if(view&&view!==tab) navigate({view})
     if(row&&row!==selected){
         navigate({view:tab,id:row,listScroll:$('#list').scrollTop})
@@ -439,7 +443,7 @@ history.replaceState(cur,'')
 apply(cur)
 
 /** 组队核心算法：三武将九特技精确配队、计数与求解入口。 */
-let _tPop, _tHate
+let _tPop, _tHate, _tRank
 // 代价按差距、技巧点、培养次数、进修次数、盖掉等级逐级比较，合成一个数：全队技巧点 < 2^15，培养 < 2^2，进修 < 2^4，等级 < 2^6
 const T_GAP=2**27, T_INF=2**50, T_NO_LIMIT={cap:null,need:{}}
 function tUnpack(cost){
@@ -451,6 +455,7 @@ function teamInit(){
     if(_tPop) return
     _tPop=new Uint8Array(512)
     for(let i=1;i<512;i++) _tPop[i]=_tPop[i>>1]+(i&1)
+    _tRank=Object.fromEntries([...people].sort().map((k,i)=>[k,i]))
     _tHate={}
     for(const k of people) _tHate[k]=new Set(P[k].厌恶)
 }
@@ -709,14 +714,10 @@ function solveTeam(userKeys,skillIds,forceF,verF,coverAwaken,trainSet,limits=T_N
     const zeroCnt=tCountTeams(users,pool,fullMask,'nowMask',foes,needMask,trainMask)
     const feasCnt=tCountTeams(users,pool,fullMask,'feasMask',foes,needMask,trainMask)
     const nearCnt=feasCnt-zeroCnt
-    let zero=[], near=[]
-    if(feasCnt>0){
-        if(users.length>=2){ ({zero,near}=tSearchSmall(users,pool,fullMask)) }
-        else{
-            if(zeroCnt) zero=tSearch(users[0],pool,fullMask,foes.adj,false,needMask,trainMask)
-            if(nearCnt) near=tSearch(users[0],pool,fullMask,foes.adj,true,needMask,trainMask)
-        }
-    }
+    const ctx={users,pool,byKey,adj:foes.adj,fullMask,needMask,trainMask}
+    const all=users.length>=2&&feasCnt?tThirds(users[0],users[1],users.length===3?{...ctx,pool:[users[2]]}:ctx):[]
+    const merge=(cnt,nearMode)=>cnt?tMergeCards(users.length<2?tSearch(ctx,nearMode):()=>all.filter(x=>x.cost>=T_GAP===nearMode),cnt,ctx):{cards:[],more:false}
+    const zero=merge(zeroCnt,false), near=merge(nearCnt,true)
     const missingSkills=[]
     let blocked=false
     if(feasCnt===0){
@@ -732,7 +733,8 @@ function solveTeam(userKeys,skillIds,forceF,verF,coverAwaken,trainSet,limits=T_N
     return {zeroCnt,nearCnt,zero,near,byKey,missingSkills,shortPool,blocked}
 }
 
-/** 组队搜索：按代价找「可以」「差一点」两组各自的前 50 队。 */
+/** 组队搜索：按代价找「可以」「差一点」两组各自的队，把只差一人的合并成前 50 种搭配。 */
+const T_CARDS=50, T_BATCH=200
 /** 零差距能否凑齐，按同类武将缓存；row 末位是两人不靠第三人的结果。 */
 function tZeroCache(officers,fullMask,trainMask){
     const profs=new Map(), rows=[]
@@ -749,22 +751,29 @@ function tZeroCache(officers,fullMask,trainMask){
         triple:(row,a,b,c)=>can(row,a,b,c)===2}
 }
 
-function tTopCollector(limit){
-    const byKey=new Map(), arr=[]
-    const cmp=(a,b)=>a.cost!==b.cost?a.cost-b.cost:a.stat!==b.stat?b.stat-a.stat:a.idKey<b.idKey?-1:1
-    const obj={limitCost:T_INF,limitStat:-1,arr}
+/** 队伍编号：三人名次从小到大拼成，和谁先谁后无关；排序值全同时编号小的在前。 */
+function tTeamId(a,b,c){
+    const x=_tRank[a], y=_tRank[b], z=_tRank[c], lo=Math.min(x,y,z), hi=Math.max(x,y,z)
+    return (lo*1024+(x+y+z-lo-hi))*1024+hi
+}
+const tOrder=(a,b)=>a.cost-b.cost||b.stat-a.stat||a.tid-b.tid
+
+/** 收集排在最前的 limit 队，跳过 done 里的；攒到两倍才排一次，limitCost、limitStat 是当时的末位。 */
+function tTopCollector(limit,done){
+    let byId=new Map()
+    const obj={limitCost:T_INF,limitStat:-1}
     obj.add=(ids,masks,cost,stat)=>{
-        if(arr.length===limit&&(cost>obj.limitCost||(cost===obj.limitCost&&stat<=obj.limitStat))) return
-        const idKey=[...ids].sort().join(','), prev=byKey.get(idKey)
-        if(prev){
-            if(cost>=prev.cost) return
-            prev.ids=ids; prev.masks=masks; prev.cost=cost; prev.stat=stat; arr.sort(cmp)
-        }else{
-            const item={idKey,ids,masks,cost,stat}
-            byKey.set(idKey,item); arr.push(item); arr.sort(cmp)
-            if(arr.length>limit) byKey.delete(arr.pop().idKey)
-        }
-        if(arr.length===limit){ obj.limitCost=arr[limit-1].cost; obj.limitStat=arr[limit-1].stat }
+        if(cost>obj.limitCost||cost===obj.limitCost&&stat<obj.limitStat) return
+        const tid=tTeamId(...ids), prev=byId.get(tid)
+        if(done.has(tid)||prev&&prev.cost<=cost) return
+        byId.set(tid,{tid,ids,masks,cost,stat})
+        if(byId.size===limit*2) obj.take()
+    }
+    obj.take=()=>{
+        const arr=[...byId.values()].sort(tOrder).slice(0,limit)
+        byId=new Map(arr.map(x=>[x.tid,x]))
+        if(arr.length===limit) ({cost:obj.limitCost,stat:obj.limitStat}=arr[limit-1])
+        return arr
     }
     return obj
 }
@@ -796,7 +805,7 @@ function tBuildGroups(officers,fullMask,nearMode){
 /** 三组人里逐队加入；same01、same12 表示两组是同一组，只取编号靠后的避免重复。 */
 function tAddTeams(top,ga,gb,gc,same01,same12,masks,adj){
     const tot=ga.c+gb.c+gc.c
-    const hopeless=(t,w,z)=>tot>top.limitCost||tot===top.limitCost&&t+w+z<=top.limitStat
+    const hopeless=(t,w,z)=>tot>top.limitCost||tot===top.limitCost&&t+w+z<top.limitStat
     const max=Math.max
     for(let i=0;i<ga.o.length;i++){
         const a=ga.o[i]
@@ -824,9 +833,9 @@ function tFitting(list,a,b,needMask){
     return memo[key]
 }
 
-/** user 为已填的一名武将，没填时为空。 */
-function tSearch(user,pool,fullMask,adj,nearMode,needMask,trainMask){
-    const top=tTopCollector(50), zero=nearMode&&tZeroCache(user?[user,...pool]:pool,fullMask,trainMask), parts=[]
+/** 最多填了一人时的搜索；返回的函数按序给出不在 done 里的前 limit 队。 */
+function tSearch({users:[user],pool,fullMask,adj,needMask,trainMask},nearMode){
+    const zero=nearMode&&tZeroCache(user?[user,...pool]:pool,fullMask,trainMask), parts=[]
     const lists=tBuildGroups(pool,fullMask,nearMode), firsts=user?tBuildGroups([user],fullMask,nearMode):lists
     for(let m0=0;m0<=fullMask;m0++){
         const l0=firsts[m0], rem=fullMask^m0
@@ -842,69 +851,86 @@ function tSearch(user,pool,fullMask,adj,nearMode,needMask,trainMask){
         }
     }
     parts.sort((x,y)=>x.minC-y.minC)
-    for(const {masks,l0,l1,l2,minC} of parts){
-        if(minC>top.limitCost) break
-        const c1=l1[0].c, c2=l2[0].c
-        for(let i=0;i<l0.length;i++){
-            const ga=l0[i], ca=ga.c
-            if(ca+c1+c2>top.limitCost) break
-            if(nearMode&&ca<T_GAP&&Math.min(ca+l1.nearC+c2,ca+c1+l2.nearC)>top.limitCost){ i=l0.near-1; continue }
-            for(let j=l0===l1?i:0;j<l1.length;j++){
-                const gb=l1[j], cab=ca+gb.c, needNear=nearMode&&cab<T_GAP
-                if(cab+c2>top.limitCost) break
-                if(needNear&&cab+l2.nearC>top.limitCost){ j=Math.max(j,l1.near-1); continue }
-                const fit=tFitting(l2,ga.cls,gb.cls,needMask)
-                if(!fit.length) continue
-                const row=nearMode&&zero.rowOf(ga.o[0],gb.o[0])
-                if(nearMode&&zero.pair(row,ga.o[0],gb.o[0])) continue
-                const from=Math.max(l1===l2?j:0,needNear?l2.near:0)
-                for(const k of fit){
-                    if(k<from) continue
-                    const gc=l2[k]
-                    if(cab+gc.c>top.limitCost) break
-                    if(nearMode&&zero.triple(row,ga.o[0],gb.o[0],gc.o[0])) continue
-                    tAddTeams(top,ga,gb,gc,ga===gb,gb===gc,masks,adj)
+    return (done,limit)=>{
+        const top=tTopCollector(limit,done)
+        for(const {masks,l0,l1,l2,minC} of parts){
+            if(minC>top.limitCost) break
+            const c1=l1[0].c, c2=l2[0].c
+            for(let i=0;i<l0.length;i++){
+                const ga=l0[i], ca=ga.c
+                if(ca+c1+c2>top.limitCost) break
+                if(nearMode&&ca<T_GAP&&Math.min(ca+l1.nearC+c2,ca+c1+l2.nearC)>top.limitCost){ i=l0.near-1; continue }
+                for(let j=l0===l1?i:0;j<l1.length;j++){
+                    const gb=l1[j], cab=ca+gb.c, needNear=nearMode&&cab<T_GAP
+                    if(cab+c2>top.limitCost) break
+                    if(needNear&&cab+l2.nearC>top.limitCost){ j=Math.max(j,l1.near-1); continue }
+                    const fit=tFitting(l2,ga.cls,gb.cls,needMask)
+                    if(!fit.length) continue
+                    const row=nearMode&&zero.rowOf(ga.o[0],gb.o[0])
+                    if(nearMode&&zero.pair(row,ga.o[0],gb.o[0])) continue
+                    const from=Math.max(l1===l2?j:0,needNear?l2.near:0)
+                    for(const k of fit){
+                        if(k<from) continue
+                        const gc=l2[k]
+                        if(cab+gc.c>top.limitCost) break
+                        if(nearMode&&zero.triple(row,ga.o[0],gb.o[0],gc.o[0])) continue
+                        tAddTeams(top,ga,gb,gc,ga===gb,gb===gc,masks,adj)
+                    }
                 }
             }
         }
+        return top.take()
     }
-    return top.arr
 }
 
-function tSearchSmall(users,pool,fullMask){
-    const topZ=tTopCollector(50), topN=tTopCollector(50)
-    if(users.length===3){
-        const [o0,o1,o2]=users
-        let bestC=T_INF, bestM=null
-        for(let m0=0;m0<=fullMask;m0++){
-            const c0=o0.best[m0]
-            if(c0>=bestC) continue
-            const rem=fullMask^m0
-            for(let m1=rem;;m1=(m1-1)&rem){
-                const tot=c0+o1.best[m1]+o2.best[rem^m1]
-                if(tot<bestC){ bestC=tot; bestM=[m0,m1,rem^m1] }
-                if(m1===0) break
-            }
-        }
-        if(bestC<T_INF) (bestC<T_GAP?topZ:topN).add([o0.key,o1.key,o2.key],bestM,bestC,tStatScore(o0.key,o1.key,o2.key))
-        return {zero:topZ.arr,near:topN.arr}
-    }
-    const [u0,u1]=users, pairC=new Float64Array(fullMask+1), pairM0=new Int16Array(fullMask+1)
-    pairC.fill(T_INF)
+/** x、y 固定，pool 里能当第三人、且最优代价在 [lo,hi) 内的队。 */
+function tThirds(x,y,{pool,fullMask,adj,needMask},lo=0,hi=T_INF){
+    const pairC=new Float64Array(fullMask+1).fill(T_INF), pairM0=new Int16Array(fullMask+1), out=[]
     for(let m=0;m<=fullMask;m++) for(let m0=m;;m0=(m0-1)&m){
-        const c=u0.best[m0]+u1.best[m^m0]
+        const c=x.best[m0]+y.best[m^m0]
         if(c<pairC[m]){ pairC[m]=c; pairM0[m]=m0 }
         if(m0===0) break
     }
-    for(const o2 of pool){
-        let bestC=T_INF, bestM=null
-        for(let m=0;m<=fullMask;m++){
-            const tot=pairC[m]+o2.best[fullMask^m]
-            if(tot<bestC){ bestC=tot; bestM=[pairM0[m],m^pairM0[m],fullMask^m] }
+    const usable=[...pairC.keys()].filter(m=>pairC[m]<hi)
+    for(const o of pool){
+        if(o===x||o===y||!tFits(x.cls,y.cls,o.cls,needMask)||adj[x.idx]?.has(o.idx)||adj[y.idx]?.has(o.idx)) continue
+        let cost=hi, m=0
+        for(const n of usable){
+            const c=pairC[n]+o.best[fullMask^n]
+            if(c<cost){ cost=c; m=n }
         }
-        if(bestC<T_INF) (bestC<T_GAP?topZ:topN).add([u0.key,u1.key,o2.key],bestM,bestC,tStatScore(u0.key,u1.key,o2.key))
+        if(cost<lo||cost===hi) continue
+        const ids=[x.key,y.key,o.key]
+        out.push({tid:tTeamId(...ids),ids,masks:[pairM0[m],m^pairM0[m],fullMask^m],cost,stat:tStatScore(...ids)})
     }
-    return {zero:topZ.arr,near:topN.arr}
+    return out.sort(tOrder)
+}
+
+/** 代表队 item 所在的卡：list 为固定两人（在前）配每个可换的人（在末位）的队，at 是代表队的位置。 */
+function tMakeCard(item,ctx){
+    const team=item.ids.map(k=>ctx.byKey.get(k)), lo=item.cost-item.cost%64
+    let best=null
+    for(let i=ctx.users.length;i<3;i++){
+        const o=team[i], [x,y]=team.filter(q=>q!==o), sum=o.t+o.w+o.z, rank=_tRank[o.key]
+        const list=tThirds(x,y,ctx,lo,lo+64)
+        if(!best||(list.length-best.list.length||best.sum-sum||best.rank-rank)>0) best={list,sum,rank}
+    }
+    const list=best?best.list:[item]
+    return {list,at:list.findIndex(x=>x.tid===item.tid)}
+}
+
+/** 按序取还没被包含的第一队开卡，直到满 T_CARDS 张或 total 队都已包含；more 表示还有没包含的队。 */
+function tMergeCards(next,total,ctx){
+    const cards=[], done=new Set()
+    while(cards.length<T_CARDS&&done.size<total){
+        for(const item of next(done,T_BATCH)){
+            if(done.has(item.tid)) continue
+            const card=tMakeCard(item,ctx)
+            for(const x of card.list) done.add(x.tid)
+            if(cards.push(card)===T_CARDS) break
+        }
+    }
+    return {cards,more:done.size<total}
 }
 
 /** 组队页界面与结果渲染。 */
@@ -928,7 +954,7 @@ function tReconstruct(off,reqMask){
     return {learned,trained:plan.tr,gap:tMergeGap(off.learnable,plan.idxs)}
 }
 
-function renderMember(off,reqMask,skillSet){
+function renderMember(off,reqMask,skillSet,role){
     const p=P[off.key], plan=tReconstruct(off,reqMask)
     const nearSet=G[off.key].差一点
     const row=(cls,idx,name,rest)=>`<div class="t-slot ${cls}"><small>${idx+1}栏</small>${name?`<span class="t-name">${name}</span>`:''}${rest}</div>`
@@ -956,18 +982,33 @@ function renderMember(off,reqMask,skillSet){
     })
     const gapHtml=Object.keys(plan.gap).length?`<div class="tags">${gap(off.key,plan.gap)}</div>`:''
     return `<div class="t-member">${link(off.key,true)}
-        <div class="t-slots"><div class="t-from"><small>${p.势力||p.身份}</small>${treasHtml}</div>${slotsHtml}</div>
+        <div class="t-slots"><div class="t-from"><small><b>${role}</b> · ${p.势力||p.身份}</small>${treasHtml}</div>${slotsHtml}</div>
         ${p.觉醒条件?`<details class="t-awake"><summary>觉醒条件</summary><p class="awakening">${esc(p.觉醒条件)}</p></details>`:''}${gapHtml}</div>`
 }
 
-function renderTeamCard(item,rank,byKey,skillSet){
-    const {ids,masks,cost,stat}=item
+const T_PEEK=6, T_SHORT=8
+let tShown  // 当前结果 {zero,near,byKey,skillSet}；每张卡换成了谁、名单是否展开记在 cur.teamCards
+/** 可换的人，正在显示的那人标出；超过 T_SHORT 人才收起，只列前 T_PEEK 人和正在显示的那人。 */
+function renderSwaps(list,item,all){
+    if(list.length<2) return ''
+    const more=list.length>T_SHORT, shown=list.filter((x,i)=>!more||all||i<T_PEEK||x===item)
+    return `<div class="t-swap"><div class="headbar"><small>${P[item.ids[2]].姓名} 可换 ${list.length-1} 人</small>
+        ${more?`<button data-t-more aria-expanded="${!!all}">${all?'收起':'展开全部'}</button>`:''}</div>
+        <div class="t-swaps">${join(shown,x=>
+            `<button data-t-swap="${x.ids[2]}" aria-pressed="${x===item}">${P[x.ids[2]].姓名}</button>`)}</div></div>`
+}
+/** id 为「组名.序号」。 */
+function renderTeamCard(id){
+    const [name,n]=id.split('.'), {byKey,skillSet}=tShown, {list,at}=tShown[name].cards[n], {pick,all}=cur.teamCards.by[id]||{}
+    const item=list.find(x=>x.ids[2]===pick)||list[at], {ids,masks,cost,stat}=item
     const {gap:totalGap,tech,trains,learns,overLv}=tUnpack(cost), hatePairs=[]
     for(let i=0;i<3;i++) for(let j=i+1;j<3;j++)
         if(tHates(ids[i],ids[j])) hatePairs.push(`${P[ids[i]].姓名}↔${P[ids[j]].姓名}`)
     const pa=P[ids[0]].五维, pb=P[ids[1]].五维, pc=P[ids[2]].五维
     const mt=Math.max(pa.统率,pb.统率,pc.统率), mw=Math.max(pa.武力,pb.武力,pc.武力), mz=Math.max(pa.智力,pb.智力,pc.智力)
-    return `<div class="t-card"><div class="headbar t-sum"><b>#${rank}</b>
+    // 统率最高的当主将，排第一
+    const order=[0,1,2].sort((x,y)=>P[ids[y]].五维.统率-P[ids[x]].五维.统率)
+    return `<div class="t-card" data-card="${id}"><div class="headbar t-sum"><b>#${+n+1}</b>
         ${totalGap?`<span class="badge miss">总差 ${totalGap}</span>`:''}
         <span class="badge">技巧 ${tech}</span>
         ${trains?`<span class="badge train">培养 ${trains} 次</span>`:''}
@@ -975,7 +1016,14 @@ function renderTeamCard(item,rank,byKey,skillSet){
         ${overLv?`<span class="badge">盖旧等级 ${overLv}</span>`:''}
         <small>统${mt} · 武${mw} · 智${mz}（和 ${stat}）</small></div>
         ${hatePairs.length?`<p class="miss">相厌（${hatePairs.join('、')}），部队五维只算主将</p>`:''}
-        ${join([0,1,2],i=>renderMember(byKey.get(ids[i]),masks[i],skillSet))}</div>`
+        ${join(order,(i,n)=>renderMember(byKey.get(ids[i]),masks[i],skillSet,n?'副将':'主将'))}${renderSwaps(list,item,all)}</div>`
+}
+/** 卡上点名字换人，不带 pick 时展开或收起名单。 */
+function updateTeamCard(el,pick){
+    const id=el.dataset.card, view=cur.teamCards.by[id]||(cur.teamCards.by[id]={}), top=el.querySelector('.t-swaps').scrollTop
+    if(pick) view.pick=pick; else view.all=!view.all
+    el.outerHTML=renderTeamCard(id)
+    $(`[data-card="${id}"] .t-swaps`).scrollTop=pick?top:0
 }
 
 function teamView(state){
@@ -1070,10 +1118,12 @@ function renderTeam(){
             out.innerHTML='<p class="miss">没有可凑齐的队伍：所选特技都有人能提供，但三人的栏位凑不下。</p>'
         return
     }
-    const prev=out.querySelectorAll(':scope>details')
-    const mkBody=(rows,cnt)=>rows.length?join(rows,(it,idx)=>renderTeamCard(it,idx+1,res.byKey,skillSet))+(cnt>50?`<p class="note">仅显示前 50 队，共 ${cnt} 队。</p>`:''):'<p class="note">暂无</p>'
+    const prev=out.querySelectorAll(':scope>details'), sig=JSON.stringify([cur.teamOfficers,cur.teamSkills,f,[...trainPicked]])
+    if(cur.teamCards?.sig!==sig) cur.teamCards={sig,by:{}}
+    tShown={...res,skillSet}
+    const mkBody=(name,cnt)=>cnt?join(res[name].cards,(c,n)=>renderTeamCard(`${name}.${n}`))+(res[name].more?`<p class="note">只差一人且花费相同的队合并为一种搭配；仅显示前 ${T_CARDS} 种搭配，共 ${cnt} 队。</p>`:''):'<p class="note">暂无</p>'
     out.innerHTML=`<p class="note">${note}</p>`+
-        group(`可以 · ${res.zeroCnt} 队`,mkBody(res.zero,res.zeroCnt),prev[0]?.open??true)+
-        group(`差一点 · ${res.nearCnt} 队`,mkBody(res.near,res.nearCnt),prev[1]?.open??(res.zeroCnt===0))
+        group(`可以 · ${res.zeroCnt} 队`,mkBody('zero',res.zeroCnt),prev[0]?.open??true)+
+        group(`差一点 · ${res.nearCnt} 队`,mkBody('near',res.nearCnt),prev[1]?.open??(res.zeroCnt===0))
 }
 </script></html>
