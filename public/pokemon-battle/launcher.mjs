@@ -30,8 +30,13 @@ function cloudPath(path){return api.ref(db,`households/${config.householdId}/pok
 async function readRemote(){const snap=await api.get(saveRef);const remote=snap.val();if(remote&&(!validSave(remote.blob)||!Number.isInteger(remote.rev)))throw Error('云存档格式无效');return remote}
 async function push(blob,expected){
  if(!validSave(blob??''))return false;
- const tx=await api.runTransaction(saveRef,current=>((current?.rev??0)===expected?{rev:expected+1,blob,updatedAt:api.serverTimestamp()}:undefined),{applyLocally:false});
- if(!tx.committed)return false;setMeta(tx.snapshot.val());return true;
+ // A get() alone need not prime the RTDB transaction cache; retain a listener until completion.
+ const target=saveRef;let unsubscribe;
+ try{const initial=await new Promise((resolve,reject)=>{unsubscribe=api.onValue(target,resolve,reject)});
+  if((initial.val()?.rev??0)!==expected)return false;
+  const tx=await api.runTransaction(target,current=>((current?.rev??0)===expected?{rev:expected+1,blob,updatedAt:api.serverTimestamp()}:undefined),{applyLocally:false});
+  if(!tx.committed)return false;setMeta(tx.snapshot.val());return true;
+ }finally{unsubscribe?.()}
 }
 function conflict(remote){remoteConflict=remote;$('conflict').hidden=false;say('两台设备进度不同，等待选择');}
 async function sync({opening=false}={}){

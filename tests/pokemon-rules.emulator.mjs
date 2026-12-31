@@ -18,8 +18,8 @@ test('save own UID only, monotonic revision, no delete or extra fields',async()=
 
 test('two same-account devices do not silently overwrite the other revision',async()=>{
  const path=root+'/saves/alice',phone=google('alice').ref(path),pc=google('alice').ref(path);
- await assertSucceeds(phone.set({rev:1,blob:'initial',updatedAt:1}));await pc.get();
- const first=await phone.transaction(current=>current?.rev===1?{rev:2,blob:'phone progress',updatedAt:2}:undefined,undefined,false);
- const second=await pc.transaction(current=>current?.rev===1?{rev:2,blob:'computer progress',updatedAt:3}:undefined,undefined,false);
- if(!first.committed||second.committed||(await pc.get()).val().blob!=='phone progress')throw Error('Stale device overwrote another save');
+ await assertSucceeds(phone.set({rev:1,blob:'initial',updatedAt:1}));
+ const write=async(ref,blob)=>{let listener;try{await new Promise((resolve,reject)=>{listener=ref.on('value',resolve,reject)});return await ref.transaction(current=>current?.rev===1?{rev:2,blob,updatedAt:2}:undefined,undefined,false)}finally{if(listener)ref.off('value',listener)}};
+ const first=await write(phone,'phone progress'),second=await write(pc,'computer progress');
+ const observed=(await pc.get()).val();if(!first.committed||second.committed||observed.blob!=='phone progress')throw Error('Stale device result: '+JSON.stringify({first:first.committed,second:second.committed,observed}));
 });
