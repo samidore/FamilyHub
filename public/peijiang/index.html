@@ -58,6 +58,8 @@ input::placeholder{color:var(--muted);opacity:1}
 .t-pair{display:inline-flex;align-items:center}.t-pair .chip{border-radius:6px 0 0 6px}
 .t-pair button:last-child{border-radius:0 6px 6px 0;min-width:48px}
 #t-filters{margin:10px 0 4px}#t-filters .t-toggle{flex-basis:100%;display:flex;align-items:center;gap:10px;min-height:48px;cursor:pointer}
+.t-cap{flex-basis:100%;display:flex;align-items:center;gap:10px}.t-cap input{width:90px;text-align:center}
+#t-need{margin:6px 0 0;padding:4px 0 0}#t-need .fgrid{grid-template-columns:repeat(3,minmax(0,1fr))}
 .t-toggle input{width:22px;height:22px;min-height:0;flex:none;accent-color:var(--accent)}#tresults details{padding:0}
 #t-train{margin:6px 0;padding:4px 0 0}.t-tr-group{margin-top:6px}
 .t-tr-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(98px,1fr));gap:6px;margin-top:4px}
@@ -86,7 +88,7 @@ input::placeholder{color:var(--muted);opacity:1}
 .owned{color:var(--accent)}.learn{color:var(--warm)}.miss{color:var(--miss);font-weight:bold}.cant{color:var(--muted)}
 .fgrid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;margin:10px 0}
 .agrid{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px;margin:10px 0}
-.fgrid>div,.agrid label{display:flex;flex-direction:column;gap:4px;font-size:14px;font-weight:bold;color:var(--muted)}
+.fgrid>*,.agrid label{display:flex;flex-direction:column;gap:4px;font-size:14px;font-weight:bold;color:var(--muted)}
 .fgrid input,.agrid select{width:100%;padding:6px;text-align:center}
 .stats{gap:6px 10px;font-size:15px;margin:4px 0;color:var(--fg)}
 .stats span{white-space:nowrap}
@@ -112,6 +114,7 @@ const forces=unique(people.map(i=>P[i].势力).filter(Boolean))
 const esc=v=>String(v).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;')
 const join=(a,f)=>a.map(f).join('')
 const options=(a,first)=>`<option value="">${first}</option>`+join(a,x=>`<option>${esc(x)}</option>`)
+const levelOptions='<option value="">不限</option>'+join(entries(L),([k,v])=>`<option value="${k}">${v}</option>`)
 const label=i=>`${P[i].姓名} · ${P[i].势力||P[i].身份} #${i}`
 const link=(i,p=false)=>`<button class="chip" data-${p?'p':'s'}="${i}" title="${esc(p?label(i):S[i].说明)}">${p?P[i].姓名:S[i].名称}</button>`
 const tags=(a,p=false)=>`<div class="tags">${join(a,i=>link(i,p))||'暂无'}</div>`
@@ -265,12 +268,11 @@ function skillView(i){
 }
 
 function finder(state){
-    const levels='<option value="">不限</option>'+join(entries(L),([k,v])=>`<option value="${k}">${v}</option>`)
     const statInputs=`<div class="fgrid">${join(stats,k=>{
         const input=(f,name)=>`<input type="number" inputmode="numeric" min="0" max="255" placeholder="${name}" aria-label="${k}${name}" data-f="${f}_${k}">`
         return `<div>${k}${input('s','下限')}${input('m','上限')}</div>`
     })}</div><p class="note">留空不限，已有该特技的武将也按条件筛。</p><div class="agrid">${join(arms,k=>
-        `<label>${k}<select data-f="a_${k}" aria-label="${k}最低适性">${levels}</select></label>`)}</div>`
+        `<label>${k}<select data-f="a_${k}" aria-label="${k}最低适性">${levelOptions}</select></label>`)}</div>`
     $('main').innerHTML=`<section id="fpanel">
         <input type="search" id="find" aria-label="搜索特技名">
         <div id="matches"></div>
@@ -439,7 +441,7 @@ apply(cur)
 /** 组队核心算法：三武将九特技精确配队、计数与求解入口。 */
 let _tPop, _tHate
 // 代价按差距、技巧点、培养次数、进修次数、盖掉等级逐级比较，合成一个数：全队技巧点 < 2^15，培养 < 2^2，进修 < 2^4，等级 < 2^6
-const T_GAP=2**27, T_INF=2**50
+const T_GAP=2**27, T_INF=2**50, T_NO_LIMIT={cap:null,need:{}}
 function tUnpack(cost){
     const low=cost%T_GAP
     return {gap:(cost-low)/T_GAP,tech:low>>12,trains:low>>10&3,learns:low>>6&15,overLv:low&63}
@@ -614,9 +616,32 @@ function tCanTriple(s0,l0,s1,l1,s2,l2,fullMask,trainMask){
     return false
 }
 
-function tCountTeams(users,pool,fullMask,mf,edges,adj,trainMask){
+/** 筛选：cls 第 0 位是统率超上限，其余各位是还缺的队伍要求；已填武将满足的要求先划掉，他们有人超上限时搜出的人都不许超。 */
+function tLimit(users,officers,{cap,need}){
+    const value=(o,k)=>P[o.key].五维[k]??P[o.key].适性[k], over=o=>cap!==null&&o.t>cap
+    const left=Object.entries(need).filter(([k,min])=>!users.some(o=>value(o,k)>=min)), needMask=(2<<left.length)-2
+    for(const o of users) o.cls=0
+    for(const o of officers) o.cls=left.reduce((m,[k,min],b)=>value(o,k)>=min?m|2<<b:m,over(o)?1:0)
+    const noOver=users.some(over)
+    return {needMask,pool:officers.filter(o=>!(noOver&&o.cls&1)&&(users.length<2||tFits(0,0,o.cls,needMask)))}
+}
+/** 三人合起来满足队伍要求，且最多一人统率超上限。 */
+function tFits(a,b,c,needMask){ return ((a|b|c)&needMask)===needMask&&!((a&b|a&c|b&c)&1) }
+/** 不能同队的两人：同一武将的两版，或相厌。 */
+function tFoes(pool){
+    const edges=[], adj=pool.map(()=>new Set())
+    pool.forEach((o,i)=>o.idx=i)
+    for(let i=0;i<pool.length;i++) for(let j=i+1;j<pool.length;j++){
+        if(pool[i].id===pool[j].id||tHates(pool[i].key,pool[j].key)){
+            edges.push([i,j]); adj[i].add(j); adj[j].add(i)
+        }
+    }
+    return {edges,adj}
+}
+
+function tCountTeams(users,pool,fullMask,mf,{edges,adj},needMask,trainMask){
     const U=users.length
-    if(U===3) return tCanTriple(users[0].states,users[0][mf],users[1].states,users[1][mf],users[2].states,users[2][mf],fullMask,trainMask)?1:0
+    if(U===3) return tFits(0,0,0,needMask)&&tCanTriple(users[0].states,users[0][mf],users[1].states,users[1][mf],users[2].states,users[2][mf],fullMask,trainMask)?1:0
     if(U===2){
         let cnt=0
         for(const c of pool) if(tCanTriple(users[0].states,users[0][mf],users[1].states,users[1][mf],c.states,c[mf],fullMask,trainMask)) cnt++
@@ -624,22 +649,25 @@ function tCountTeams(users,pool,fullMask,mf,edges,adj,trainMask){
     }
     const map=new Map()
     for(const o of pool){
-        const pk=o.stateKey+'|'+o[mf], cur=map.get(pk)
-        if(cur) cur.n++; else map.set(pk,{states:o.states,lm:o[mf],n:1})
+        const pk=o.stateKey+'|'+o[mf]+'|'+o.cls, cur=map.get(pk)
+        if(cur) cur.n++; else map.set(pk,{states:o.states,lm:o[mf],cls:o.cls,n:1})
     }
     const profs=[...map.values()], M=profs.length
     let total=0
     if(U===1){
         const u=users[0]
         for(let p=0;p<M;p++) for(let q=p;q<M;q++){
+            if(!tFits(0,profs[p].cls,profs[q].cls,needMask)) continue
             if(!tCanTriple(u.states,u[mf],profs[p].states,profs[p].lm,profs[q].states,profs[q].lm,fullMask,trainMask)) continue
             total+=p===q?profs[p].n*(profs[p].n-1)/2:profs[p].n*profs[q].n
         }
         for(const [a,b] of edges)
-            if(tCanTriple(u.states,u[mf],pool[a].states,pool[a][mf],pool[b].states,pool[b][mf],fullMask,trainMask)) total--
+            if(tFits(0,pool[a].cls,pool[b].cls,needMask)&&
+                tCanTriple(u.states,u[mf],pool[a].states,pool[a][mf],pool[b].states,pool[b][mf],fullMask,trainMask)) total--
         return total
     }
     for(let p=0;p<M;p++) for(let q=p;q<M;q++) for(let r=q;r<M;r++){
+        if(!tFits(profs[p].cls,profs[q].cls,profs[r].cls,needMask)) continue
         if(!tCanTriple(profs[p].states,profs[p].lm,profs[q].states,profs[q].lm,profs[r].states,profs[r].lm,fullMask,trainMask)) continue
         const cp=profs[p].n, cq=profs[q].n, cr=profs[r].n
         total+=p===q&&q===r?cp*(cp-1)*(cp-2)/6:p===q?cp*(cp-1)/2*cr:q===r?cp*cq*(cq-1)/2:cp*cq*cr
@@ -649,13 +677,15 @@ function tCountTeams(users,pool,fullMask,mf,edges,adj,trainMask){
         for(let w=0;w<pool.length;w++){
             if(w===u||w===v) continue
             if((adj[u].has(w)&&w<v)||(adj[v].has(w)&&w<u)) continue
-            if(tCanTriple(ou.states,ou[mf],ov.states,ov[mf],pool[w].states,pool[w][mf],fullMask,trainMask)) total--
+            if(tFits(ou.cls,ov.cls,pool[w].cls,needMask)&&
+                tCanTriple(ou.states,ou[mf],ov.states,ov[mf],pool[w].states,pool[w][mf],fullMask,trainMask)) total--
         }
     }
     return total
 }
 
-function solveTeam(userKeys,skillIds,forceF,verF,coverAwaken,trainSet){
+/** limits 为 {cap 副将统率上限或 null, need 队伍要求 {属性:下限}}；没有结果时 blocked 表示去掉这两项就有。 */
+function solveTeam(userKeys,skillIds,forceF,verF,coverAwaken,trainSet,limits=T_NO_LIMIT){
     teamInit()
     const fullMask=(1<<skillIds.length)-1, userIDs=new Set(userKeys.map(k=>P[k].ID))
     const ts=trainSet?new Set(trainSet):null
@@ -665,38 +695,36 @@ function solveTeam(userKeys,skillIds,forceF,verF,coverAwaken,trainSet){
         (!forceF||P[k].势力===forceF)&&(!verF||verF===(k.startsWith('A')?'觉醒':'开局'))&&
         !userIDs.has(P[k].ID)&&!userKeys.some(u=>tHates(u,k)))
     const users=userKeys.map(k=>tBuildOfficer(k,skillIds,fullMask,coverAwaken,ts))
-    const pool=poolKeys.map(k=>tBuildOfficer(k,skillIds,fullMask,coverAwaken,ts))
-    const byKey=new Map([...users,...pool].map(o=>[o.key,o]))
-    const edges=[], adj=pool.map(()=>new Set())
-    pool.forEach((o,i)=>o.idx=i)
-    for(let i=0;i<pool.length;i++) for(let j=i+1;j<pool.length;j++){
-        if(pool[i].id===pool[j].id||tHates(pool[i].key,pool[j].key)){
-            edges.push([i,j]); adj[i].add(j); adj[j].add(i)
-        }
-    }
-    const shortPool=users.length+pool.length<3
-    const zeroCnt=shortPool?0:tCountTeams(users,pool,fullMask,'nowMask',edges,adj,trainMask)
-    const feasCnt=shortPool?0:tCountTeams(users,pool,fullMask,'feasMask',edges,adj,trainMask)
+    const officers=poolKeys.map(k=>tBuildOfficer(k,skillIds,fullMask,coverAwaken,ts))
+    const byKey=new Map([...users,...officers].map(o=>[o.key,o]))
+    const shortPool=users.length+officers.length<3
+    const {needMask,pool}=tLimit(users,officers,limits), foes=tFoes(pool)
+    const zeroCnt=tCountTeams(users,pool,fullMask,'nowMask',foes,needMask,trainMask)
+    const feasCnt=tCountTeams(users,pool,fullMask,'feasMask',foes,needMask,trainMask)
     const nearCnt=feasCnt-zeroCnt
     let zero=[], near=[]
     if(feasCnt>0){
         if(users.length>=2){ ({zero,near}=tSearchSmall(users,pool,fullMask)) }
         else{
-            if(zeroCnt) zero=tSearch(users[0],pool,fullMask,adj,false,trainMask)
-            if(nearCnt) near=tSearch(users[0],pool,fullMask,adj,true,trainMask)
+            if(zeroCnt) zero=tSearch(users[0],pool,fullMask,foes.adj,false,needMask,trainMask)
+            if(nearCnt) near=tSearch(users[0],pool,fullMask,foes.adj,true,needMask,trainMask)
         }
     }
     const missingSkills=[]
-    if(feasCnt===0&&skillIds.length){
-        const scope=users.length===3?users:[...users,...pool]
+    let blocked=false
+    if(feasCnt===0){
+        const free=tLimit(users,officers,T_NO_LIMIT)
+        blocked=tCountTeams(users,free.pool,fullMask,'feasMask',tFoes(free.pool),free.needMask,trainMask)>0
+        const scope=users.length===3?users:[...users,...officers]
         for(let b=0;b<skillIds.length;b++){
             const bit=1<<b
             if(!scope.some(o=>(o.tMask&bit)||o.slotMasks.some(m=>m&bit)||(o.feasMask&bit)||(o.canTrain&&(trainMask&bit))))
                 missingSkills.push(skillIds[b])
         }
     }
-    return {zeroCnt,nearCnt,zero,near,byKey,missingSkills,shortPool}
+    return {zeroCnt,nearCnt,zero,near,byKey,missingSkills,shortPool,blocked}
 }
+
 /** 组队搜索：按代价找「可以」「差一点」两组各自的前 50 队。 */
 /** 零差距能否凑齐，按同类武将缓存；row 末位是两人不靠第三人的结果。 */
 function tZeroCache(officers,fullMask,trainMask){
@@ -734,7 +762,7 @@ function tTopCollector(limit){
     return obj
 }
 
-/** 每个覆盖子集下的武将，按代价分组（找「差一点」时再按类别分），组内按统武智之和从高到低；t/w/z[i] 是第 i 人起的最高值。 */
+/** 每个覆盖子集下的武将，按代价和 cls 分组（找「差一点」时再按类别分），组内按统武智之和从高到低；t/w/z[i] 是第 i 人起的最高值。 */
 function tBuildGroups(officers,fullMask,nearMode){
     const sorted=[...officers].sort((x,y)=>(y.t+y.w+y.z)-(x.t+x.w+x.z)), lists=[]
     for(let m=0;m<=fullMask;m++){
@@ -742,8 +770,8 @@ function tBuildGroups(officers,fullMask,nearMode){
         for(const o of sorted){
             const c=o.best[m]
             if(nearMode?c>=T_INF:c>=T_GAP) continue
-            const k=nearMode?c*1024+o.prof:c, g=byKey.get(k)
-            if(g) g.o.push(o); else byKey.set(k,{c,o:[o]})
+            const k=(nearMode?c*1024+o.prof:c)*1024+o.cls, g=byKey.get(k)
+            if(g) g.o.push(o); else byKey.set(k,{c,cls:o.cls,o:[o]})
         }
         const list=[...byKey.values()].sort((x,y)=>x.c-y.c)
         for(const g of list) for(const f of ['t','w','z']){
@@ -781,8 +809,16 @@ function tAddTeams(top,ga,gb,gc,same01,same12,masks,adj){
     }
 }
 
+/** list 里能和前两人一起过筛选的组号，按前两人的 cls 缓存。 */
+function tFitting(list,a,b,needMask){
+    const key=needMask&~(a|b)|(a|b)&1, memo=list.fit||(list.fit=[])
+    if(a&b&1) return []
+    if(!memo[key]){ memo[key]=[]; list.forEach((g,k)=>{ if(tFits(a,b,g.cls,needMask)) memo[key].push(k) }) }
+    return memo[key]
+}
+
 /** user 为已填的一名武将，没填时为空。 */
-function tSearch(user,pool,fullMask,adj,nearMode,trainMask){
+function tSearch(user,pool,fullMask,adj,nearMode,needMask,trainMask){
     const top=tTopCollector(50), zero=nearMode&&tZeroCache(user?[user,...pool]:pool,fullMask,trainMask), parts=[]
     const lists=tBuildGroups(pool,fullMask,nearMode), firsts=user?tBuildGroups([user],fullMask,nearMode):lists
     for(let m0=0;m0<=fullMask;m0++){
@@ -810,9 +846,13 @@ function tSearch(user,pool,fullMask,adj,nearMode,trainMask){
                 const gb=l1[j], cab=ca+gb.c, needNear=nearMode&&cab<T_GAP
                 if(cab+c2>top.limitCost) break
                 if(needNear&&cab+l2.nearC>top.limitCost){ j=Math.max(j,l1.near-1); continue }
+                const fit=tFitting(l2,ga.cls,gb.cls,needMask)
+                if(!fit.length) continue
                 const row=nearMode&&zero.rowOf(ga.o[0],gb.o[0])
                 if(nearMode&&zero.pair(row,ga.o[0],gb.o[0])) continue
-                for(let k=Math.max(l1===l2?j:0,needNear?l2.near:0);k<l2.length;k++){
+                const from=Math.max(l1===l2?j:0,needNear?l2.near:0)
+                for(const k of fit){
+                    if(k<from) continue
                     const gc=l2[k]
                     if(cab+gc.c>top.limitCost) break
                     if(nearMode&&zero.triple(row,ga.o[0],gb.o[0],gc.o[0])) continue
@@ -946,13 +986,18 @@ function teamView(state){
         <input type="search" id="t-find-s" aria-label="搜索特技名"><div id="t-matches-s"></div><div id="t-picked-s" class="tags"></div></div>
         <div id="t-filters" class="line"><select data-f="force" aria-label="势力">${options(forces,'全部势力')}</select>
         <select data-f="version" aria-label="版本">${options(['开局','觉醒'],'全部版本')}</select>
+        <label class="t-cap">副将统率不超过<input type="number" inputmode="numeric" min="0" max="255" placeholder="不限" data-f="cap" value="91"></label>
         <label class="t-toggle"><input type="checkbox" data-f="coverAwaken">允许盖掉觉醒特技</label></div>
+        <details id="t-need"><summary></summary>
+        <div class="fgrid">${join(['统率','武力','智力'],k=>`<label>${k}<input type="number" inputmode="numeric" min="0" max="255" placeholder="下限" aria-label="全队最高${k}下限" data-f="s_${k}"></label>`)}</div>
+        <div class="agrid">${join(arms,k=>`<label>${k}<select data-f="a_${k}" aria-label="全队最高${k}适性下限">${levelOptions}</select></label>`)}</div>
+        <p class="note">看全队最高的那人，已填武将也算，按基础值。</p></details>
         <details id="t-train"><summary>可培养的特技 · 已勾 ${trainPicked.size} 个</summary>${trainGroups}</details>
-        <small class="note">筛选只限制搜出的人，不限制已填武将。</small></section><section id="tresults"></section>`
+        <small class="note">势力、版本、副将统率只限制搜出的人，不限制已填武将。统率最高的一人当主将，其余两人是副将。</small></section><section id="tresults"></section>`
     restoreFilters(state.filters)
     $('#t-find-p').oninput=searchTeamOfficers
     $('#t-find-s').oninput=searchTeamSkills
-    $('#t-filters').oninput=renderTeam
+    $('#t-filters').oninput=$('#t-need').oninput=renderTeam
     $('#t-train').onclick=e=>{
         const btn=e.target.closest('[data-t-train]')
         if(!btn) return
@@ -992,16 +1037,25 @@ function showTeamPicked(){
     is.placeholder=is.disabled?'已选满九个特技，移除后可再选':'搜索特技名，最多选九个'
     searchTeamOfficers(); searchTeamSkills(); renderTeam()
 }
+function tReadLimits(f){
+    const need={}
+    for(const k in f) if(/^[sa]_/.test(k)&&f[k]) need[k.slice(2)]=+f[k]
+    return {cap:f.cap?+f.cap:null,need}
+}
 function renderTeam(){
-    const out=$('#tresults')
+    const out=$('#tresults'), f=readFilters(), limits=tReadLimits(f), needCnt=keys(limits.need).length
+    $('#t-need>summary').textContent=`队伍要求 · 已设 ${needCnt} 项`
     if(!cur.teamOfficers.length&&!cur.teamSkills.length){
         out.textContent='请先选择至少一个武将或特技'
         return
     }
-    const f=readFilters(), skillIds=cur.teamSkills.map(Number), skillSet=new Set(skillIds)
-    const res=solveTeam(cur.teamOfficers,skillIds,f.force||'',f.version||'',!!f.coverAwaken,trainPicked)
+    const skillIds=cur.teamSkills.map(Number), skillSet=new Set(skillIds)
+    const res=solveTeam(cur.teamOfficers,skillIds,f.force||'',f.version||'',!!f.coverAwaken,trainPicked,limits)
     if(res.zeroCnt+res.nearCnt===0){
-        if(res.missingSkills.length)
+        if(res.blocked){
+            const causes=[limits.cap!==null&&`副将统率不超过 ${limits.cap}`,needCnt&&`队伍要求 ${needCnt} 项`].filter(Boolean)
+            out.innerHTML=`<p class="miss">没有符合筛选条件的队伍：能凑齐的队都被「${causes.join('」「')}」筛掉了，放宽后再试。</p>`
+        }else if(res.missingSkills.length)
             out.innerHTML=`<p class="miss">没有可凑齐的队伍：以下特技无人能提供 —— ${res.missingSkills.map(id=>S[id].名称).join('、')}。</p>`
         else if(res.shortPool)
             out.innerHTML='<p class="miss">没有可凑齐的队伍：当前筛选下可选武将不足三人。</p>'
