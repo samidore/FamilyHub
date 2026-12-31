@@ -1,0 +1,2 @@
+import test from 'node:test';import assert from 'node:assert/strict';import {decideSave} from '../public/pokemon-battle/save-sync.mjs';
+test('offline progress uploads, remote progress pulls, simultaneous changes conflict',()=>{assert.equal(decideSave(null,null,{rev:1,blob:'A'}),'pull');assert.equal(decideSave('B',{rev:1,blob:'A'},{rev:1,blob:'A'}),'push');assert.equal(decideSave('A',{rev:1,blob:'A'},{rev:2,blob:'B'}),'pull');assert.equal(decideSave('B',{rev:1,blob:'A'},{rev:2,blob:'C'}),'conflict');assert.equal(decideSave('A',null,{rev:1,blob:'A'}),'equal')});
