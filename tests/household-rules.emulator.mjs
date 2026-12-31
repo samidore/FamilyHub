@@ -150,6 +150,38 @@ test('library is readable by current household members only and blocks all clien
   await assertFails(env.unauthenticatedContext().database().ref(path).get());
 });
 
+test('read books are writable by household members only and hold validated fields', async () => {
+  const path = `${household}/libraryRead`;
+  const book = { title: 'Harbor Ledger', author: 'Clara Venn', series: 'Harbor, #1', goodreads: '123', cover: 'https://example.com/a.jpg', rating: 4.5, date: '2026-12-29', review: '好看', rec: 'harbor-ledger' };
+  await env.withSecurityRulesDisabled(async (context) => {
+    await context.database().ref().set(null);
+    await context.database().ref(`${household}/members/alice`).set({ email: 'alice@gmail.com' });
+    await context.database().ref(`${path}/seed`).set(book);
+  });
+  const alice = google('alice', 'alice@gmail.com').ref(path);
+  await assertSucceeds(alice.get());
+  await assertSucceeds(alice.child('harbor-ledger').set(book));
+  await assertSucceeds(alice.child('goodreads-123').set({ title: 'Untouched', author: 'Nora Reed' }));
+  for (const rating of [1, 3.75, 4.25, 5]) await assertSucceeds(alice.child('harbor-ledger').update({ rating }));
+  await assertSucceeds(alice.child('harbor-ledger').update({ rating: null, date: null, review: '改过的评价' }));
+
+  for (const bad of [
+    { rating: 0.5 }, { rating: 5.5 }, { rating: '5' }, { date: '2026/12/29' }, { date: '2026-13-01' }, { cover: 'http://example.com/a.jpg' },
+    { cover: 'javascript:alert(1)' }, { goodreads: 123 }, { goodreads: 'abc' }, { rec: 'Harbor Ledger' }, { review: 5 }, { review: 'x'.repeat(50001) },
+    { title: '' }, { title: null }, { author: null }, { series: 1 }, { extra: true },
+  ]) await assertFails(alice.child('harbor-ledger').update(bad));
+  await assertFails(alice.child('gone').update({ rating: 4 }));
+  await assertFails(alice.child('Bad_Id').set(book));
+  await assertFails(alice.set(null));
+  await assertSucceeds(alice.child('harbor-ledger').remove());
+
+  for (const outsider of [google('bob', 'bob@gmail.com'), password('alice', 'alice@gmail.com'), env.unauthenticatedContext().database()]) {
+    await assertFails(outsider.ref(path).get());
+    await assertFails(outsider.ref(`${path}/seed`).set(book));
+    await assertFails(outsider.ref(`${path}/seed`).remove());
+  }
+});
+
 test('private novel KB requires current household membership and blocks all client writes', async () => {
   await env.withSecurityRulesDisabled(async (context) => {
     await context.database().ref().set(null);
