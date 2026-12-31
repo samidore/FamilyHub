@@ -71,7 +71,7 @@ async function onlineStart(){
    say('正在下载私人游戏包…');const record=(await api.get(root)).val();if(record?.version!==rev)throw Error('版本正在更新，请重试');version=await installRelease(record,base);localStorage.setItem(versionKey,version);
   }else{version=rev;localStorage.setItem(versionKey,version)}
   await play(version);for(const name of await caches.keys())if(name.startsWith('familyhub-pokemon-game-')&&name!=='familyhub-pokemon-game-'+version)await caches.delete(name);if($('conflict').hidden)say('离线包已安装 · 存档自动同步');
- }catch(error){saveRef=null;say('家庭登录或下载尚未完成'+(version?'，已安装版本仍可离线玩':'')+'。请重试');console.warn('game install',error.code??error.message);$('retry').hidden=false;if(version)await play(version)}
+ }catch(error){saveRef=null;console.warn('game install',error.code??error.message);$('retry').hidden=false;if(version&&await play(version))say('离线游玩 · 本机自动保存（云同步待连接）');else say('家庭登录或下载尚未完成。请重试')}
 }
 $('signin').onclick=async()=>{try{await firebase();const provider=new api.GoogleAuthProvider();provider.setCustomParameters({prompt:'select_account'});try{await api.signInWithPopup(auth,provider)}catch(error){if(!['auth/popup-blocked','auth/operation-not-supported-in-this-environment','auth/web-storage-unsupported'].includes(error.code))throw error;await api.signInWithRedirect(auth,provider);return}await onlineStart()}catch(error){say('Google 登录未完成，请重试')}};
 $('retry').onclick=()=>onlineStart();

@@ -9,7 +9,10 @@ test('public launcher is locked, verified package works offline under dedicated 
  const files={'index.html':Buffer.from('<!doctype html><meta charset=utf-8><h1>offline fixture</h1><script src="app.js"></script>').toString('base64'),'app.js':Buffer.from('localStorage.setItem("synthetic-pokemon-check","ready")').toString('base64'),'ai/worker.mjs':Buffer.from('// fixture').toString('base64')};
  const compressed=gzipSync(JSON.stringify(files));const version=createHash('sha256').update(compressed).digest('hex').slice(0,24);const record={version,encoding:'gzip-json-base64-v1',packed:compressed.toString('base64')};
  await page.evaluate(async(record)=>{const moduleURL=new URL('release-cache.mjs',location.href).href;const installer=await import(moduleURL);const v=await installer.installRelease(record,new URL('./',location.href));localStorage.setItem('familyhub-pokemon-installed',v);},record);
+ // Some WebViews still report online while all network requests fail.
+ await page.addInitScript(()=>Object.defineProperty(navigator,'onLine',{get:()=>true,configurable:true}));
  await context.setOffline(true);await page.reload();await expect(page.frameLocator('#game').getByRole('heading',{name:'offline fixture'})).toBeVisible({timeout:30000});
+ await expect.poll(()=>page.evaluate(()=>localStorage.getItem('synthetic-pokemon-check'))).toBe('ready');
  await expect(page.locator('#status')).toContainText('离线游玩');
  await context.setOffline(false);
 });
