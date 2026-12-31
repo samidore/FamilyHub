@@ -3,7 +3,10 @@
  * Writes: households/<householdId>/feed/states/<uid>/<id> (RTDB), localStorage feed:state-outbox:<uid> (JSON)
  *
  * Each field carries its own client timestamp so offline edits on two devices merge per field
- * and older offline writes never overwrite newer server state. */
+ * and older offline writes never overwrite newer server state.
+ *
+ * The RTDB web SDK shows a write to local listeners before the server accepts it, and forgets queued
+ * writes when the page closes, so an edit leaves the outbox only once its update resolves. */
 import { onValue, ref, update, type Database } from 'firebase/database';
 import type { FeedRating, FeedState, FeedStatus } from './feedSchema.ts';
 
@@ -38,8 +41,9 @@ export function createStateSync(database: Database, householdId: string, uid: st
   let server: Record<string, FeedState> = {};
   let ready = false;
 
-  /** Drops any queued field whose timestamp is no newer than the server's value. */
-  function dropOutdated() {
+  /** Drops queued fields the server has moved past. A field with the same timestamp may be this page's own
+   * unconfirmed write, except in the first snapshot, which arrives before anything is sent. */
+  function dropOutdated(first = false) {
     const outbox = readOutbox();
     let changed = false;
     for (const [id, pending] of Object.entries(outbox)) {
@@ -47,7 +51,7 @@ export function createStateSync(database: Database, householdId: string, uid: st
       for (const field of FIELDS) {
         const entry = pending[field];
         const savedAt = saved?.[`${field}At` as const] ?? 0;
-        if (entry && entry.at <= savedAt) {
+        if (entry && (entry.at < savedAt || (first && entry.at === savedAt))) {
           delete pending[field];
           changed = true;
         }
@@ -111,7 +115,7 @@ export function createStateSync(database: Database, householdId: string, uid: st
     server = snapshot.val() ?? {};
     const first = !ready;
     ready = true;
-    dropOutdated();
+    dropOutdated(first);
     if (first) Object.keys(readOutbox()).forEach(send);
     onChange();
   });

@@ -89,6 +89,7 @@ async function mountFeed(page: Page, { states = {}, connection = 'connected', fa
       reconnect() { fake.setStatus({ networkConnected: true }); const q = held; held = []; q.forEach((run) => run()); },
     };
 
+    const localStates: Record<string, any> = structuredClone(storedStates);
     const session = {
       database: {}, ready: Promise.resolve(), getStatus: () => status,
       subscribe(callback: typeof listener) { listener = callback; callback(status); },
@@ -103,7 +104,7 @@ async function mountFeed(page: Page, { states = {}, connection = 'connected', fa
           queueMicrotask(() => {
             if (path === 'titleFont') success({ val: () => fake.titleFont });
             else if (path === 'cards') success({ val: () => fake.cards });
-            else if (path === 'states/member') success({ val: () => fake.states });
+            else if (path === 'states/member') success({ val: () => localStates });
           });
           return () => watchers.delete(path);
         },
@@ -113,17 +114,19 @@ async function mountFeed(page: Page, { states = {}, connection = 'connected', fa
           if (failSet.has(id)) throw new Error('network error');
           return { val: () => fake.bodies[id] ?? null };
         },
+        // Like the real SDK, a write reaches local listeners at once, before the server has accepted it.
         update: (path: string, patch: Record<string, unknown>) => new Promise<void>((resolve) => {
+          const id = path.slice('states/member/'.length);
+          const apply = (states: Record<string, any>) => {
+            const next = { ...states[id], ...patch };
+            for (const key of Object.keys(next)) if (next[key] === null) delete next[key];
+            states[id] = next;
+          };
+          apply(localStates);
+          watchers.get('states/member')?.({ val: () => localStates });
           const commit = () => {
             fake.writes.push([path, patch]);
-            const id = path.slice('states/member/'.length);
-            const cur = { ...(fake.states[id] ?? {}) };
-            for (const [k, v] of Object.entries(patch)) {
-              if (v === null) delete cur[k];
-              else cur[k] = v;
-            }
-            fake.states[id] = cur;
-            watchers.get('states/member')?.({ val: () => fake.states });
+            apply(fake.states);
             resolve();
           };
           if (status.networkConnected) commit(); else held.push(commit);
