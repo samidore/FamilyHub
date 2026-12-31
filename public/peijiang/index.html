@@ -454,6 +454,13 @@ function teamInit(){
     _tHate={}
     for(const k of people) _tHate[k]=new Set(P[k].厌恶)
 }
+const T_NOT_CAO='非曹操势力'
+/** 势力筛选；非曹操势力去掉曹操军，以及和曹操任一方向亲爱的人。 */
+function tInForce(k,force){
+    if(force!==T_NOT_CAO) return !force||P[k].势力===force
+    const cao=P[343]
+    return P[k].势力!==cao.势力&&!P[k].亲爱.includes(cao.ID)&&!cao.亲爱.includes(P[k].ID)
+}
 function tHates(a,b){ return _tHate[a].has(P[b].ID)||_tHate[b].has(P[a].ID) }
 function tStatScore(a,b,c){
     const pa=P[a].五维,pb=P[b].五维,pc=P[c].五维
@@ -692,7 +699,7 @@ function solveTeam(userKeys,skillIds,forceF,verF,coverAwaken,trainSet,limits=T_N
     let trainMask=0
     if(ts) skillIds.forEach((id,b)=>{ if(ts.has(id)) trainMask|=1<<b })
     const poolKeys=people.filter(k=>
-        (!forceF||P[k].势力===forceF)&&(!verF||verF===(k.startsWith('A')?'觉醒':'开局'))&&
+        tInForce(k,forceF)&&(!verF||verF===(k.startsWith('A')?'觉醒':'开局'))&&
         !userIDs.has(P[k].ID)&&!userKeys.some(u=>tHates(u,k)))
     const users=userKeys.map(k=>tBuildOfficer(k,skillIds,fullMask,coverAwaken,ts))
     const officers=poolKeys.map(k=>tBuildOfficer(k,skillIds,fullMask,coverAwaken,ts))
@@ -984,7 +991,7 @@ function teamView(state){
         <input type="search" id="t-find-p" aria-label="搜索武将名"><div id="t-matches-p"></div><div id="t-picked-p" class="tags"></div></div>
         <div class="t-pick-box"><label for="t-find-s">特技（<span id="t-cnt-s">0</span>/9）</label>
         <input type="search" id="t-find-s" aria-label="搜索特技名"><div id="t-matches-s"></div><div id="t-picked-s" class="tags"></div></div>
-        <div id="t-filters" class="line"><select data-f="force" aria-label="势力">${options(forces,'全部势力')}</select>
+        <div id="t-filters" class="line"><select data-f="force" aria-label="势力">${options([T_NOT_CAO,...forces],'全部势力')}</select>
         <select data-f="version" aria-label="版本">${options(['开局','觉醒'],'全部版本')}</select>
         <label class="t-cap">副将统率不超过<input type="number" inputmode="numeric" min="0" max="255" placeholder="不限" data-f="cap" value="91"></label>
         <label class="t-toggle"><input type="checkbox" data-f="coverAwaken">允许盖掉觉醒特技</label></div>
