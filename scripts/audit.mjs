@@ -57,6 +57,10 @@ const cardAttributes = {
   'meal-builder': 'data-meal-recipe',
   'restaurants': 'data-restaurant',
 };
+const pokemonShell = await readFile('dist/pokemon-battle/index.html', 'utf8');
+assert(pokemonShell.includes('id="gate"') && pokemonShell.includes('id="game"') && pokemonShell.includes('hidden'), 'Private game launcher is not locked');
+const pokemonPublic = await readdir('dist/pokemon-battle', { recursive: true });
+assert(!pokemonPublic.some(name => /(?:^|[\\/])play(?:[\\/]|$)|\.wasm$|release\.json$|app\.js$/i.test(name)), 'Private game assets leaked to public Pages');
 const supportedPrivacyClasses = new Set(['public-reference', 'authenticated-household']);
 const cardCount = (html, attribute) => (html.match(new RegExp(`<article[^>]+${attribute}`, 'g')) ?? []).length;
 
@@ -170,7 +174,10 @@ assert(today.includes('id="main-content"'), 'today is missing the main-content t
 assert(notebookDeveloper.includes('id="main-content"'), 'sami-notebook/developer is missing the main-content target');
 assert(htmlFiles.every((html) => !/(memberId|groupNumber|insuranceId|insuranceCard|cardImage|codex-remote-attachments)/i.test(html)), 'Private insurance fields or attachment paths were found in build output');
 assert(htmlFiles.every((html) => !/(2024\s*年\s*8\s*月|\bwife\b|\bhusband\b|妻子|丈夫|\buser\s+(likes?|reports?)\b)/i.test(html)), 'Private household phrasing was found in build output');
-assert(htmlFiles.every((html) => !/<iframe|google-analytics|googletagmanager|fonts\.googleapis/i.test(html)), 'A forbidden embed, analytics script, or remote font was found');
+// Only the locked first-party game frame is allowed; no URL is present in the public shell.
+const gameFrame = '<iframe id="game" title="宝可梦对战" hidden></iframe>';
+assert(pokemonShell.includes(gameFrame), 'Game frame must have no public source');
+assert(htmlFiles.every((html) => !/<iframe|google-analytics|googletagmanager|fonts\.googleapis/i.test(html===pokemonShell?html.replace(gameFrame,''):html)), 'A forbidden embed, analytics script, or remote font was found');
 for (const html of htmlFiles) {
   const externalLinks = [...html.matchAll(/<a\b[^>]*href="(https:[^"]+)"[^>]*>/g)];
   assert(externalLinks.every((match) => /target="_blank"/.test(match[0]) && /rel="[^"]*noopener[^"]*noreferrer[^"]*"/.test(match[0])), 'An external link is missing safe new-tab attributes');

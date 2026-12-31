@@ -9,7 +9,7 @@ export const categoryDefinitions = [
 export const peijiangViews = ['找将', '武将', '特技'] as const;
 
 export type CategoryId = (typeof categoryDefinitions)[number]['id'];
-export type ModuleId = 'day-trips' | 'daycare' | 'library-activities' | 'pediatric-dentists' | 'adult-dermatologists' | 'colonoscopy-specialists' | 'ob-gyn' | 'breast-surgeons' | 'meal-builder' | 'restaurants' | 'sami-notebook' | 'peijiang' | 'feed';
+export type ModuleId = 'day-trips' | 'daycare' | 'library-activities' | 'pediatric-dentists' | 'adult-dermatologists' | 'colonoscopy-specialists' | 'ob-gyn' | 'breast-surgeons' | 'meal-builder' | 'restaurants' | 'sami-notebook' | 'peijiang' | 'feed' | 'pokemon-battle';
 export type ModuleAccent = 'evergreen' | 'lake' | 'ochre' | 'berry';
 export type ModuleIcon = 'compass' | 'calendar' | 'care' | 'meal' | 'notebook';
 export type ModulePrivacyClass = 'public-reference' | 'authenticated-household';
@@ -183,6 +183,19 @@ export const moduleRegistry = [
     accent: 'lake',
     icon: 'compass',
     privacyClass: 'public-reference',
+    status: 'active',
+  },
+  {
+    id: 'pokemon-battle',
+    route: '/pokemon-battle/',
+    categoryId: 'games',
+    title: '宝可梦 · 对战研究室',
+    summary: '私人单人对战，登录下载，手机离线玩，联网同步存档。',
+    keywords: ['宝可梦', '对战', '精灵', '游戏', 'pokemon'],
+    itemLabel: '个游戏',
+    accent: 'lake',
+    icon: 'compass',
+    privacyClass: 'authenticated-household',
     status: 'active',
   },
   {
