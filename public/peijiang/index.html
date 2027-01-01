@@ -51,9 +51,9 @@ header a{display:inline-flex;align-items:center;color:var(--accent);text-decorat
 #picked .chip{border-radius:6px 0 0 6px}#picked [data-remove]{border-radius:0 6px 6px 0}
 input::placeholder{color:var(--muted);opacity:1}
 #find:disabled{opacity:1}
-#find,#matches button,#t-find-p,#t-find-s,#t-matches-p button,#t-matches-s button{width:100%}
-#matches button,#t-matches-p button,#t-matches-s button{text-align:left;margin-top:6px}
-#matches small,#t-matches-p small,#t-matches-s small{display:block;font-size:15px}
+#find,#matches button,#t-find-p,#t-find-s,#t-matches-p button,#t-matches-s button,#m-find-ban,#m-matches-ban button{width:100%}
+#matches button,#t-matches-p button,#t-matches-s button,#m-matches-ban button{text-align:left;margin-top:6px}
+#matches small,#t-matches-p small,#t-matches-s small,#m-matches-ban small{display:block;font-size:15px}
 .t-pick-box{margin-bottom:10px}.t-pick-box label{display:block;margin-bottom:4px}
 .t-pair{display:inline-flex;align-items:center}.t-pair .chip{border-radius:6px 0 0 6px}
 .t-pair button:last-child{border-radius:0 6px 6px 0;min-width:48px}
@@ -61,7 +61,7 @@ input::placeholder{color:var(--muted);opacity:1}
 .t-cap{flex-basis:100%;display:flex;align-items:center;gap:10px}.t-cap input{width:90px;text-align:center}
 #t-need{margin:6px 0 0;padding:4px 0 0}#t-need .fgrid{grid-template-columns:repeat(3,minmax(0,1fr))}
 .t-toggle input{width:22px;height:22px;min-height:0;flex:none;accent-color:var(--accent)}#tresults details{padding:0}
-#t-train{margin:6px 0;padding:4px 0 0}.t-tr-group{margin-top:6px}
+.t-tr-group{margin-top:6px}
 .t-tr-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(98px,1fr));gap:6px;margin-top:4px}
 .t-tr-btn{display:flex;align-items:center;justify-content:space-between;gap:4px;padding:6px 8px;font-size:14px;line-height:1.2}
 .t-tr-btn small{font-size:12px;white-space:nowrap}
@@ -71,7 +71,7 @@ input::placeholder{color:var(--muted);opacity:1}
 .t-card p{margin:2px 0}.t-sum{gap:2px 6px}.t-sum b{font-size:16px}.t-sum .badge{font-size:13px;padding:0 6px}
 .t-member{position:relative;display:grid;grid-template-columns:90px minmax(0,1fr);gap:0 6px;align-items:start;background:var(--control);border:1px solid var(--line);border-radius:8px;padding:2px 6px;margin-top:4px}
 .t-member>.chip{font-size:15px;line-height:1.3;padding:0 3px;background:var(--raised)}
-.t-slots{display:grid;gap:2px}.t-from{display:flex;flex-wrap:wrap;gap:0 8px}
+.t-slots{display:grid;gap:2px}.t-from{display:flex;align-items:center;flex-wrap:wrap;gap:0 6px}
 .t-slot{display:flex;align-items:center;gap:0 4px;flex-wrap:wrap;padding:0 0 0 4px;border-radius:4px;background:var(--raised);border-left:3px solid var(--line)}
 .t-name{font-size:15px;font-weight:bold}
 .t-hit{border-left-color:var(--accent)}.t-hit .t-name,.t-hit .t-state{color:var(--accent)}
@@ -86,6 +86,22 @@ input::placeholder{color:var(--muted);opacity:1}
 .t-swap{margin-top:4px}.t-swap .headbar{justify-content:space-between}.t-swap button{min-height:36px;padding:2px 8px;font-size:14px}
 .t-swaps{display:flex;flex-wrap:wrap;gap:4px;max-height:300px;overflow:auto;margin-top:4px}
 .t-swaps [aria-pressed=true]{background:var(--act);color:var(--on-act);border-color:var(--act);font-weight:bold}
+.t-swaps [aria-pressed=true] .t-occ{color:var(--on-act)}
+.ico{width:14px;height:14px;display:inline-block;vertical-align:-2px;flex:none}
+.t-occ{display:inline-flex;align-items:center;color:var(--warm);margin-left:3px}
+.ico-btn{min-height:30px;min-width:30px;padding:3px 5px;display:inline-flex;align-items:center;justify-content:center;gap:4px;background:transparent;border-color:transparent;color:var(--muted)}
+.ico-btn:hover{color:var(--miss);border-color:var(--line)}
+.ban-btn{margin-left:auto}
+.ban-toggle{display:inline-flex;align-items:center;gap:6px;padding:6px 12px;font-size:15px;color:var(--muted)}
+.ban-toggle.on{color:var(--miss);border-color:var(--miss)}
+.t-bar,.res-bar,.m-head{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.t-bar{margin:8px 0 4px}.res-bar{margin-bottom:8px}
+.link-btn{color:var(--accent);font-size:15px;min-height:40px;padding:4px 12px}
+#f-clear,#t-clear,#m-ban-clear{font-size:15px;min-height:40px;padding:4px 12px}
+#m-ban-clear:disabled{opacity:.45;cursor:default}
+#f-train{display:inline-flex;align-items:center;gap:8px;min-height:48px;padding:6px 14px;border:1px solid var(--line);border-radius:6px;background:var(--control);cursor:pointer}
+#f-train input{width:20px;height:20px;min-height:0;accent-color:var(--train)}
+#f-train:has(:checked){color:var(--train);border-color:var(--train)}
 #filters{margin-top:10px;padding:0}#filters .line{margin-top:8px}
 #fresults details{padding:0}.awakening{font-size:15px;color:var(--warm);margin-top:6px}
 .owned{color:var(--accent)}.learn{color:var(--warm)}.miss{color:var(--miss);font-weight:bold}.cant{color:var(--muted)}
@@ -102,7 +118,7 @@ header{padding:12px}header small{display:none}nav{width:100%}nav button{flex:1}
 .agrid{grid-template-columns:repeat(3,minmax(0,1fr))}#tresults{padding:13px 8px}}
 </style>
 <header><div class="headbar"><button id="back" hidden>← 返回</button><div><strong>配将录</strong> <small>群雄不灭 · 黄金时代</small></div><button id="theme"></button></div>
-<nav><button data-tab="找将">找将</button><button data-tab="组队">组队</button><button data-tab="武将">武将</button><button data-tab="特技">特技</button></nav></header>
+<nav><button data-tab="找将">找将</button><button data-tab="组队">组队</button><button data-tab="武将">武将</button><button data-tab="特技">特技</button><button data-tab="管理">管理</button></nav></header>
 <details id="common"><summary>通用公式</summary></details>
 <noscript>查看找将结果、武将和特技需要开启 JavaScript。</noscript>
 <main id="main-content"></main>
@@ -148,7 +164,10 @@ function restoreFilters(filters){
     document.querySelectorAll('main [data-f]').forEach(el=>{
         if(!(el.dataset.f in filters)) return
         if(el.type==='checkbox') el.checked=!!filters[el.dataset.f]
-        else el.value=filters[el.dataset.f]
+        else{
+            el.value=filters[el.dataset.f]
+            if(el.tagName==='SELECT'&&el.selectedIndex<0) el.value=''
+        }
     })
 }
 const root=document.documentElement
@@ -175,14 +194,16 @@ function apply(state){
     tab=state.view
     selected=state.id
     document.querySelectorAll('nav button').forEach(el=>el.classList.toggle('active',el.dataset.tab===tab))
-    $('main').className=(tab==='找将'||tab==='组队')?'finder':''
+    $('main').className=(tab==='找将'||tab==='组队'||tab==='管理')?'finder':''
     if(tab==='找将') finder(state)
     else if(tab==='组队') teamView(state)
+    else if(tab==='管理') manageView()
     else renderBrowse(state)
     if(state.details) document.querySelectorAll('main details').forEach((el,n)=>el.open=state.details[n]??el.open)
     window.scrollTo(0,state.scroll||0)
     if(state.dialog) openDialog(state.dialog)
     updateBack()
+    saveState()
 }
 
 function renderBrowse(state){
@@ -247,9 +268,9 @@ function candidates(i){
         <div class="scroll">${join(near,j=>`<div class="row">${link(j)} ${gap(i,g.差一点[j])}</div>`)}</div>`
 }
 function officer(i){
-    const p=P[i]
+    const p=P[i], banned=bannedSet.has(p.ID)
     return `<section><small>${p.势力||'无势力'}　${p.所在}　${p.身份}　${p.性别}　#${i}</small>
-        <h1>${p.姓名}</h1><small>${p.生年} 生 · ${p.登场年} 登场 · ${p.卒年} 卒</small>
+        <div class="headbar m-head"><h1>${p.姓名}</h1><button type="button" class="ban-toggle${banned?' on':''}" data-ban-toggle="${p.ID}" aria-pressed="${banned}" title="${banned?'取消禁用':'禁用'} ${p.姓名}">${ICO_BAN}<span>${banned?'已禁用':'禁用'}</span></button></div><small>${p.生年} 生 · ${p.登场年} 登场 · ${p.卒年} 卒</small>
         <p>${p.觉醒条件||''}</p><div class="tiles">${join(stats,k=>tile(k,p.五维[k]))}</div>
         <div class="tiles">${join(arms,k=>tile(k,L[p.适性[k]],p.适性[k]<2?'warm':''))}</div>
         ${join(p.特技栏,(j,n)=>`<div class="row">第${n+1}栏　${j<0?'空':link(j)+(S[j].展开.length?' → '+join(S[j].展开,x=>link(x)):'')}</div>`)}
@@ -280,14 +301,16 @@ function finder(state){
         <input type="search" id="find" aria-label="搜索特技名">
         <div id="matches"></div>
         <div id="picked" class="tags"></div>
+        <div class="tags"><label id="f-train"><input type="checkbox" data-f="train">可培养</label>
+        <button type="button" class="link-btn" data-tab="管理" id="f-train-hint" hidden>还没勾可培养的特技，去管理页勾选</button></div>
         <details id="filters"><summary></summary>
         <label>版本 <select data-f="version">${options(['开局','觉醒'],'全部')}</select></label>
         <div class="line"><select data-f="gender" aria-label="性别">${options(['男','女'],'全部性别')}</select>
         <select data-f="force" aria-label="势力">${options(forces,'全部势力')}</select></div>
-        ${statInputs}</details></section><section id="fresults"></section>`
+        ${statInputs}</details><div class="t-bar"><button type="button" id="f-clear">清空</button></div></section><section id="fresults"></section>`
     restoreFilters(state.filters)
     $('#find').oninput=searchSkills
-    $('#filters').oninput=renderFinder
+    $('#filters').oninput=$('#f-train').oninput=renderFinder
     showPicked()
 }
 function searchSkills(){
@@ -305,7 +328,8 @@ function showPicked(){
     searchSkills()
     renderFinder()
 }
-function evaluateOfficer(i){
+/** trained 为靠培养补上的那个已选特技，没有就不传。 */
+function evaluateOfficer(i,trained){
     const g=G[i], missing={}, req={}
     let owned=0,blocked=false
     const badges=join(cur.picked,j=>{
@@ -313,6 +337,10 @@ function evaluateOfficer(i){
         if(g.已有.includes(Number(j))){
             owned++
             return badge('owned','已有')
+        }
+        if(j===trained){
+            const old=P[i].特技栏[0]
+            return badge('train','培养'+(old<0?'':' · 盖 '+S[old].名称))
         }
         for(const [k,v] of entries(S[j].条件||{})) req[k]=Math.max(req[k]||0,v)
         if(g.现在可学.includes(Number(j))) return badge('learn','能进修')
@@ -323,40 +351,60 @@ function evaluateOfficer(i){
         for(const [k,d] of entries(g.差一点[j])) missing[k]=Math.max(missing[k]||0,d)
         return badge('miss','差一点')
     })
-    return {i,owned,blocked,badges,missing,req,dist:distance(missing)}
+    return {i,owned,blocked,badges,missing,req,trained,dist:distance(missing)}
+}
+/** 培养写第 1 栏、每人最多一个：试每个可选的，取分组最好、总差最小的；不能培养时照常评。 */
+function evaluateTrained(i){
+    const g=G[i], [first,...rest]=P[i].特技栏, gives=j=>j<0?[]:[j,...S[j].展开]
+    const kept=[...rest,...(P[i].持宝||[]).map(b=>b.特技)].flatMap(gives)
+    const loses=gives(first).some(j=>cur.picked.includes(String(j))&&!kept.includes(j))
+    const can=loses?[]:cur.picked.filter(j=>trainPicked.has(+j)&&!g.已有.includes(+j)&&!g.现在可学.includes(+j))
+    return can.map(j=>evaluateOfficer(i,j)).sort((a,b)=>a.blocked-b.blocked||a.dist-b.dist)[0]||evaluateOfficer(i)
 }
 function resultRow({i,badges,missing,req,dist}){
     const p=P[i]
     const line=(fields,values,fmt)=>`<div class="stats">${join(fields,k=>
         `<span class="${values[k]<req[k]?'miss':''}">${k[0]} ${fmt(values[k])}</span>`)}</div>`
     return `<div class="row"><div class="headbar">${link(i,true)}<small>${p.势力||p.身份}</small>
-        ${dist?`<small>总差 ${dist}</small>`:''}</div>
+        ${dist?`<small>总差 ${dist}</small>`:''}<button type="button" class="ico-btn ban-btn" data-ban="${p.ID}" title="禁用 ${p.姓名}" aria-label="禁用 ${p.姓名}">${ICO_BAN}</button></div>
         ${p.觉醒条件?`<p class="awakening">觉醒条件 · ${esc(p.觉醒条件)}</p>`:''}
         <div class="tags">${badges}</div>${line(stats,p.五维,v=>v)}${line(arms,p.适性,v=>L[v])}
         ${dist?`<div class="tags">${gap(i,missing)}</div>`:''}</div>`
 }
 function renderFinder(){
-    const f=readFilters()
+    const {train,...f}=readFilters()
+    $('#f-train-hint').hidden=!train||trainPicked.size>0
     $('#filters summary').textContent=`筛选 · 已启用 ${Object.values(f).filter(Boolean).length} 项`
-    const out=$('#fresults')
+    saveState()
+    const out=$('#fresults'), banBar=`<div class="res-bar"><button type="button" class="link-btn" data-tab="管理">已禁用 ${bannedList.length} 人</button></div>`
     if(!cur.picked.length){
-        out.textContent='请先选择特技'
+        out.innerHTML=banBar+'请先选择特技'
         return
     }
     const groups=[[],[],[]]
+    let bannedAll=0, bannedUsable=0
     for(const i of people){
         const p=P[i]
         if(f.version&&f.version!==(i.startsWith('A')?'觉醒':'开局')) continue
         if(f.force&&p.势力!==f.force||f.gender&&p.性别!==f.gender) continue
         if(stats.some(k=>f['s_'+k]&&p.五维[k]<+f['s_'+k]||f['m_'+k]&&p.五维[k]>+f['m_'+k])) continue
         if(arms.some(k=>f['a_'+k]&&p.适性[k]<+f['a_'+k])) continue
-        const row=evaluateOfficer(i)
+        const row=train?evaluateTrained(i):evaluateOfficer(i)
+        if(bannedSet.has(p.ID)){
+            bannedAll++
+            if(!row.blocked) bannedUsable++
+            continue
+        }
         groups[row.blocked?2:row.dist?1:0].push(row)
     }
-    groups[0].sort((a,b)=>b.owned-a.owned)
+    groups[0].sort((a,b)=>b.owned-a.owned||!!a.trained-!!b.trained)
     groups[1].sort((a,b)=>a.dist-b.dist)
     const titles=['可以','差一点','学不了'], previous=out.querySelectorAll('details')
-    out.innerHTML=`<p class="note">${note}</p>`+join(groups,(rows,n)=>
+    const banHint=groups[0].length+groups[1].length+groups[2].length===0&&bannedAll?
+        `<p class="miss">没有符合条件的武将：符合筛选的 ${bannedAll} 个武将已被禁用，可在管理页解除。</p>`:
+        groups[0].length+groups[1].length===0&&bannedUsable?
+        `<p class="miss">当前没有「可以」或「差一点」的武将：有 ${bannedUsable} 个符合条件的武将已被禁用，可在管理页解除。</p>`:''
+    out.innerHTML=`${banBar}<p class="note">${note}</p>${banHint}`+join(groups,(rows,n)=>
         group(titles[n]+' · '+rows.length,join(rows,resultRow),previous[n]?.open??(n<2)))
 }
 
@@ -380,6 +428,17 @@ document.addEventListener('click',e=>{
         showTheme(next)
         return
     }
+    if(btn.id==='f-clear'){
+        cur.picked=[]; cur.finderFilters=null
+        document.querySelectorAll('#fpanel [data-f]').forEach(el=>el.type==='checkbox'?el.checked=false:el.value='')
+        showPicked(); return
+    }
+    if(btn.id==='t-clear'){
+        cur.teamOfficers=[]; cur.teamSkills=[]; cur.teamFilters=null; cur.teamCards=null
+        document.querySelectorAll('#tpanel [data-f]').forEach(el=>el.type==='checkbox'?el.checked=false:el.value=el.dataset.f==='cap'?'91':'')
+        showTeamPicked(); return
+    }
+    if(handleBanClick(btn)) return
     const {tab:view,row,p,s,path,find,add,remove,tAddP,tRemoveP,tAddS,tRemoveS,tSwap,tMore}=btn.dataset
     if(add||remove){
         cur.picked=add?[...cur.picked,add]:cur.picked.filter(j=>j!==remove)
@@ -416,9 +475,9 @@ document.addEventListener('click',e=>{
 })
 // 搜索键等于点第一个候选，焦点留在搜索框；229 是电脑输入法选字时的回车
 document.addEventListener('keydown',e=>{
-    if(e.key!=='Enter'||e.keyCode===229||!e.target.matches('#find,#t-find-p,#t-find-s')) return
+    if(e.key!=='Enter'||e.keyCode===229||!e.target.matches('#find,#t-find-p,#t-find-s,#m-find-ban')) return
     e.preventDefault()
-    e.target.parentElement.querySelector('[data-add],[data-t-add-p],[data-t-add-s]')?.click()
+    e.target.parentElement.querySelector('[data-add],[data-t-add-p],[data-t-add-s],[data-ban-add]')?.click()
 })
 window.addEventListener('popstate',e=>{
     const next=e.state
@@ -436,17 +495,168 @@ window.addEventListener('popstate',e=>{
     }
     apply(next)
 })
-if(location.protocol!=='file:') $('header').insertAdjacentHTML('afterbegin','<a href="../">← Family Hub</a>')
-$('#common').insertAdjacentHTML('beforeend',join(Object.values(F),x=>
-    `<details><summary>${esc(x.title)}</summary><p>${esc(x.body)}</p></details>`))
-$('#close').onclick=()=>$('dialog').close()
-$('dialog').addEventListener('close',()=>{
-    if(cur?.dialog) history.back()
-})
-showTheme(root.dataset.theme)
-cur={depth:0,view:'找将',id:'',filters:null,picked:[],teamOfficers:[],teamSkills:[],teamFilters:null,scroll:0,listScroll:0,dialog:null}
-history.replaceState(cur,'')
-apply(cur)
+function boot(){
+    if(location.protocol!=='file:') $('header').insertAdjacentHTML('afterbegin','<a href="../">← Family Hub</a>')
+    $('#common').insertAdjacentHTML('beforeend',join(Object.values(F),x=>
+        `<details><summary>${esc(x.title)}</summary><p>${esc(x.body)}</p></details>`))
+    $('#close').onclick=()=>$('dialog').close()
+    $('dialog').addEventListener('close',()=>{
+        if(cur?.dialog) history.back()
+    })
+    showTheme(root.dataset.theme)
+    manageInit()
+    const saved=loadState()
+    const view=saved?saved.view:'找将'
+    cur={depth:0,view,id:'',
+        filters:view==='找将'?saved?.finderFilters||null:view==='组队'?saved?.teamFilters||null:null,
+        picked:saved?.picked||[],finderFilters:saved?.finderFilters||null,
+        teamOfficers:saved?.teamOfficers||[],teamSkills:saved?.teamSkills||[],
+        teamFilters:saved?.teamFilters||null,scroll:0,listScroll:0,dialog:null}
+    history.replaceState(cur,'')
+    apply(cur)
+}
+
+/** 全局设置（禁用武将、可培养特技）、页面记忆与「管理」页。 */
+const TABS=['找将','组队','武将','特技','管理']
+const ICO_OCC='<span class="t-occ" title="自带第 2 或第 3 栏特技"><svg class="ico" viewBox="0 0 16 16" aria-hidden="true"><rect x="2" y="2" width="12" height="3" rx="1" fill="none" stroke="currentColor" stroke-width="1.5"/><rect x="2" y="6.5" width="12" height="3" rx="1" fill="currentColor"/><rect x="2" y="11" width="12" height="3" rx="1" fill="currentColor" opacity=".65"/></svg></span>'
+const ICO_BAN='<svg class="ico" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6" fill="none" stroke="currentColor" stroke-width="1.6"/><line x1="3.8" y1="3.8" x2="12.2" y2="12.2" stroke="currentColor" stroke-width="1.6"/></svg>'
+const tHasExtraSlot=k=>P[k].特技栏[1]>=0||P[k].特技栏[2]>=0
+
+let bannedList=[], bannedSet=new Set(), trainPicked=new Set(), basePeople=[]
+
+function manageInit(){
+    basePeople=people.filter(k=>!k.startsWith('A'))
+    try{
+        const raw=JSON.parse(localStorage.getItem('peijiang-train')||'[]')
+        trainPicked=new Set(Array.isArray(raw)?raw.map(Number).filter(id=>String(id) in T):[])
+    }catch{ trainPicked=new Set() }
+    try{
+        const raw=JSON.parse(localStorage.getItem('peijiang-ban')||'[]')
+        bannedList=unique((Array.isArray(raw)?raw:[]).map(Number).filter(id=>String(id) in P))
+    }catch{ bannedList=[] }
+    bannedSet=new Set(bannedList)
+}
+const tSaveTrain=()=>{ try{ localStorage.setItem('peijiang-train',JSON.stringify([...trainPicked])) }catch{} }
+const saveBan=()=>{ try{ localStorage.setItem('peijiang-ban',JSON.stringify(bannedList)) }catch{} }
+
+function banOfficer(id){
+    id=Number(id)
+    if(!(String(id) in P)||bannedSet.has(id)) return false
+    bannedList.unshift(id); bannedSet.add(id); saveBan()
+    return true
+}
+function unbanOfficer(id){
+    id=Number(id)
+    if(!bannedSet.has(id)) return false
+    bannedList=bannedList.filter(x=>x!==id); bannedSet.delete(id); saveBan()
+    return true
+}
+function clearBan(){
+    if(!bannedList.length) return
+    bannedList=[]; bannedSet.clear(); saveBan()
+}
+
+function loadState(){
+    try{
+        const raw=JSON.parse(localStorage.getItem('peijiang-state')||'null')
+        if(!raw||typeof raw!=='object') return null
+        const view=TABS.includes(raw.view)?raw.view:'找将'
+        const picked=unique((Array.isArray(raw.picked)?raw.picked:[]).map(String).filter(j=>j in S)).slice(0,3)
+        const seen=new Set()
+        const teamOfficers=(Array.isArray(raw.teamOfficers)?raw.teamOfficers:[]).map(String).filter(k=>{
+            if(!(k in P)||seen.has(P[k].ID)) return false
+            seen.add(P[k].ID); return true
+        }).slice(0,3)
+        const teamSkills=unique((Array.isArray(raw.teamSkills)?raw.teamSkills:[]).map(String).filter(j=>j in S)).slice(0,9)
+        const finderFilters=raw.finderFilters&&typeof raw.finderFilters==='object'?raw.finderFilters:null
+        const teamFilters=raw.teamFilters&&typeof raw.teamFilters==='object'?raw.teamFilters:null
+        return {view,picked,finderFilters,teamOfficers,teamSkills,teamFilters}
+    }catch{ return null }
+}
+function saveState(){
+    if(!cur) return
+    const s=capture()
+    try{
+        localStorage.setItem('peijiang-state',JSON.stringify({
+            view:s.view,picked:s.picked,finderFilters:s.finderFilters,
+            teamOfficers:s.teamOfficers,teamSkills:s.teamSkills,teamFilters:s.teamFilters
+        }))
+    }catch{}
+}
+
+function manageView(){
+    const trainGroups=join(['固定','隐藏'],kind=>{
+        const ids=entries(T).filter(([,v])=>v.类别===kind).map(([id])=>Number(id))
+        return `<div class="t-tr-group"><small>${kind}（${ids.length}）</small><div class="t-tr-grid">${join(ids,id=>{
+            const on=trainPicked.has(id)
+            return `<button type="button" class="t-tr-btn${on?' on':''}" data-t-train="${id}" aria-pressed="${on}">${S[id].名称}<small>限${T[id].次数}次</small></button>`
+        })}</div></div>`
+    })
+    $('main').innerHTML=`<section id="m-ban">
+        <div class="headbar m-head"><h2>禁用武将（<span id="m-ban-cnt">${bannedList.length}</span>）</h2>
+        <button type="button" id="m-ban-clear"${bannedList.length?'':' disabled'}>全部解除</button></div>
+        <p class="note">按人禁用，开局版和觉醒版一起排除；组队里自己填进武将格的人照常参与。</p>
+        <div class="t-pick-box"><input type="search" id="m-find-ban" placeholder="搜索武将名添加禁用" aria-label="搜索武将名添加禁用">
+        <div id="m-matches-ban"></div></div>
+        <div id="m-banned" class="tags"></div></section>
+        <section id="t-train"><h2>可培养的特技 · 已勾 <span id="m-train-cnt">${trainPicked.size}</span> 个</h2>
+        <p class="note">勾选后组队页会考虑通过研究能力培养获得这些特技；找将页打开「可培养」时也算上。</p>${trainGroups}</section>`
+    $('#m-find-ban').oninput=searchBanOfficers
+    $('#t-train').onclick=e=>{
+        const btn=e.target.closest('[data-t-train]')
+        if(!btn) return
+        const id=Number(btn.dataset.tTrain)
+        if(trainPicked.has(id)) trainPicked.delete(id)
+        else trainPicked.add(id)
+        tSaveTrain()
+        const on=trainPicked.has(id)
+        btn.classList.toggle('on',on)
+        btn.setAttribute('aria-pressed',on)
+        $('#m-train-cnt').textContent=trainPicked.size
+    }
+    renderBanList()
+}
+function searchBanOfficers(){
+    const q=$('#m-find-ban').value.trim()
+    const ms=q?basePeople.filter(k=>!bannedSet.has(P[k].ID)&&(P[k].姓名.includes(q)||P['A'+k]?.姓名.includes(q))):[]
+    $('#m-matches-ban').innerHTML=join(ms,k=>`<button data-ban-add="${P[k].ID}">${P[k].姓名} · ${P[k].势力||P[k].身份}
+        <small>统${P[k].五维.统率} 武${P[k].五维.武力} 智${P[k].五维.智力}</small></button>`)||(q?'没有匹配的未禁用武将':'')
+}
+function renderBanList(){
+    $('#m-ban-cnt').textContent=bannedList.length
+    $('#m-ban-clear').disabled=!bannedList.length
+    $('#m-banned').innerHTML=bannedList.length?join(bannedList,id=>
+        `<span class="t-pair">${link(String(id),true)}<button data-ban-remove="${id}" aria-label="解除禁用${P[id].姓名}">×</button></span>`):
+        '<p class="note">暂无禁用武将</p>'
+    searchBanOfficers()
+}
+function handleBanClick(btn){
+    if(btn.id==='m-ban-clear'){ clearBan(); renderBanList(); return true }
+    const {ban,banToggle,banAdd,banRemove}=btn.dataset
+    if(ban){
+        const y=window.scrollY
+        if(banOfficer(ban)){
+            if(tab==='组队') renderTeam()
+            else if(tab==='找将') renderFinder()
+            window.scrollTo(0,y)
+        }
+        return true
+    }
+    if(banToggle){
+        const id=Number(banToggle), now=!bannedSet.has(id)
+        if(now) banOfficer(id); else unbanOfficer(id)
+        btn.classList.toggle('on',now)
+        btn.setAttribute('aria-pressed',now)
+        btn.title=(now?'取消禁用':'禁用')+' '+P[id].姓名
+        btn.querySelector('span').textContent=now?'已禁用':'禁用'
+        return true
+    }
+    if(banAdd){
+        banOfficer(banAdd); $('#m-find-ban').value=''; renderBanList(); $('#m-find-ban').focus(); return true
+    }
+    if(banRemove){ unbanOfficer(banRemove); renderBanList(); return true }
+    return false
+}
 
 /** 组队核心算法：三武将九特技精确配队、计数与求解入口。 */
 let _tPop, _tHate, _tRank
@@ -525,6 +735,8 @@ function tEachPlan(o,visit){
     const emit=(idxs,opts,trs)=>{
         const L=idxs.length, gapSum=L===0?0:L===1?learnable[idxs[0]].gapSum:distance(tMergeGap(learnable,idxs))
         const lMask=idxs.reduce((m,x)=>m|learnable[x].bit,0)
+        let flat=0
+        for(let i=0;i<L;i++) flat+=learnable[idxs[i]].tech[0]
         for(const {slots,own,overLv} of opts[L]){
             let tech=Infinity, best
             for(const order of T_ORDERS[L]){
@@ -533,8 +745,8 @@ function tEachPlan(o,visit){
                 if(sum<tech){ tech=sum; best=order }
             }
             const base=gapSum*T_GAP+tech*4096+L*64+overLv
-            if(!trs) visit(own|lMask,base,idxs,slots,best,null)
-            else for(const tr of trs) visit(own|lMask|tr.bit,base+1024,idxs,slots,best,tr)
+            if(!trs) visit(own|lMask,base,idxs,slots,best,null,flat)
+            else for(const tr of trs) visit(own|lMask|tr.bit,base+1024,idxs,slots,best,tr,flat)
         }
     }
     const rec=(idxs,from)=>{
@@ -546,13 +758,18 @@ function tEachPlan(o,visit){
     rec([],0)
 }
 function tFillBest(o,K,fullMask){
-    const best=new Float64Array(fullMask+1).fill(T_INF)
-    tEachPlan(o,(cov,cost)=>{ if(cost<best[cov]) best[cov]=cost })
+    const best=new Float64Array(fullMask+1).fill(T_INF), flat=new Uint16Array(fullMask+1)
+    tEachPlan(o,(cov,cost,_1,_2,_3,_4,f)=>{
+        if(cost<best[cov]||cost===best[cov]&&f<flat[cov]){ best[cov]=cost; flat[cov]=f }
+    })
     for(let b=0;b<K;b++){
         const bit=1<<b
-        for(let m=0;m<=fullMask;m++) if((m&bit)===0&&best[m|bit]<best[m]) best[m]=best[m|bit]
+        for(let m=0;m<=fullMask;m++) if((m&bit)===0){
+            const c=best[m|bit], f=flat[m|bit]
+            if(c<best[m]||c===best[m]&&f<flat[m]){ best[m]=c; flat[m]=f }
+        }
     }
-    return best
+    return {best,flat}
 }
 
 function tBuildOfficer(key,skillIds,fullMask,coverAwaken,trainSet){
@@ -600,7 +817,8 @@ function tBuildOfficer(key,skillIds,fullMask,coverAwaken,trainSet){
         slotOptions:tSlotOptions(p,tMask,slotMasks,locked),
         trainSlotOptions:canTrain?tTrainSlotOptions(p,tMask,slotMasks,locked):[[],[],[]],
         learnable,trainable:canTrain?trainable:[]}
-    o.best=tFillBest(o,K,fullMask)
+    const {best,flat}=tFillBest(o,K,fullMask)
+    o.best=best; o.flat=flat
     return o
 }
 
@@ -702,16 +920,17 @@ function tCountTeams(users,pool,fullMask,mf,{edges,adj},needMask,trainMask){
     return total
 }
 
-/** limits 为 {cap 副将统率上限或 null, need 队伍要求 {属性:下限}}；没有结果时 blocked 表示去掉这两项就有。 */
-function solveTeam(userKeys,skillIds,forceF,verF,coverAwaken,trainSet,limits=T_NO_LIMIT){
+/** limits 为 {cap 副将统率上限或 null, need 队伍要求 {属性:下限}}；没有结果时 blocked/bannedBlocked 表示去掉对应限制就有。 */
+function solveTeam(userKeys,skillIds,forceF,verF,coverAwaken,trainSet,limits=T_NO_LIMIT,bannedSet=null){
     teamInit()
     const fullMask=(1<<skillIds.length)-1, userIDs=new Set(userKeys.map(k=>P[k].ID))
-    const ts=trainSet?new Set(trainSet):null
+    const ts=trainSet?new Set(trainSet):null, ban=bannedSet&&bannedSet.size?bannedSet:null
     let trainMask=0
     if(ts) skillIds.forEach((id,b)=>{ if(ts.has(id)) trainMask|=1<<b })
-    const poolKeys=people.filter(k=>
+    const baseKeys=people.filter(k=>
         tInForce(k,forceF)&&(!verF||verF===(k.startsWith('A')?'觉醒':'开局'))&&
         !userIDs.has(P[k].ID)&&!userKeys.some(u=>tHates(u,k)))
+    const poolKeys=ban?baseKeys.filter(k=>!ban.has(P[k].ID)):baseKeys
     const users=userKeys.map(k=>tBuildOfficer(k,skillIds,fullMask,coverAwaken,ts))
     const officers=poolKeys.map(k=>tBuildOfficer(k,skillIds,fullMask,coverAwaken,ts))
     const byKey=new Map([...users,...officers].map(o=>[o.key,o]))
@@ -725,10 +944,21 @@ function solveTeam(userKeys,skillIds,forceF,verF,coverAwaken,trainSet,limits=T_N
     const merge=(cnt,nearMode)=>cnt?tMergeCards(users.length<2?tSearch(ctx,nearMode):()=>all.filter(x=>x.cost>=T_GAP===nearMode),cnt,ctx):{cards:[],more:false}
     const zero=merge(zeroCnt,false), near=merge(nearCnt,true)
     const missingSkills=[]
-    let blocked=false
+    let blocked=false, bannedBlocked=false
     if(feasCnt===0){
         const free=tLimit(users,officers,T_NO_LIMIT)
         blocked=tCountTeams(users,free.pool,fullMask,'feasMask',tFoes(free.pool),free.needMask,trainMask)>0
+        if(ban){
+            const unbannedOff=baseKeys.map(k=>byKey.get(k)||tBuildOfficer(k,skillIds,fullMask,coverAwaken,ts))
+            const unbannedLim=tLimit(users,unbannedOff,limits)
+            bannedBlocked=tCountTeams(users,unbannedLim.pool,fullMask,'feasMask',tFoes(unbannedLim.pool),unbannedLim.needMask,trainMask)>0
+            if(!blocked&&!bannedBlocked&&(limits.cap!==null||keys(limits.need).length)){
+                const bothFree=tLimit(users,unbannedOff,T_NO_LIMIT)
+                if(tCountTeams(users,bothFree.pool,fullMask,'feasMask',tFoes(bothFree.pool),bothFree.needMask,trainMask)>0){
+                    blocked=true; bannedBlocked=true
+                }
+            }
+        }
         const scope=users.length===3?users:[...users,...officers]
         for(let b=0;b<skillIds.length;b++){
             const bit=1<<b
@@ -736,7 +966,7 @@ function solveTeam(userKeys,skillIds,forceF,verF,coverAwaken,trainSet,limits=T_N
                 missingSkills.push(skillIds[b])
         }
     }
-    return {zeroCnt,nearCnt,zero,near,byKey,missingSkills,shortPool,blocked}
+    return {zeroCnt,nearCnt,zero,near,byKey,missingSkills,shortPool,blocked,bannedBlocked}
 }
 
 /** 组队搜索：按代价找「可以」「差一点」两组各自的队，把只差一人的合并成前 50 种搭配。 */
@@ -889,36 +1119,50 @@ function tSearch({users:[user],pool,fullMask,adj,needMask,trainMask},nearMode){
     }
 }
 
-/** x、y 固定，pool 里能当第三人、且最优代价在 [lo,hi) 内的队。 */
-function tThirds(x,y,{pool,fullMask,adj,needMask},lo=0,hi=T_INF){
-    const pairC=new Float64Array(fullMask+1).fill(T_INF), pairM0=new Int16Array(fullMask+1), out=[]
+/** x、y 固定，pool 里能当第三人、且最优代价在 [lo,hi) 内、不在 done 里的队。 */
+function tThirds(x,y,{pool,fullMask,adj,needMask},lo=0,hi=T_INF,done=null){
+    const pairC=new Float64Array(fullMask+1).fill(T_INF), pairF=new Uint16Array(fullMask+1), pairM0=new Int16Array(fullMask+1), out=[]
     for(let m=0;m<=fullMask;m++) for(let m0=m;;m0=(m0-1)&m){
-        const c=x.best[m0]+y.best[m^m0]
-        if(c<pairC[m]){ pairC[m]=c; pairM0[m]=m0 }
+        const c=x.best[m0]+y.best[m^m0], f=x.flat[m0]+y.flat[m^m0]
+        if(c<pairC[m]||c===pairC[m]&&f<pairF[m]){ pairC[m]=c; pairF[m]=f; pairM0[m]=m0 }
         if(m0===0) break
     }
     const usable=[...pairC.keys()].filter(m=>pairC[m]<hi)
     for(const o of pool){
         if(o===x||o===y||!tFits(x.cls,y.cls,o.cls,needMask)||adj[x.idx]?.has(o.idx)||adj[y.idx]?.has(o.idx)) continue
-        let cost=hi, m=0
+        const tid=tTeamId(x.key,y.key,o.key)
+        if(done&&done.has(tid)) continue
+        let cost=hi, flat=65535, m=0
         for(const n of usable){
             const c=pairC[n]+o.best[fullMask^n]
-            if(c<cost){ cost=c; m=n }
+            if(c<cost){ cost=c; flat=pairF[n]+o.flat[fullMask^n]; m=n }
+            else if(c===cost){
+                const f=pairF[n]+o.flat[fullMask^n]
+                if(f<flat){ flat=f; m=n }
+            }
         }
         if(cost<lo||cost===hi) continue
         const ids=[x.key,y.key,o.key]
-        out.push({tid:tTeamId(...ids),ids,masks:[pairM0[m],m^pairM0[m],fullMask^m],cost,stat:tStatScore(...ids)})
+        out.push({tid,ids,masks:[pairM0[m],m^pairM0[m],fullMask^m],cost,flat,stat:tStatScore(...ids)})
     }
     return out.sort(tOrder)
 }
 
 /** 代表队 item 所在的卡：list 为固定两人（在前）配每个可换的人（在末位）的队，at 是代表队的位置。 */
-function tMakeCard(item,ctx){
-    const team=item.ids.map(k=>ctx.byKey.get(k)), lo=item.cost-item.cost%64
-    let best=null
+function tMakeCard(item,ctx,done){
+    const team=item.ids.map(k=>ctx.byKey.get(k)), {gap,tech,trains,learns}=tUnpack(item.cost)
+    let lo=gap*T_GAP+Math.max(0,tech-learns*1500)*4096, hi=gap*T_GAP+(tech+learns*1500+1)*4096
+    let best=null, itemFlat=item.flat
     for(let i=ctx.users.length;i<3;i++){
         const o=team[i], [x,y]=team.filter(q=>q!==o), sum=o.t+o.w+o.z, rank=_tRank[o.key]
-        const list=tThirds(x,y,ctx,lo,lo+64)
+        if(itemFlat!==undefined){ lo=gap*T_GAP+itemFlat*4096; hi=gap*T_GAP+(itemFlat+learns*1500+1)*4096 }
+        const raw=tThirds(x,y,ctx,lo,hi,done)
+        if(itemFlat===undefined) itemFlat=raw.find(t=>t.tid===item.tid).flat
+        const list=raw.filter(t=>{
+            if(t.flat!==itemFlat) return false
+            const u=tUnpack(t.cost)
+            return u.gap===gap&&u.trains===trains&&u.learns===learns
+        })
         if(!best||(list.length-best.list.length||best.sum-sum||best.rank-rank)>0) best={list,sum,rank}
     }
     const list=best?best.list:[item]
@@ -931,7 +1175,7 @@ function tMergeCards(next,total,ctx){
     while(cards.length<T_CARDS&&done.size<total){
         for(const item of next(done,T_BATCH)){
             if(done.has(item.tid)) continue
-            const card=tMakeCard(item,ctx)
+            const card=tMakeCard(item,ctx,done)
             for(const x of card.list) done.add(x.tid)
             if(cards.push(card)===T_CARDS) break
         }
@@ -940,15 +1184,6 @@ function tMergeCards(next,total,ctx){
 }
 
 /** 组队页界面与结果渲染。 */
-
-function tLoadTrain(){
-    try{
-        const raw=JSON.parse(localStorage.getItem('peijiang-train')||'[]')
-        return new Set(Array.isArray(raw)?raw.map(Number).filter(id=>String(id) in T):[])
-    }catch{ return new Set() }
-}
-const trainPicked=tLoadTrain()
-const tSaveTrain=()=>localStorage.setItem('peijiang-train',JSON.stringify([...trainPicked]))
 
 function tReconstruct(off,reqMask){
     let bestCost=T_INF, plan
@@ -987,8 +1222,10 @@ function renderMember(off,reqMask,skillSet,role){
         return hits.length?`<span class="owned">持宝 ${esc(b.名称)} → ${hits.map(x=>S[x].名称).join('、')}</span>`:''
     })
     const gapHtml=Object.keys(plan.gap).length?`<div class="tags">${gap(off.key,plan.gap)}</div>`:''
+    const occHtml=tHasExtraSlot(off.key)?ICO_OCC:''
+    const banHtml=cur.teamOfficers.includes(off.key)?'':`<button type="button" class="ico-btn ban-btn" data-ban="${p.ID}" title="禁用 ${p.姓名}" aria-label="禁用 ${p.姓名}">${ICO_BAN}</button>`
     return `<div class="t-member">${link(off.key,true)}
-        <div class="t-slots"><div class="t-from"><small><b>${role}</b> · ${p.势力||p.身份}</small>${treasHtml}</div>${slotsHtml}</div>
+        <div class="t-slots"><div class="t-from"><small><b>${role}</b> · ${p.势力||p.身份}</small>${occHtml}${treasHtml}${banHtml}</div>${slotsHtml}</div>
         ${p.觉醒条件?`<details class="t-awake"><summary>觉醒条件</summary><p class="awakening">${esc(p.觉醒条件)}</p></details>`:''}${gapHtml}</div>`
 }
 
@@ -1001,7 +1238,7 @@ function renderSwaps(list,item,all){
     return `<div class="t-swap"><div class="headbar"><small>${P[item.ids[2]].姓名} 可换 ${list.length-1} 人</small>
         ${more?`<button data-t-more aria-expanded="${!!all}">${all?'收起':'展开全部'}</button>`:''}</div>
         <div class="t-swaps">${join(shown,x=>
-            `<button data-t-swap="${x.ids[2]}" aria-pressed="${x===item}">${P[x.ids[2]].姓名}</button>`)}</div></div>`
+            `<button data-t-swap="${x.ids[2]}" aria-pressed="${x===item}">${P[x.ids[2]].姓名}${tHasExtraSlot(x.ids[2])?ICO_OCC:''}</button>`)}</div></div>`
 }
 /** id 为「组名.序号」。 */
 function renderTeamCard(id){
@@ -1033,13 +1270,6 @@ function updateTeamCard(el,pick){
 }
 
 function teamView(state){
-    const trainGroups=join(['固定','隐藏'],kind=>{
-        const ids=entries(T).filter(([,v])=>v.类别===kind).map(([id])=>Number(id))
-        return `<div class="t-tr-group"><small>${kind}（${ids.length}）</small><div class="t-tr-grid">${join(ids,id=>{
-            const on=trainPicked.has(id)
-            return `<button type="button" class="t-tr-btn${on?' on':''}" data-t-train="${id}" aria-pressed="${on}">${S[id].名称}<small>限${T[id].次数}次</small></button>`
-        })}</div></div>`
-    })
     $('main').innerHTML=`<section id="tpanel">
         <div class="t-pick-box"><label for="t-find-p">武将（<span id="t-cnt-p">0</span>/3）</label>
         <input type="search" id="t-find-p" aria-label="搜索武将名"><div id="t-matches-p"></div><div id="t-picked-p" class="tags"></div></div>
@@ -1053,25 +1283,12 @@ function teamView(state){
         <div class="fgrid">${join(['统率','武力','智力'],k=>`<label>${k}<input type="number" inputmode="numeric" min="0" max="255" placeholder="下限" aria-label="全队最高${k}下限" data-f="s_${k}"></label>`)}</div>
         <div class="agrid">${join(arms,k=>`<label>${k}<select data-f="a_${k}" aria-label="全队最高${k}适性下限">${levelOptions}</select></label>`)}</div>
         <p class="note">看全队最高的那人，已填武将也算，按基础值。</p></details>
-        <details id="t-train"><summary>可培养的特技 · 已勾 ${trainPicked.size} 个</summary>${trainGroups}</details>
+        <div class="t-bar"><button type="button" class="link-btn" data-tab="管理" id="t-train-link">可培养 · 已勾 ${trainPicked.size} 个</button><button type="button" id="t-clear">清空</button></div>
         <small class="note">势力、版本、副将统率只限制搜出的人，不限制已填武将。统率最高的一人当主将，其余两人是副将。</small></section><section id="tresults"></section>`
     restoreFilters(state.filters)
     $('#t-find-p').oninput=searchTeamOfficers
     $('#t-find-s').oninput=searchTeamSkills
     $('#t-filters').oninput=$('#t-need').oninput=renderTeam
-    $('#t-train').onclick=e=>{
-        const btn=e.target.closest('[data-t-train]')
-        if(!btn) return
-        const id=Number(btn.dataset.tTrain)
-        if(trainPicked.has(id)) trainPicked.delete(id)
-        else trainPicked.add(id)
-        tSaveTrain()
-        const on=trainPicked.has(id)
-        btn.classList.toggle('on',on)
-        btn.setAttribute('aria-pressed',on)
-        $('#t-train>summary').textContent=`可培养的特技 · 已勾 ${trainPicked.size} 个`
-        renderTeam()
-    }
     showTeamPicked()
 }
 function searchTeamOfficers(){
@@ -1106,30 +1323,35 @@ function tReadLimits(f){
 function renderTeam(){
     const out=$('#tresults'), f=readFilters(), limits=tReadLimits(f), needCnt=keys(limits.need).length
     $('#t-need>summary').textContent=`队伍要求 · 已设 ${needCnt} 项`
+    saveState()
+    const banBar=`<div class="res-bar"><button type="button" class="link-btn" data-tab="管理">已禁用 ${bannedList.length} 人</button></div>`
     if(!cur.teamOfficers.length&&!cur.teamSkills.length){
-        out.textContent='请先选择至少一个武将或特技'
+        out.innerHTML=banBar+'请先选择至少一个武将或特技'
         return
     }
     const skillIds=cur.teamSkills.map(Number), skillSet=new Set(skillIds)
-    const res=solveTeam(cur.teamOfficers,skillIds,f.force||'',f.version||'',!!f.coverAwaken,trainPicked,limits)
+    const res=solveTeam(cur.teamOfficers,skillIds,f.force||'',f.version||'',!!f.coverAwaken,trainPicked,limits,bannedSet)
     if(res.zeroCnt+res.nearCnt===0){
-        if(res.blocked){
-            const causes=[limits.cap!==null&&`副将统率不超过 ${limits.cap}`,needCnt&&`队伍要求 ${needCnt} 项`].filter(Boolean)
-            out.innerHTML=`<p class="miss">没有符合筛选条件的队伍：能凑齐的队都被「${causes.join('」「')}」筛掉了，放宽后再试。</p>`
+        if(res.blocked||res.bannedBlocked){
+            const causes=[res.blocked&&limits.cap!==null&&`副将统率不超过 ${limits.cap}`,
+                res.blocked&&needCnt&&`队伍要求 ${needCnt} 项`,
+                res.bannedBlocked&&`已禁用 ${bannedList.length} 人`].filter(Boolean)
+            out.innerHTML=`${banBar}<p class="miss">没有符合筛选条件的队伍：能凑齐的队都被「${causes.join('」「')}」排除了，放宽或解除后再试。</p>`
         }else if(res.missingSkills.length)
-            out.innerHTML=`<p class="miss">没有可凑齐的队伍：以下特技无人能提供 —— ${res.missingSkills.map(id=>S[id].名称).join('、')}。</p>`
+            out.innerHTML=`${banBar}<p class="miss">没有可凑齐的队伍：以下特技无人能提供 —— ${res.missingSkills.map(id=>S[id].名称).join('、')}。</p>`
         else if(res.shortPool)
-            out.innerHTML='<p class="miss">没有可凑齐的队伍：当前筛选下可选武将不足三人。</p>'
+            out.innerHTML=`${banBar}<p class="miss">没有可凑齐的队伍：当前筛选下可选武将不足三人。</p>`
         else
-            out.innerHTML='<p class="miss">没有可凑齐的队伍：所选特技都有人能提供，但三人的栏位凑不下。</p>'
+            out.innerHTML=`${banBar}<p class="miss">没有可凑齐的队伍：所选特技都有人能提供，但三人的栏位凑不下。</p>`
         return
     }
-    const prev=out.querySelectorAll(':scope>details'), sig=JSON.stringify([cur.teamOfficers,cur.teamSkills,f,[...trainPicked]])
+    const prev=out.querySelectorAll(':scope>details'), sig=JSON.stringify([cur.teamOfficers,cur.teamSkills,f,[...trainPicked],bannedList])
     if(cur.teamCards?.sig!==sig) cur.teamCards={sig,by:{}}
     tShown={...res,skillSet}
-    const mkBody=(name,cnt)=>cnt?join(res[name].cards,(c,n)=>renderTeamCard(`${name}.${n}`))+(res[name].more?`<p class="note">只差一人且花费相同的队合并为一种搭配；仅显示前 ${T_CARDS} 种搭配，共 ${cnt} 队。</p>`:''):'<p class="note">暂无</p>'
-    out.innerHTML=`<p class="note">${note}</p>`+
+    const mkBody=(name,cnt)=>cnt?join(res[name].cards,(c,n)=>renderTeamCard(`${name}.${n}`))+(res[name].more?`<p class="note">只差一人、总差距/培养/进修与同栏计价技巧点相同的队合并为一种搭配；仅显示前 ${T_CARDS} 种搭配，共 ${cnt} 队。</p>`:''):'<p class="note">暂无</p>'
+    out.innerHTML=`${banBar}<p class="note">${note}</p><p class="note">${ICO_OCC} 表示自带第 2 或第 3 栏特技，进修时可能占后栏、多花技巧。</p>`+
         group(`可以 · ${res.zeroCnt} 队`,mkBody('zero',res.zeroCnt),prev[0]?.open??true)+
         group(`差一点 · ${res.nearCnt} 队`,mkBody('near',res.nearCnt),prev[1]?.open??(res.zeroCnt===0))
 }
-</script></html>
+
+boot()</script></html>
