@@ -32,6 +32,8 @@ When an otherwise ambiguous raw receipt label is explicitly resolved by the user
 | `SANSUI MULTI USE TOFU` | `soft-tofu` |
 | `NATURE SOY FIVE SPICE FLAVOR` | `pressed-tofu` |
 | `PORK SOFT BONE` | `soft-pork-ribs` |
+| `BERKSHIRE PORK SHORT RIBS` | `soft-pork-ribs` |
+| `PORK LOIN STEAK` | `pork-chops` |
 | `PORK BELLY [DICE]` | `diced-pork-belly` |
 | `BEEF INSIDE SKIRTS` | `beef-skirt-steak` |
 | `BF SLICED TONGUE` | `beef-tongue-slices` |
@@ -53,6 +55,7 @@ When an otherwise ambiguous raw receipt label is explicitly resolved by the user
 | `CHINESE EGGPLANT` | `eggplant` |
 | `BABY CABBAGE` | `chinese-greens` |
 | `BEEF RIB EYE SLICED` | `hot-pot-beef-slices` |
+| `PREMIUM BEEF SHORT PLATE RO` | `hot-pot-beef-slices` |
 | `LAMB SHOULDER SLICED` | `hot-pot-lamb-slices` |
 | `PORK SPARE RIB` | `soft-pork-ribs` |
 | `BEEF DROP FLANK` | `whole-beef-brisket` |

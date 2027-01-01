@@ -1,6 +1,6 @@
 schema_version: 2
-content_version: "1.55"
-last_updated: 2026-12-23
+content_version: "1.56"
+last_updated: 2026-12-31
 ingredients: ingredients/index.yaml
 recipes: recipe/index.yaml
 optional_groups: optional-groups.yaml

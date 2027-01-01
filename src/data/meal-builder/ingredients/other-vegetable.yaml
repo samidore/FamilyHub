@@ -338,3 +338,18 @@ ingredients:
       section: other-vegetable
       order: 260
     tags: []
+  - id: jalapeno
+    type: ingredient
+    inventory_tracking: counted
+    inventory_freshness: fifo
+    freshness_priority_days: 5
+    status: candidate
+    name_zh: 墨西哥辣椒（Jalapeño）
+    name_en: Jalapeño
+    starter:
+      visible: true
+      section: other-vegetable
+      order: 270
+    tags:
+      - supporting-only
+      - addon-only
