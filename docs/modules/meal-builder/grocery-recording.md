@@ -52,6 +52,7 @@ When an otherwise ambiguous raw receipt label is explicitly resolved by the user
 | `YOU CHOY MUI` | `choy-sum` |
 | `YOU CHOY SUM` | `choy-sum` |
 | `BEAN SPROUT` | `bean-sprouts` |
+| `FRESH WATER BAMBOO` | `water-bamboo` |
 | `CHINESE EGGPLANT` | `eggplant` |
 | `BABY CABBAGE` | `chinese-greens` |
 | `BEEF RIB EYE SLICED` | `hot-pot-beef-slices` |

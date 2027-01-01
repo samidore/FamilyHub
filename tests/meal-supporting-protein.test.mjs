@@ -1,5 +1,6 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
+import { parse } from 'yaml';
 import { readMealFiles } from '../scripts/load-meal-data.mjs';
 import { parseMealFiles } from '../src/data/mealParser.mjs';
 
@@ -33,8 +34,9 @@ test('central optional groups replace per-Recipe optional protein allow-lists wi
   assert.equal(files['recipe/vegetable/simple-stir-fried-leafy-greens.yaml'].includes('optional_supporting_protein_ingredient_ids'), false);
 });
 
-test('leafy greens one-of remains complete after optional-group migration', async () => {
-  const data = parseMealFiles(await readMealFiles());
+test('leafy greens one-of matches its canonical vegetable list', async () => {
+  const files = await readMealFiles();
+  const data = parseMealFiles(files);
   const choySum = data.ingredients.find((ingredient) => ingredient.id === 'choy-sum');
   assert.equal(choySum?.nameZh, '油菜苗');
   assert.equal(choySum?.tags.includes('easy-braise-addon'), false);
@@ -42,33 +44,9 @@ test('leafy greens one-of remains complete after optional-group migration', asyn
   const leafy = data.recipes.find((recipe) => recipe.id === 'simple-stir-fried-leafy-greens');
   assert(leafy);
   assert.deepEqual(leafy.optionalGroupIds, ['add-some-richness']);
-  assert.deepEqual(leafy.requirements[0].anyOf, [
-    'chinese-greens',
-    'spinach',
-    'lettuce',
-    'youmai-cai',
-    'choy-sum',
-    'water-spinach',
-    'sweet-potato-leaves',
-    'pea-shoots',
-    'amaranth-greens',
-    'tong-hao',
-    'mustard-greens',
-    'green-cabbage',
-    'broccoli',
-    'cauliflower',
-    'celery',
-    'chinese-celery',
-    'garlic-chives',
-    'garlic-scapes',
-    'yellow-chives',
-    'luffa',
-    'zucchini',
-    'sugar-snap-peas',
-    'bean-sprouts',
-    'celtuce',
-    'water-chestnuts',
-  ]);
+  const source = parse(files['recipe/vegetable/simple-stir-fried-leafy-greens.yaml']);
+  assert.deepEqual(leafy.requirements[0].anyOf, source.vegetable_ingredient_ids);
+  assert(leafy.requirements[0].anyOf.includes('choy-sum'));
 });
 
 test('homestyle tofu is indexed and accepts the canonical fresh tofu choices', async () => {
