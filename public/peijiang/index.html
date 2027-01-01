@@ -414,6 +414,12 @@ document.addEventListener('click',e=>{
         openDialog(path)
     }
 })
+// 搜索键等于点第一个候选，焦点留在搜索框；229 是电脑输入法选字时的回车
+document.addEventListener('keydown',e=>{
+    if(e.key!=='Enter'||e.keyCode===229||!e.target.matches('#find,#t-find-p,#t-find-s')) return
+    e.preventDefault()
+    e.target.parentElement.querySelector('[data-add],[data-t-add-p],[data-t-add-s]')?.click()
+})
 window.addEventListener('popstate',e=>{
     const next=e.state
     if(!next) return
