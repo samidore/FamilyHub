@@ -116,6 +116,7 @@ input::placeholder{color:var(--muted);opacity:1}
 .t-add-head b{color:var(--fg);font-size:16px}
 .t-add-head .badge{font-size:12px;padding:0 7px}
 .t-add-item small{display:block;margin-top:3px;font-size:14px;line-height:1.45}
+.t-add-item .t-add-req{color:var(--fg)}
 #m-ban-clear:disabled{opacity:.45;cursor:default}
 #f-train{position:relative;display:inline-flex;align-items:center;gap:8px;min-height:48px;padding:6px 14px;border:1px solid var(--line);border-radius:6px;background:var(--control);cursor:pointer}
 #f-train input{position:absolute;inset:-1px;width:calc(100% + 2px);height:calc(100% + 2px);margin:0;opacity:0;cursor:pointer}
@@ -1965,7 +1966,8 @@ function renderTeamAddable(){
                     <span class="t-add-head"><b>${s.名称}</b><span class="badge">${s.等级}级</span>
                     <span class="badge ${x.near?'miss':'owned'}">${x.near?'差一点':'可以'}</span>
                     ${s.仅主将?'<span class="badge lead">仅主将</span>':''}</span>
-                    <small>${esc(s.说明)}</small></button>`
+                    <small>${esc(s.说明)}</small>
+                    <small class="t-add-req">进修条件　${requirement(s)}${!s.条件&&T[x.id]?'，可培养':''}</small></button>`
             })
             return `<details data-t-add-type="${esc(tp)}"${openSet.has(tp)?' open':''}><summary>${esc(tp)} · ${list.length}</summary><div class="t-add-list">${itemsHtml}</div></details>`
         })
