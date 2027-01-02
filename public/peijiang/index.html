@@ -634,7 +634,7 @@ function renderBanList(){
 }
 function handleBanClick(btn){
     if(btn.id==='m-ban-clear'){ clearBan(); renderBanList(); return true }
-    const {ban,banToggle,banAdd,banRemove}=btn.dataset
+    const {ban,banToggle,banAdd,banRemove,banRelease}=btn.dataset
     if(ban){
         const y=window.scrollY
         if(banOfficer(ban)){
@@ -656,6 +656,7 @@ function handleBanClick(btn){
     if(banAdd){
         banOfficer(banAdd); $('#m-find-ban').value=''; renderBanList(); $('#m-find-ban').focus(); return true
     }
+    if(banRelease){ banRelease.split(',').forEach(unbanOfficer); renderTeam(); return true }
     if(banRemove){ unbanOfficer(banRemove); renderBanList(); return true }
     return false
 }
@@ -922,7 +923,41 @@ function tCountTeams(users,pool,fullMask,mf,{edges,adj},needMask,trainMask){
     return total
 }
 
-/** limits 为 {cap 副将统率上限或 null, need 队伍要求 {属性:下限}}；没有结果时 blocked/bannedBlocked 表示去掉对应限制就有。 */
+/** 放出哪几个禁用的人就能配成：只列人数最少的各组 {ids, near}，near 表示只能到「差一点」。 */
+function tReleases(users,officers,banned,limits,fullMask,trainMask){
+    const {needMask,pool}=tLimit(users,[...officers,...banned],limits), isBan=new Set(banned), byProf=new Map()
+    for(const o of pool) if(!isBan.has(o)){
+        const pk=[o.stateKey,o.nowMask,o.feasMask,o.cls].join('|')
+        if(byProf.has(pk)) byProf.get(pk).push(o); else byProf.set(pk,[o])
+    }
+    const profs=[...byProf.values()], bans=pool.filter(o=>isBan.has(o))
+    const joins=(team,o)=>team.every(x=>x.id!==o.id&&!tHates(x.key,o.key))
+    const seat=(team,groups)=>!groups.length||groups[0].some(o=>joins(team,o)&&seat([...team,o],groups.slice(1)))
+    // 同类的人先拿一个代表试，凑得齐再挑互不相厌的真人
+    const works=(picks,mf,groups=[],from=0)=>{
+        const team=[...users,...picks,...groups.map(g=>g[0])]
+        if(team.length<3) return profs.some((g,i)=>i>=from&&works(picks,mf,[...groups,g],i))
+        const [a,b,c]=team
+        return tFits(a.cls,b.cls,c.cls,needMask)&&tCanTriple(a.states,a[mf],b.states,b[mf],c.states,c[mf],fullMask,trainMask)&&seat(picks,groups)
+    }
+    for(let size=1;size<=3-users.length;size++){
+        const found=new Map()
+        const walk=(picks,from)=>{
+            if(picks.length<size){
+                for(let i=from;i<bans.length;i++) if(joins(picks,bans[i])) walk([...picks,bans[i]],i+1)
+                return
+            }
+            const ids=picks.map(o=>o.id).sort((a,b)=>a-b), key=ids.join()
+            if(found.get(key)?.near===false||!works(picks,'feasMask')) return
+            found.set(key,{ids,near:!works(picks,'nowMask')})
+        }
+        walk([],0)
+        if(found.size) return [...found.values()].sort((a,b)=>a.near-b.near)
+    }
+    return []
+}
+
+/** limits 为 {cap 副将统率上限或 null, need 队伍要求 {属性:下限}}；没有结果时 blocked 表示放宽 limits 就有，releases 为放出哪些禁用的人就有，relaxToo 表示两样都要。 */
 function solveTeam(userKeys,skillIds,forceF,verF,coverAwaken,trainSet,limits=T_NO_LIMIT,bannedSet=null){
     teamInit()
     const fullMask=(1<<skillIds.length)-1, userIDs=new Set(userKeys.map(k=>P[k].ID))
@@ -946,19 +981,21 @@ function solveTeam(userKeys,skillIds,forceF,verF,coverAwaken,trainSet,limits=T_N
     const merge=(cnt,nearMode)=>cnt?tMergeCards(users.length<2?tSearch(ctx,nearMode):()=>all.filter(x=>x.cost>=T_GAP===nearMode),cnt,ctx):{cards:[],more:false}
     const zero=merge(zeroCnt,false), near=merge(nearCnt,true)
     const missingSkills=[]
-    let blocked=false, bannedBlocked=false
+    let blocked=false, releases=[], relaxToo=false
     if(feasCnt===0){
         const free=tLimit(users,officers,T_NO_LIMIT)
         blocked=tCountTeams(users,free.pool,fullMask,'feasMask',tFoes(free.pool),free.needMask,trainMask)>0
         if(ban){
-            const unbannedOff=baseKeys.map(k=>byKey.get(k)||tBuildOfficer(k,skillIds,fullMask,coverAwaken,ts))
-            const unbannedLim=tLimit(users,unbannedOff,limits)
-            bannedBlocked=tCountTeams(users,unbannedLim.pool,fullMask,'feasMask',tFoes(unbannedLim.pool),unbannedLim.needMask,trainMask)>0
-            if(!blocked&&!bannedBlocked&&(limits.cap!==null||keys(limits.need).length)){
-                const bothFree=tLimit(users,unbannedOff,T_NO_LIMIT)
-                if(tCountTeams(users,bothFree.pool,fullMask,'feasMask',tFoes(bothFree.pool),bothFree.needMask,trainMask)>0){
-                    blocked=true; bannedBlocked=true
-                }
+            const banned=baseKeys.filter(k=>ban.has(P[k].ID)).map(k=>tBuildOfficer(k,skillIds,fullMask,coverAwaken,ts))
+            const release=lim=>{
+                const all=tLimit(users,[...officers,...banned],lim)
+                return tCountTeams(users,all.pool,fullMask,'feasMask',tFoes(all.pool),all.needMask,trainMask)?
+                    tReleases(users,officers,banned,lim,fullMask,trainMask):[]
+            }
+            releases=release(limits)
+            if(!blocked&&!releases.length&&(limits.cap!==null||keys(limits.need).length)){
+                releases=release(T_NO_LIMIT)
+                blocked=relaxToo=releases.length>0
             }
         }
         const scope=users.length===3?users:[...users,...officers]
@@ -968,7 +1005,7 @@ function solveTeam(userKeys,skillIds,forceF,verF,coverAwaken,trainSet,limits=T_N
                 missingSkills.push(skillIds[b])
         }
     }
-    return {zeroCnt,nearCnt,zero,near,byKey,missingSkills,shortPool,blocked,bannedBlocked}
+    return {zeroCnt,nearCnt,zero,near,byKey,missingSkills,shortPool,blocked,releases,relaxToo}
 }
 
 /** 组队搜索：按代价找「可以」「差一点」两组各自的队，把只差一人的合并成前 50 种搭配。 */
@@ -1322,6 +1359,15 @@ function tReadLimits(f){
     for(const k in f) if(/^[sa]_/.test(k)&&f[k]) need[k.slice(2)]=+f[k]
     return {cap:f.cap?+f.cap:null,need}
 }
+const T_RELEASES=20
+/** 放出哪几个禁用的人就能配成，点一下解除并重搜。 */
+function renderReleases({releases,relaxToo}){
+    if(!releases.length) return ''
+    const size=releases[0].ids.length, shown=releases.slice(0,T_RELEASES)
+    return `<p class="note">${relaxToo?'放宽筛选后，还要放出':'放出'}${releases.length>1?'下面任意一':'这一'}${size>1?`组（${size} 人一起）`:'人'}就能配成，点一下即解除禁用：</p>
+        <div class="tags">${join(shown,({ids,near})=>`<button data-ban-release="${ids}">${ids.map(id=>P[id].姓名).join('＋')}${near?'（差一点）':''}</button>`)}</div>`+
+        (releases.length>shown.length?`<p class="note">共 ${releases.length} 种，只列前 ${T_RELEASES} 种。</p>`:'')
+}
 function renderTeam(){
     const out=$('#tresults'), f=readFilters(), limits=tReadLimits(f), needCnt=keys(limits.need).length
     $('#t-need>summary').textContent=`队伍要求 · 已设 ${needCnt} 项`
@@ -1334,11 +1380,11 @@ function renderTeam(){
     const skillIds=cur.teamSkills.map(Number), skillSet=new Set(skillIds)
     const res=solveTeam(cur.teamOfficers,skillIds,f.force||'',f.version||'',!!f.coverAwaken,trainPicked,limits,bannedSet)
     if(res.zeroCnt+res.nearCnt===0){
-        if(res.blocked||res.bannedBlocked){
+        if(res.blocked||res.releases.length){
             const causes=[res.blocked&&limits.cap!==null&&`副将统率不超过 ${limits.cap}`,
                 res.blocked&&needCnt&&`队伍要求 ${needCnt} 项`,
-                res.bannedBlocked&&`已禁用 ${bannedList.length} 人`].filter(Boolean)
-            out.innerHTML=`${banBar}<p class="miss">没有符合筛选条件的队伍：能凑齐的队都被「${causes.join('」「')}」排除了，放宽或解除后再试。</p>`
+                res.releases.length&&`已禁用 ${bannedList.length} 人`].filter(Boolean)
+            out.innerHTML=`${banBar}<p class="miss">没有符合筛选条件的队伍：能凑齐的队都被「${causes.join('」「')}」排除了，放宽或解除后再试。</p>${renderReleases(res)}`
         }else if(res.missingSkills.length)
             out.innerHTML=`${banBar}<p class="miss">没有可凑齐的队伍：以下特技无人能提供 —— ${res.missingSkills.map(id=>S[id].名称).join('、')}。</p>`
         else if(res.shortPool)
